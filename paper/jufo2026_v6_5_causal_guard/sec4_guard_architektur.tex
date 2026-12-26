@@ -25,8 +25,8 @@ Ein bloßer Blockverlust-Trigger (\texttt{cut\_mid\_16tok\_block}) erzeugt auf r
   \end{equation}
 \end{enumerate}
 
-\paragraph{Ablation, Ausnahmen und Entwurfsabwägung.}
-Ohne Rollenbindung~\eqref{eq:role-bloom} passieren Werte falscher Rollen oder Werkzeuge (\vSixReplayStdResZeroUnkeyedSilent{} stille Restfabrikation im Replay Studie~4 vs.\ \vSixReplayStdResZeroPSSilent{} mit Rollen-Bloom). Drei Regeln ergänzen den Header: (1)~\texttt{locally\_derived\_numeric}-Werte (nicht als ID oder \texttt{array\_length} markierte Zahlen) sind explizit von Bloom-Zurückweisung befreit; (2)~statische \texttt{schema\_enum\_blooms} erlauben legitime Enum-Werte trotz Eviktion (sättigen jedoch ab $N\ge 15$: $58\,\%$ FP bei $N=20$, produktiv besser exakter Mengen-Lookup); (3)~ein separat per Unittest geprüfter Nicht-CFG-Auditor prüft \texttt{uniqueItems}, \texttt{contains} und \texttt{dependentRequired} jenseits kontextfreier Masken~\cite{xgrammar2_2026,park2024gad}. Gegenüber einer 2-B-Bitmap bleibt \vSixHeaderBytes{}\,B bei $C\in\{16,\dots,128\}$ konstant schmal und schreibzyklusgebunden; gegenüber Voll-Pinning vermeidet es den \texttt{Lean-4}-Budgetüberlauf ($B<S+R+T_{\min}$, Abschnitt~\ref{sec:lean4-garantien}).
+\paragraph{Ablation, exakte CPU-Symboltabelle und Entwurfsabwägung.}
+Ohne Rollenbindung~\eqref{eq:role-bloom} passieren Werte falscher Rollen oder Werkzeuge (\vSixReplayStdResZeroUnkeyedSilent{} stille Restfabrikation im Replay Studie~4 vs.\ \vSixReplayStdResZeroPSSilent{} mit Rollen-Bloom). Drei Regeln ergänzen den Header: (1)~\texttt{locally\_derived\_numeric}-Werte (nicht als ID oder \texttt{array\_length} markierte Zahlen) sind explizit von Bloom-Zurückweisung befreit; (2)~statische \texttt{schema\_enum\_blooms} erlauben legitime Enum-Werte trotz Eviktion (sättigen jedoch ab $N\ge 15$: gemessen \vSixFiveBloomFpEFifteen{} bei $N=15$ und \vSixFiveBloomFpETwenty{} bei $N=20$ vs.\ \vSixFiveExactFpETwenty{} exakt); (3)~ein separat per Unittest geprüfter Nicht-CFG-Auditor prüft \texttt{uniqueItems}, \texttt{contains} und \texttt{dependentRequired}~\cite{xgrammar2_2026,park2024gad}. \textbf{Warum kein bloßes CPU-\texttt{dict}/\texttt{set}?} In einem reinen In-Process-CPU-Orchestrierer eliminiert eine exakte Symboltabelle (\texttt{dict[page\_id, set]}) sämtliche Bloom-Fehlalarme (\vSixFiveExactFpETwenty{}) bei \vSixFiveExactLookupUs{}\,$\mu$s Lookup (Tab.~\ref{tab:v65-exact-merkle}). Allerdings belegt ihr Python-Heap bei $N=4\,096$ Seiten \vSixFiveExactHeapBytes{}\,B (\vSixFiveExactMemRatio{}$\times$ größer als feste \vSixFiveExactPsBytes{}\,B). \texttt{PS-Code~v2} rechtfertigt sich daher präzise für GPU-Blocktabellen mit festem \vSixHeaderBytes-B-Stride (\texttt{CUDAGraph}-fähig, ohne Heap-Allokation, \vSixFivePsResSkipUs{}\,$\mu$s XOR-Schnellsprung auf residenten Seiten) sowie Tier-Offload mit konstanter Kopfgröße.
 
 \subsection{Drei-Wege-Erhaltung und Entscheidungsalgorithmus}
 \label{sec:3way-tropical}
@@ -52,7 +52,7 @@ Die Zweige von Algorithmus~1 (Tab.~\ref{tab:v6-pscode-algo}) sind disjunkt und e
 \centering
 \caption[Entscheidungsalgorithmus von PS-Code v2]{Deterministischer Entscheidungspfad von \texttt{ProvenanceGuardV8.evaluate\_call} (Algorithmus~1; CPU-Gesamtzeit \vSixReplayWallSec{} über \vSixTotalReplayRows{} Replay-Zeilen). Flags: \texttt{custody\_ok} (Integritätsprüfung), \texttt{cow\_rec} (Copy-on-Write-Wiederherstellung), $\tau_{\mathrm{ent}}$ (Entropie-Schwelle, $\bot$ = inaktiv).}
 \label{tab:v6-pscode-algo}
-\scriptsize
+\scriptsize\linespread{0.94}\selectfont
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.50cm} >{\raggedright\arraybackslash}p{10.95cm} >{\raggedright\arraybackslash}p{4.10cm} @{}}
 \toprule
@@ -83,46 +83,38 @@ Zur Einordnung der Dekodierkopplung unterscheiden wir zwei Betriebsmodi: In den 
 Das lineare $\mathrm{GF}(2)$-Syndrom~\eqref{eq:gf2-syndrome} löst reine Token-Löschung, besitzt jedoch einen fundamentalen algebraischen blinden Fleck: Die additive Gruppe $(\mathbb{F}_2^{\vSixSyndromeBits{}},\oplus)$ ist \emph{abelsch} ($e_1\oplus e_2=e_2\oplus e_1$). Werden zwei Ereignisse derselben Seite~-- etwa zwei Werkzeugargumente, aufeinanderfolgende Dialogrunden oder Einträge innerhalb eines $C=\vSixBlockSize{}$-Blocks~-- vertauscht, heben sich ihre Beiträge in der XOR-Summe identisch auf ($\Delta\sigma_p=\mathbf{0}$; \vSixVEightSevenSEightGfTwoPermK{} Permutationen in Studie~5 und \vSixDstHundredKGfTwoSwapK{} DST-Swaps, Abschnitt~\ref{sec:ergebnisse-nonabelian}). Wir trennen die Schutzarchitektur daher explizit in zwei Bedrohungsmodelle:
 \begin{itemize}
   \item \textbf{Bedrohungsmodell~I (benigne KV-Eviktion):} Speicherbegrenzung ($B=\vSixBudgetB{}$, $C=\vSixBlockSize{}$) verwirft Seiten ohne Manipulationsabsicht $\Rightarrow$ \textbf{\vSixHeaderBytes-B \texttt{PS-Code~v2}} (ungeschlüsselt, da kein aktiver Angreifer auf Integritätstags angenommen wird).
-  \item \textbf{Bedrohungsmodell~II (Reihenfolge-, Integritäts- \& Rollback-Fehler):} Geteilte Präfix-Caches, Cold-Tier-Auslagerung (\emph{Torn-Writes}), spekulatives Rollback, EOS-Desyncs oder vertauschte Argument-/Turn-Reihenfolgen durch Speicher- oder Bus-Fehler bzw.\ unautorisierte Wiederverwendung; der Sitzungsschlüssel liegt in der vertrauenswürdigen Orchestrator-TCB (kein Schutz gegen TCB-Kompromittierung) $\Rightarrow$ \textbf{primär \vSixSLTwoBytes-B $\mathrm{SL}_2(\mathbb{F}_{2^{\vSixSLTwoModulusBits{}}-1})$ (HMAC)}, opt.\ $+\vSixSpinFourBytes$\,B $\mathrm{Spin}(4)$ (FP32).
+  \item \textbf{Bedrohungsmodell~II (Reihenfolge-, Integritäts- \& Rollback-Fehler):} Geteilte Präfix-Caches, Cold-Tier-Auslagerung (\emph{Torn-Writes}), spekulatives Rollback, EOS-Desyncs oder vertauschte Argument-/Turn-Reihenfolgen durch Speicher- oder Bus-Fehler bzw.\ unautorisierte Wiederverwendung; der Sitzungsschlüssel liegt in der vertrauenswürdigen Orchestrator-TCB (kein Schutz gegen TCB-Kompromittierung) $\Rightarrow$ \textbf{\vSixSLTwoBytes-B $\mathrm{SL}_2(\mathbb{F}_{2^{\vSixSLTwoModulusBits{}}-1})$ (HMAC)}.
 \end{itemize}
 
-\textbf{Warum $\mathrm{SL}_2$ allein genügt:} Für sitzungsgebundene Reihenfolge-Integrität genügt \textbf{$\mathrm{SL}_2$ (\vSixSLTwoBytes{}\,B/Seite) allein} (\vSixVEightSevenSEightSLTwoPermK{} Permutationen, \vSixVEightSevenRollbackRes{}-Restfehler-Rollback; Kernidentitäten in \texttt{JufoV6.SL2Prop41}). Das FP32-Modul $\mathrm{Spin}(4)$ (\vSixSpinFourBytes{}\,B/Seite, kein Geheimschlüssel, $\sim 10^{-7}$ Drift) ist ein optionaler GPU-Gegencheck (32~FMAs); ein isolierter $\mathrm{SL}_2$-only-CUDA-Kern-Benchmark steht noch aus. Gesamtkopf: \textbf{\vSixCombinedPrimaryHeaderBytes{}\,B} (I+$\mathrm{SL}_2$, \vSixCombinedPrimaryOverheadQwenPct{} einer \texttt{Qwen3.5-4B}-Seite) bzw.\ \textbf{\vSixCombinedFullHeaderBytes{}\,B} (+opt.\ $\mathrm{Spin}(4)$, \vSixCombinedFullOverheadQwenPct{}):
-\begin{enumerate}
-  \item \textbf{Sitzungsgebundene Exakt-Ganzzahl-$\mathrm{SL}_2(\mathbb{F}_P)$-Holonomie (\vSixSLTwoBytes{}\,B/Seite):} Über der Mersenne-Primzahl $P = 2^{\vSixSLTwoModulusBits{}}-1 = \vSixSLTwoModulusPrime{}$ (großes $P$ zur Unterscheidung vom Seitenindex $p$) wird jedes Ereignis mittels \texttt{HMAC-SHA256} an das TCB-Sitzungsgeheimnis gebunden und auf ein nicht-kommutatives \emph{Produkt zweier unipotenter Matrizen} abgebildet:
-  \begin{equation}
-    G(u,v) \;=\; \begin{pmatrix}1 & u\\0 & 1\end{pmatrix}\begin{pmatrix}1 & 0\\v & 1\end{pmatrix}
-    \;\equiv\; \begin{pmatrix}1+uv & u\\v & 1\end{pmatrix} \pmod P,
-    \qquad u,v\in\{1,\dots,P-1\}.
-    \label{eq:sl2-unipotent}
-  \end{equation}
-  Für jeden Schritt gilt $\det G \equiv 1 \pmod P$ (alle \vSixVEightSevenDistinctGens{} geprüften Sitzungsgeneratoren verschieden, alle \vSixVEightSevenNonCommPairs{} Nachbarpaare nicht-kommutativ: $G_1 G_2\neq G_2 G_1$). Jede Vertauschung verschiebt den Zustand; die exakte Adjunkten-Inverse $G^{-1}=\bigl(\begin{smallmatrix}d&-b\\-c&a\end{smallmatrix}\bigr)\bmod P$ leistet Einzelseiten-Rollback in $O(1)$ und $k$-Seiten-Rollback in $O(k)$ ohne Präfix-Neuberechnung (Restfehler \vSixVEightSevenRollbackRes{}).
-  \item \textbf{Quaternionische $\mathrm{Spin}(4)\cong\mathrm{SU}(2)\times\mathrm{SU}(2)$-Doppelüberlagerung (\vSixSpinFourBytes{}\,B/Seite, \texttt{FP32}):} Ein Paar Einheitsquaternionen $(q_L,q_R)\in S^3\times S^3$ repräsentiert jede 4D-Drehung über $\Phi(q_L,q_R)(v)=q_L\otimes v\otimes\overline{q_R}$ (2:1-Kern $\pm(1,1)$) mit
-  \begin{equation}
-    \Phi(a_L\otimes b_L,\, a_R\otimes b_R) \;=\; \Phi(a_L,a_R)\,\Phi(b_L,b_R),
-    \label{eq:spin4-hom}
-  \end{equation}
-  bei 32~FMAs plus $L_2$-Renormierung. Rücksprung erfolgt per Konjugation $(\overline{q_L},\overline{q_R})$ in $O(1)$/$O(k)$ unter der matrixfreien Frobenius-Distanz $\|\Phi(p)^\top\Phi(q)-I_4\|_F/2 = \sqrt{2-2\,(p_L\cdot q_L)(p_R\cdot q_R)}$.
-\end{enumerate}
+\textbf{Warum \vSixSLTwoBytes-B-$\mathrm{SL}_2$ allein genügt (Gesamtkopf \vSixCombinedPrimaryHeaderBytes{}\,B/Seite):} Für sitzungsgebundene Reihenfolge-Integrität genügt \textbf{$\mathrm{SL}_2$ allein} (\vSixCombinedPrimaryOverheadQwenPct{} einer \texttt{Qwen3.5-4B}-Seite; \vSixVEightSevenSEightSLTwoPermK{} Permutationen, \vSixVEightSevenRollbackRes{}-Restfehler-Rollback; Kernidentitäten in \texttt{JufoV6.SL2Prop41}; isolierter GPU-Kernel in Studie~5b, Tab.~\ref{tab:v65-gpu-blake-tpot}). \emph{Kryptographische Präzision:} Die generische Geburtstags-Schranke von $\approx 91{,}5$~Bit gilt nur in einer idealisierten Gruppe; weil $P=2^{61}-1 \implies P+1=2^{61}$ vollständig $2$-glatt ist (glatte nicht-spaltende Cartan-Untergruppe), beanspruchen wir \emph{keine} formale kryptographische Reduktion gegen adaptive algebraische Angreifer. Für öffentliche 128-Bit-Kollisionsresistenz bleibt gekeytes \textsc{BLAKE2b} (Merkle-Baum, Tab.~\ref{tab:v65-exact-merkle}) Maßstab.
+
+Über der Mersenne-Primzahl $P = 2^{\vSixSLTwoModulusBits{}}-1 = \vSixSLTwoModulusPrime{}$ (großes $P$ zur Unterscheidung vom Seitenindex $p$) bildet \texttt{HMAC-SHA256} jedes Ereignis innerhalb der TCB auf ein nicht-kommutatives Produkt zweier unipotenter Matrizen ab:
+\begin{equation}
+  G(u,v) \;=\; \begin{pmatrix}1 & u\\0 & 1\end{pmatrix}\begin{pmatrix}1 & 0\\v & 1\end{pmatrix}
+  \;\equiv\; \begin{pmatrix}1+uv & u\\v & 1\end{pmatrix} \pmod P,
+  \qquad u,v\in\{1,\dots,P-1\}.
+  \label{eq:sl2-unipotent}
+\end{equation}
+Für jeden Schritt gilt $\det G \equiv 1 \pmod P$ (alle \vSixVEightSevenDistinctGens{} geprüften Sitzungsgeneratoren verschieden, alle \vSixVEightSevenNonCommPairs{} Nachbarpaare nicht-kommutativ: $G_1 G_2\neq G_2 G_1$). Die exakte Adjunkten-Inverse $G^{-1}=\bigl(\begin{smallmatrix}d&-b\\-c&a\end{smallmatrix}\bigr)\bmod P$ leistet Rücksprung in $O(1)$/$O(k)$ sowie \textbf{FIFO-Front-Pop} in $O(m)$ ohne Präfix-Neuberechnung (Restfehler \vSixVEightSevenRollbackRes{}). \emph{Archivnotiz:} Eine frühere ungeschlüsselte FP32-$\mathrm{Spin}(4)$-Gegenprüfung (\vSixSpinFourBytes{}\,B, $\sim 10^{-7}$ Rundungsdrift) brachte gegenüber reinem $\mathrm{SL}_2$ keinen zusätzlichen Schutz und wurde aus der Zielarchitektur zugunsten des \vSixCombinedPrimaryHeaderBytes-B-Gesamtkopfs zurückgebaut (historische Einzelwerte verbleiben dokumentiert in Tab.~\ref{tab:v6-nonabelian-verification}).
 
 \paragraph{Zero-Copy-Radix-Fork und atomarer Earley/DFA-KV-Lockstep.}
-Im \texttt{nvrtc\_cuda\_fused}-Seitenpuffer liegen $\mathrm{Spin}(4)$ (Offset~0) und $\mathrm{SL}_2$ (Offset~32) als dicht gepackter \vSixVNinetySidecarBytes-B-Slot je physischer $C=\vSixBlockSize{}$-Seite. Ein Radix-Fork teilt unveränderte Elternseiten per Seiten-Alias ohne Sidecar-Kopie; erst Kind-Token-Schritte beschreiben neu allozierte Slots. Gleichzeitig koppelt unser Lockstep den Checkpoint-Stack des Dekoder-Automaten (Earley/DFA) an den $\mathrm{SL}_2\times\mathrm{Spin}(4)$-Zustand: Scheitert ein Provenienz-, Reihenfolge-, Fast-Forward- oder EOS-Check (analog zum \texttt{llguidance}-Issue~\#450), werden Automat und Holonomie-Präfix gemeinsam ohne Teil-Commit zurückgerollt.
+Im fusionierten \vSixSLTwoBytes-B-GPU-Seitenpuffer (Studie~5b, \texttt{A100}) teilt ein Radix-Fork unveränderte Elternseiten per Seiten-Alias ohne Sidecar-Kopie; erst Kind-Schritte beschreiben neu allozierte Slots. Separat koppelt ein CPU-Lockstep-Adapter den Checkpoint-Stack des Dekoder-Automaten (Earley/DFA) an den $\mathrm{SL}_2$-Zustand: Scheitert ein Provenienz-, Reihenfolge-, Fast-Forward- oder EOS-Check (analog zu \texttt{llguidance}-Issue~\#450), werden Automat und Holonomie-Präfix gemeinsam ohne Teil-Commit zurückgerollt.
 
 \begin{table}[htbp]
 \centering
-\caption[Algebraischer Vergleich der Seiten-Header-Komponenten]{Schichtweiser Vergleich der vier Seiten-Header-Bausteine je $C=\vSixBlockSize{}$-Seite (\texttt{Qwen3.5-4B}-Seite: \vSixQwenPageBytes{}\,B) über Bedrohungsmodell~I (gesamt \vSixHeaderBytes\,B) und~II (primär \vSixSLTwoBytes\,B $\mathrm{SL}_2$ $\Rightarrow$ \vSixCombinedPrimaryHeaderBytes\,B ges.; mit opt.\ $\mathrm{Spin}(4)$: \vSixCombinedFullHeaderBytes\,B).}
+\caption[Aktive Schichten des 48-B-Seiten-Headers]{Die drei aktiven Bausteine je $C=\vSixBlockSize{}$-Seite (\texttt{Qwen3.5-4B}-Seite: \vSixQwenPageBytes{}\,B) über Bedrohungsmodell~I (\vSixHeaderBytes\,B) und~II (\vSixSLTwoBytes\,B $\mathrm{SL}_2$ $\Rightarrow$ \textbf{\vSixCombinedPrimaryHeaderBytes\,B gesamt}, \vSixCombinedPrimaryOverheadQwenPct{}).}
 \label{tab:v6-header-layers}
-\scriptsize
+\scriptsize\linespread{0.94}\selectfont
 \setlength{\tabcolsep}{2.2pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.95cm} >{\centering\arraybackslash}p{0.75cm} >{\raggedright\arraybackslash}p{2.55cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{5.85cm} @{}}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.00cm} >{\centering\arraybackslash}p{0.80cm} >{\raggedright\arraybackslash}p{2.75cm} >{\centering\arraybackslash}p{1.60cm} >{\centering\arraybackslash}p{1.55cm} >{\raggedright\arraybackslash}p{5.40cm} @{}}
 \toprule
 Baustein (Bedr.-Mod.) & B/S. & Struktur / Algebra & Rollback & Perm.\ (St.\,5) & Kernrolle im Schutzkonzept \\
 \midrule
 $\mathrm{GF}(2)$-Syndrom (I) & $8$ & $\mathbb{F}_2^{\vSixSyndromeBits{}}$, abelsch ($\oplus$) & $O(1)$ XOR & \vSixVEightSevenSEightGfTwoPermK{} & Erkennt gelöschte saliente Tokens; blind gegen Swaps \\
 Rollen-Bloom $\beta_p$ (I) & $8$ & \vSixBloomBits-Bit Double-Hash & statisch & --- & Bindet $(r,v)$ gegen Cross-Role-/Falsch-Tool-Lecks \\
-$\mathrm{SL}_2(\mathbb{F}_P)$ HMAC (II, primär) & \vSixSLTwoBytes{} & nicht-abelsch, $\det{=}1$ & $O(1)$ / $O(k)$ & \vSixVEightSevenSEightSLTwoPermK{} & Genügt allein: exakte Reihenfolge- \& Sitzungsbindung \\
-$\mathrm{Spin}(4)$ FP32 (II, opt.) & \vSixSpinFourBytes{} & $\mathrm{SU}(2){\times}\mathrm{SU}(2)$, 32\,FMAs & $O(1)$ / $O(k)$ & \vSixVEightSevenSEightSpinFourPermK{} & Optionaler GPU-Gegencheck (kein Geheimschlüssel) \\
+$\mathrm{SL}_2(\mathbb{F}_P)$ HMAC (II) & \vSixSLTwoBytes{} & nicht-abelsch, $\det{=}1$ & $O(1)$ / $O(m)$ & \vSixVEightSevenSEightSLTwoPermK{} & Sitzungsbindung, $0$-Res.-Rollback \& FIFO-Front-Pop \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Tabelle~\ref{tab:v6-header-layers} fasst die Arbeitsteilung zusammen: \vSixHeaderBytes\,B (Bedr.\,I) sichern Evidenz-Präsenz, der primäre \vSixSLTwoBytes-B-$\mathrm{SL}_2$-Kopf (zus.\ \vSixCombinedPrimaryHeaderBytes{}\,B; opt.\ \vSixCombinedFullHeaderBytes{}\,B mit $\mathrm{Spin}(4)$) sichert unter Bedr.\,II die kausale Reihenfolge- und Sitzungsintegrität.
+Tabelle~\ref{tab:v6-header-layers} fasst die gestraffte Arbeitsteilung zusammen: \vSixHeaderBytes\,B (Bedr.\,I) sichern Evidenz-Präsenz, \vSixSLTwoBytes\,B $\mathrm{SL}_2$ (Bedr.\,II) sichern Reihenfolge- und Sitzungsintegrität (\vSixCombinedPrimaryHeaderBytes{}\,B gesamt).

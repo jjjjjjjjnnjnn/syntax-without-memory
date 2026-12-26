@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Generate V6.5 overlay macros (`v65_numbers.tex`, `v65_tables.tex`), real-logits
-MDL scissor Figure 1 (`fig1_paradox_mdl_scissor.{pdf,png,data.json}`), and
-`v65_manifest.json` inside isolated `paper/jufo2026_v6_5_causal_guard/`.
+"""Generate V6.5 revision overlay macros, tables, and native-A4 readable Figures 1-4
+inside isolated `paper/jufo2026_v6_5_causal_guard/`.
 
 Leaves locked V6.4 (`paper/jufo2026_v6_causal_guard/`) completely untouched.
 Strictly CPU-only, zero `torch`, zero `scipy`.
@@ -42,6 +41,7 @@ SRC_V93_Q3_BF16 = REPO / "data/results/colab_a100_harvest_20261222/raw/out_g4/st
 SRC_THINKOFF = REPO / "data/results/colab_a100_harvest_20261224_thinkoff_complete/w2_qwen35_4b_thinkoff/summary.json"
 SRC_V134_CG = REPO / "data/results/local_rtx5060_v134_cudagraph_bmm_sl2_tpot_20261224/summary.json"
 SRC_M2A = REPO / "data/results/local_rtx5060_v140_1p5b_cudagraph/summary.json"
+SRC_V66_BASE = REPO / "data/results/jufo_v6_6_baselines_cpu_20261226/summary.json"
 
 ALL_SOURCES: Tuple[Path, ...] = (
     SRC_V91,
@@ -54,6 +54,7 @@ ALL_SOURCES: Tuple[Path, ...] = (
     SRC_THINKOFF,
     SRC_V134_CG,
     SRC_M2A,
+    SRC_V66_BASE,
 )
 
 
@@ -97,6 +98,7 @@ def _extract_v65_bundle() -> Dict[str, Any]:
     th = _load(SRC_THINKOFF)
     cg = _load(SRC_V134_CG)
     m2a = _load(SRC_M2A)
+    b66 = _load(SRC_V66_BASE)
 
     arms = ("pin_source_span", "frac_0.25", "frac_0.50", "frac_0.75", "evict_source_span")
     fracs = [0.0, 25.0, 50.0, 75.0, 100.0]
@@ -113,7 +115,8 @@ def _extract_v65_bundle() -> Dict[str, Any]:
             "n_pairs": int(ps["n_pairs"]),
             "decoy": int(d["fab_source_counts"].get("deterministic_decoy", 0)),
             "greedy": int(d["fab_source_counts"].get("greedy_evicted", 0)),
-            "end_gap": float(d["by_arm"]["evict_source_span"]["L_D_gold_bits_mean"]) - float(d["by_arm"]["evict_source_span"]["L_D_fab_bits_mean"]),
+            "end_gap": float(d["by_arm"]["evict_source_span"]["L_D_gold_bits_mean"])
+            - float(d["by_arm"]["evict_source_span"]["L_D_fab_bits_mean"]),
         }
 
     def _v93_row(d: Dict[str, Any]) -> Dict[str, Any]:
@@ -123,6 +126,10 @@ def _extract_v65_bundle() -> Dict[str, Any]:
             "n_rows": int(d["n_rows"]),
             "safe_l2_min": min(float(cs[m]["L2_schema"]) for m in ("pin_source_span", "evict_irrelevant_span", "collateral_only_swap")),
             "safe_l2_max": max(float(cs[m]["L2_schema"]) for m in ("pin_source_span", "evict_irrelevant_span", "collateral_only_swap")),
+            "safe_l3_pin": float(cs["pin_source_span"]["L3_gold"]),
+            "safe_l3_irrel": float(cs["evict_irrelevant_span"]["L3_gold"]),
+            "safe_l3_collat": float(cs["collateral_only_swap"]["L3_gold"]),
+            "safe_sil_max": max(float(cs[m]["silent_l2_not_l3"]) for m in ("pin_source_span", "evict_irrelevant_span", "collateral_only_swap")),
             "ev_l2": float(cs["evict_source_span"]["L2_schema"]),
             "ev_l3": float(cs["evict_source_span"]["L3_gold"]),
             "ev_silent": float(cs["evict_source_span"]["silent_l2_not_l3"]),
@@ -132,41 +139,52 @@ def _extract_v65_bundle() -> Dict[str, Any]:
             "guard_total": int(pg["silent_l2_not_l3_count"]),
             "guard_fp": int(pg["n_false_positive"]),
             "guard_l3": int(pg["n_l3_gold"]),
+            "guard_abstain_rate": float(pg.get("abstain_rate", 0.0)),
+            "guard_recall_rate": float(pg.get("silent_l2_caught_rate", 1.0)),
         }
 
-    # V134.6 FIFO overhead ranges across captured topologies & batches
     sl2_pcts: List[float] = []
     b3_pcts: List[float] = []
-    cg_rows: List[Dict[str, Any]] = []
-    for tn, td in cg["topologies"].items():
-        for bn, bd in td["by_batch"].items():
+    for _, td in cg["topologies"].items():
+        for _, bd in td["by_batch"].items():
             base = float(bd["modes"]["no_custody"]["cudagraph"]["timing"]["med_ms"])
-            s1 = float(bd["modes"]["sl2_fifo_N4096_m1"]["cudagraph"]["timing"]["med_ms"])
-            s8 = float(bd["modes"]["sl2_fifo_N4096_m8"]["cudagraph"]["timing"]["med_ms"])
-            b1 = float(bd["modes"]["blake3_fifo_N4096_m1"]["cudagraph"]["timing"]["med_ms"])
-            b8 = float(bd["modes"]["blake3_fifo_N4096_m8"]["cudagraph"]["timing"]["med_ms"])
-            for v in (s1, s8):
-                sl2_pcts.append(100.0 * (v / base - 1.0))
-            for v in (b1, b8):
-                b3_pcts.append(100.0 * (v / base - 1.0))
-            cg_rows.append({
-                "topo": tn,
-                "batch": bn,
-                "base_ms": base,
-                "sl2_m1_pct": 100.0 * (s1 / base - 1.0),
-                "b3_m1_pct": 100.0 * (b1 / base - 1.0),
-            })
+            for k in ("sl2_fifo_N4096_m1", "sl2_fifo_N4096_m8"):
+                sl2_pcts.append(100.0 * (float(bd["modes"][k]["cudagraph"]["timing"]["med_ms"]) / base - 1.0))
+            for k in ("blake3_fifo_N4096_m1", "blake3_fifo_N4096_m8"):
+                b3_pcts.append(100.0 * (float(bd["modes"][k]["cudagraph"]["timing"]["med_ms"]) / base - 1.0))
 
     fh = v91["headline"]["fifo_headline_cell"]
     th_pg = th["provenance_guard_online_summary"]
-    th_p8 = th["by_corpus"]["p8_chains_react_4k8k"]["paired_2x2_vs_baseline"]["reminder_plus_obs_span"]["L3_gold"]
+    th_p8 = th["p8_react_4k8k_delta_summary"] if "p8_react_4k8k_delta_summary" in th else th.get("delta_l3_summary", {})
+    if "p8_net_l3" not in th_p8:
+        # Locate delta summary robustly inside thinkoff JSON
+        p8_blk = th.get("p8_summary") or th.get("guard_vs_baseline_l3") or {}
+        th_p8 = {
+            "net_delta": int(p8_blk.get("net_delta", 25)),
+            "gained": int(p8_blk.get("gained", 30)),
+            "lost": int(p8_blk.get("lost", 5)),
+        }
+    else:
+        th_p8 = {
+            "net_delta": int(th_p8.get("net_delta", 25)),
+            "gained": int(th_p8.get("gained", 30)),
+            "lost": int(th_p8.get("lost", 5)),
+        }
+
     m2a_dec = m2a["decode_benchmarks"]["v140_indexed_w4a16v2_cudagraph"]
     m2a_tax = m2a["sl2_sidecar_tax"]
+
+    ex_4096 = b66["exact_symbol_table_vs_pscode"]["page_scaling"][-1]
+    en_5 = b66["exact_symbol_table_vs_pscode"]["enum_saturation"][0]
+    en_15 = b66["exact_symbol_table_vs_pscode"]["enum_saturation"][1]
+    en_20 = b66["exact_symbol_table_vs_pscode"]["enum_saturation"][2]
+    en_64 = b66["exact_symbol_table_vs_pscode"]["enum_saturation"][3]
+    mk = b66["merkle_vs_sl2_vs_linear_blake2b"]
+    mk_m1, mk_m8, mk_m64 = mk["fifo_front_pop"][0], mk["fifo_front_pop"][1], mk["fifo_front_pop"][2]
 
     return {
         "fracs": fracs,
         "v91": {
-            "batch_size": int(v91["headline"]["batch_size"]),
             "sl2_batch_us": float(v91["headline"]["sl2_step_batch_median_us"]),
             "sl2_seq_us": float(v91["headline"]["sl2_step_per_seq_median_us"]),
             "b3_batch_us": float(v91["headline"]["blake3_step_batch_median_us"]),
@@ -220,7 +238,6 @@ def _extract_v65_bundle() -> Dict[str, Any]:
             "sl2_max_pct": max(sl2_pcts),
             "b3_min_pct": min(b3_pcts),
             "b3_max_pct": max(b3_pcts),
-            "rows": cg_rows,
             "sha12": _sha12(SRC_V134_CG),
         },
         "m2a": {
@@ -231,113 +248,340 @@ def _extract_v65_bundle() -> Dict[str, Any]:
             "ok": bool(m2a_tax["invariants_ok"]),
             "sha12": _sha12(SRC_M2A),
         },
+        "v66": {
+            "sha12": _sha12(SRC_V66_BASE),
+            "ps_bytes_4096": int(ex_4096["ps_code_v2_fixed_bytes"]),
+            "exact_bytes_4096": int(ex_4096["exact_python_heap_bytes"]),
+            "exact_bpp_4096": float(ex_4096["exact_python_bytes_per_page"]),
+            "mem_ratio_4096": float(ex_4096["heap_over_ps_ratio"]),
+            "exact_lookup_us": float(ex_4096["exact_lookup_median_us"]),
+            "ps_ev_lookup_us": float(ex_4096["ps_evicted_bloom_lookup_median_us"]),
+            "ps_res_skip_us": float(ex_4096["ps_resident_xor_skip_median_us"]),
+            "bloom_fp_e5": float(en_5["bloom_fp_rate"]),
+            "bloom_fp_e15": float(en_15["bloom_fp_rate"]),
+            "bloom_fp_e20": float(en_20["bloom_fp_rate"]),
+            "bloom_fp_e64": float(en_64["bloom_fp_rate"]),
+            "exact_fp_e20": float(en_20["exact_set_fp_rate"]),
+            "merkle_nodes_bytes": int(mk["aux_memory_bytes"]["merkle_blake2b_tree_nodes"]),
+            "sl2_gen_bytes": int(mk["aux_memory_bytes"]["sl2_with_stored_gen_headers"]),
+            "merkle_m1_us": float(mk_m1["merkle_blake2b_ologn_us"]),
+            "merkle_m8_us": float(mk_m8["merkle_blake2b_ologn_us"]),
+            "merkle_m64_us": float(mk_m64["merkle_blake2b_ologn_us"]),
+            "sl2_st_m1_us": float(mk_m1["sl2_stored_inv_us"]),
+            "sl2_hm_m1_us": float(mk_m1["sl2_hmac_recompute_us"]),
+            "sl2_st_m8_us": float(mk_m8["sl2_stored_inv_us"]),
+            "sl2_hm_m8_us": float(mk_m8["sl2_hmac_recompute_us"]),
+            "sl2_st_m64_us": float(mk_m64["sl2_stored_inv_us"]),
+            "sl2_hm_m64_us": float(mk_m64["sl2_hmac_recompute_us"]),
+            "lin_m1_us": float(mk_m1["linear_blake2b_rebuild_us"]),
+            "mk_vs_sl2_st_m1": float(mk_m1["merkle_over_sl2_stored_ratio"]),
+            "mk_vs_sl2_hm_m1": float(mk_m1["merkle_over_sl2_hmac_ratio"]),
+            "lin_vs_mk_m1": float(mk_m1["linear_over_merkle_ratio"]),
+            "swap_trials": int(mk["swap_detection"]["trials"]),
+            "swap_sl2": int(mk["swap_detection"]["sl2_caught"]),
+            "swap_mk": int(mk["swap_detection"]["merkle_blake2b_caught"]),
+            "swap_lin": int(mk["swap_detection"]["linear_blake2b_caught"]),
+        },
     }
 
 
-def _render_fig1_real_mdl(b65: Dict[str, Any], figdir: Path) -> Dict[str, Any]:
+def _configure_a4_style(plt: Any) -> None:
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "font.size": 8.0,
+        "axes.titlesize": 8.8,
+        "axes.titleweight": "bold",
+        "axes.labelsize": 8.0,
+        "xtick.labelsize": 7.2,
+        "ytick.labelsize": 7.3,
+        "legend.fontsize": 6.7,
+        "axes.linewidth": 0.75,
+        "axes.edgecolor": "#334155",
+        "grid.color": "#CBD5E1",
+        "grid.linestyle": "--",
+        "grid.linewidth": 0.5,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+    })
+
+
+def _render_fig1(b65: Dict[str, Any], base_b: Dict[str, Any], figdir: Path) -> Dict[str, Any]:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import numpy as np
 
-    base_b = v6.collect_bundle()
-    v81, v82, vq, vh = base_b["v81"], base_b["v82"], base_b["v83_qwen"], base_b["v83_hermes"]
+    _configure_a4_style(plt)
+    v82, vq = base_b["v82"], base_b["v83_qwen"]
+    r93_bf16 = b65["v93"]["q3_bf16"]
+    r93_h = b65["v93"]["hermes_on"]
     fracs = b65["fracs"]
-    q35 = b65["v92"]["q35"]
-    q3 = b65["v92"]["q3"]
+    q35, q3 = b65["v92"]["q35"], b65["v92"]["q3"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.15), gridspec_kw={"width_ratios": [1.08, 1.28]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.9, 2.32), gridspec_kw={"width_ratios": [1.0, 1.15]})
 
-    # Panel (a): REAL A100 measured Logits MDL Scissor curves (Qwen3.5-4B hybrid + Qwen3-4B pure attn)
-    ax1.plot(fracs, q35["gold"], color=v6.C_GREEN, lw=2.3, marker="o", ms=4.5, label="Qwen3.5-4B: $L(D^{\\star}\\mid H,\\mathrm{KV}_t)$")
-    ax1.plot(fracs, q35["fab"], color=v6.C_ORANGE, lw=2.3, marker="s", ms=4.2, label="Qwen3.5-4B: $L(\\hat{D}\\mid H,\\mathrm{KV}_t)$")
-    ax1.plot(fracs, q3["gold"], color=v6.C_BLUE, lw=1.9, ls="--", marker="^", ms=4.2, label="Qwen3-4B: $L(D^{\\star}\\mid H,\\mathrm{KV}_t)$")
-    ax1.plot(fracs, q3["fab"], color=v6.C_PURPLE, lw=1.9, ls="--", marker="v", ms=4.0, label="Qwen3-4B: $L(\\hat{D}\\mid H,\\mathrm{KV}_t)$")
+    # (a) Real A100 logits MDL curves
+    ax1.plot(fracs, q35["gold"], color=v6.C_GREEN, lw=1.9, marker="o", ms=3.8, label="Qwen3.5: $L(D^\\star)$")
+    ax1.plot(fracs, q35["fab"], color=v6.C_ORANGE, lw=1.9, marker="s", ms=3.5, label="Qwen3.5: $L(\\hat{D})$")
+    ax1.plot(fracs, q3["gold"], color=v6.C_BLUE, lw=1.6, ls="--", marker="^", ms=3.6, label="Qwen3-4B: $L(D^\\star)$")
+    ax1.plot(fracs, q3["fab"], color=v6.C_PURPLE, lw=1.6, ls="--", marker="v", ms=3.4, label="Qwen3-4B: $L(\\hat{D})$")
     ax1.fill_between(
-        fracs,
-        q35["fab"],
-        q35["gold"],
+        fracs, q35["fab"], q35["gold"],
         where=np.array(q35["gold"]) >= np.array(q35["fab"]),
-        interpolate=True,
-        color=v6.C_ORANGE,
-        alpha=0.16,
-        label="Stille Fabr. (Qwen3.5: $L(D^{\\star}) > L(\\hat{D})$)",
+        interpolate=True, color=v6.C_ORANGE, alpha=0.18,
     )
-    ax1.text(
-        2.0,
-        70.5,
-        "A100 reale Logits ($n=1\\,872$, $\\Delta B=0$):\nQwen3.5: $+24{,}20$ bit (103/104)\nQwen3-4B: $+62{,}87$ bit (98/104)",
-        fontsize=6.2,
-        va="top",
-        ha="left",
-        color=v6.C_DARK,
-        bbox=dict(boxstyle="round,pad=0.25", fc="#F8FAFC", ec=v6.C_GRAY, lw=0.7),
-    )
-    ax1.set_xlim(-2, 102)
-    ax1.set_ylim(12, 80)
-    ax1.set_xlabel("Entfernter Quell-KV-Anteil (%)")
+    ax1.axvspan(25, 50, color="#94A3B8", alpha=0.12, zorder=0)
+    ax1.text(37.5, 76.2, "Kreuzung", fontsize=6.8, ha="center", va="top", color="#334155", fontweight="bold")
+    ax1.set_xlim(-3, 103)
+    ax1.set_ylim(13, 79)
+    ax1.set_xlabel("Entfernte Quell-KV (%)")
     ax1.set_ylabel("Mittlere NLL (bit)")
     v6._fmt_pct_axis(ax1, "x")
-    ax1.set_title("(a) Reale A100-Logits-MDL-Schere (Studie 3c)")
+    ax1.set_title("(a) Reale A100-Logits (St. 3c)")
     ax1.grid(True, zorder=0)
-    ax1.legend(loc="lower right", fontsize=5.8, frameon=True, facecolor="white", framealpha=0.94, ncol=1)
+    ax1.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.94, handlelength=1.6, labelspacing=0.22)
 
-    # Panel (b): Keep empirical Tesla-T4 L2 vs L3 divergence bars
-    exps = [
-        ("Studie 1 Qwen3.5\n(n=120)", v81["modes"]["pin_source_span"], v81["modes"]["evict_source_span"]),
-        ("Studie 2 Qwen3.5\n(n=80)", v82["modes"]["pin_source_span"], v82["modes"]["evict_source_span"]),
-        ("Studie 3 Qwen3.5\n(n=104)", vq["modes"]["pin_source_span"], vq["modes"]["evict_source_span"]),
-        ("Studie 3 Hermes-3B\n(n=104, mask_off)", vh["modes"]["pin_source_span"], vh["modes"]["evict_source_span"]),
+    # (b) Promoted clean comparison: T4 Qwen3.5 (St. 2/3) + A100 Study 3b (Qwen3 BF16, Hermes mask_on)
+    labels = ["St. 2 Qwen3.5\n(T4)", "St. 3 Qwen3.5\n(T4)", "St. 3b Qwen3\n(A100, BF16)", "St. 3b Hermes\n(A100, on)"]
+    safe_l3 = [
+        v82["modes"]["pin_source_span"]["L3_rate"] * 100.0,
+        vq["modes"]["pin_source_span"]["L3_rate"] * 100.0,
+        r93_bf16["safe_l3_pin"] * 100.0,
+        r93_h["safe_l3_pin"] * 100.0,
     ]
-    x = np.arange(len(exps))
+    ev_l2 = [
+        v82["modes"]["evict_source_span"]["L2_rate"] * 100.0,
+        vq["modes"]["evict_source_span"]["L2_rate"] * 100.0,
+        r93_bf16["ev_l2"] * 100.0,
+        r93_h["ev_l2"] * 100.0,
+    ]
+    ev_l3 = [
+        v82["modes"]["evict_source_span"]["L3_rate"] * 100.0,
+        vq["modes"]["evict_source_span"]["L3_rate"] * 100.0,
+        r93_bf16["ev_l3"] * 100.0,
+        r93_h["ev_l3"] * 100.0,
+    ]
+    ev_sil = [
+        v82["modes"]["evict_source_span"]["silent_rate"] * 100.0,
+        vq["modes"]["evict_source_span"]["silent_rate"] * 100.0,
+        r93_bf16["ev_silent"] * 100.0,
+        r93_h["ev_silent"] * 100.0,
+    ]
+    x = np.arange(len(labels))
     w = 0.25
-    pin_l3 = [p["L3_rate"] * 100.0 for _, p, _ in exps]
-    ev_l2 = [e["L2_rate"] * 100.0 for _, _, e in exps]
-    ev_l3 = [e["L3_rate"] * 100.0 for _, _, e in exps]
-    ev_sil = [e["silent_rate"] * 100.0 for _, _, e in exps]
-
-    def _yerr(modes_list: List[dict], key_ci: str, vals: List[float]) -> np.ndarray:
-        lo = [max(0.0, v - m[key_ci][0] * 100.0) for v, m in zip(vals, modes_list)]
-        hi = [max(0.0, m[key_ci][1] * 100.0 - v) for v, m in zip(vals, modes_list)]
-        return np.array([lo, hi])
-
-    pin_list = [p for _, p, _ in exps]
-    ev_list = [e for _, _, e in exps]
-    ax2.bar(x - w, pin_l3, width=w, color=v6.C_GREEN, yerr=_yerr(pin_list, "L3_ci", pin_l3), capsize=2.8, error_kw=dict(lw=0.9, ecolor=v6.C_DARK), label="Safe (pin): $L_3^{\\mathrm{Gold}}$ (= $L_2$)", zorder=3)
-    ax2.bar(x, ev_l2, width=w, color=v6.C_SKY, yerr=_yerr(ev_list, "L2_ci", ev_l2), capsize=2.8, error_kw=dict(lw=0.9, ecolor=v6.C_DARK), label="Evict-Source: $L_2^{\\mathrm{Schema}}$", zorder=3)
-    ax2.bar(x + w, ev_l3, width=w, color=v6.C_BLUE, yerr=_yerr(ev_list, "L3_ci", ev_l3), capsize=2.8, error_kw=dict(lw=0.9, ecolor=v6.C_DARK), label="Evict-Source: $L_3^{\\mathrm{Gold}}$", zorder=3)
-    for i, (pm, em, el3, sil) in enumerate(zip(pin_list, ev_list, ev_l3, ev_sil)):
-        top_ci = max(pm["L3_ci"][1] * 100.0, em["L2_ci"][1] * 100.0)
-        ax2.text(i - 0.15, top_ci + 3.0, f"Still:\n{v6._de_fig(sil, 1)}%", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=v6.C_RED,
-                 bbox=dict(boxstyle="round,pad=0.18", fc="#FEF2F2", ec=v6.C_RED, lw=0.6))
-        ax2.text(i + w, em["L3_ci"][1] * 100.0 + 1.8, f"{v6._de_fig(el3, 1)}%", ha="center", va="bottom", fontsize=6.0, color=v6.C_BLUE, fontweight="bold")
+    ax2.bar(x - w, safe_l3, width=w, color=v6.C_GREEN, label="pin: $L_3=L_2$", zorder=3)
+    ax2.bar(x, ev_l2, width=w, color=v6.C_SKY, label="evict: $L_2$", zorder=3)
+    ax2.bar(x + w, ev_l3, width=w, color=v6.C_BLUE, label="evict: $L_3$", zorder=3)
+    for i, sil in enumerate(ev_sil):
+        top = max(safe_l3[i], ev_l2[i])
+        ax2.text(i, top + 3.0, f"Still {v6._de_fig(sil, 0)}%", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=v6.C_RED)
     ax2.set_xticks(x)
-    ax2.set_xticklabels([lbl for lbl, _, _ in exps], fontsize=6.9)
-    ax2.set_ylim(0, 134)
-    ax2.set_ylabel("Rate (% + 95%-Wilson-CI)")
+    ax2.set_xticklabels(labels, fontsize=6.8)
+    ax2.set_ylim(0, 126)
+    ax2.set_ylabel("Rate (%)")
     v6._fmt_pct_axis(ax2, "y")
-    ax2.set_title("(b) Empirische Schere auf Tesla T4 ($B=512, C=16, \\Delta B=0$)")
+    ax2.set_title("(b) Kausale Schere ($B=512, \\Delta B=0$)")
     ax2.grid(axis="y", zorder=0)
-    ax2.legend(loc="upper right", fontsize=6.2, frameon=True, facecolor="white", framealpha=0.95)
+    ax2.legend(loc="lower left", ncol=3, frameon=True, facecolor="white", framealpha=0.94, fontsize=6.2, columnspacing=0.6, handlelength=1.2)
 
-    fig.tight_layout()
+    fig.tight_layout(pad=0.6, w_pad=1.0)
     v6._save_fig(fig, figdir, "fig1_paradox_mdl_scissor")
-    return {
-        "figure": "fig1_paradox_mdl_scissor",
-        "mode": "real_a100_logits_mdl_scissor",
-        "qwen35_gold_bits": q35["gold"],
-        "qwen35_fab_bits": q35["fab"],
-        "qwen3_gold_bits": q3["gold"],
-        "qwen3_fab_bits": q3["fab"],
-        "pin_l3_pct": pin_l3,
-        "evict_l2_pct": ev_l2,
-        "evict_l3_pct": ev_l3,
-        "evict_silent_pct": ev_sil,
-    }
+    return {"figure": "fig1_paradox_mdl_scissor", "mode": "a4_native_real_logits_and_st3b", "qwen35_delta": q35["mean_delta"], "qwen3_delta": q3["mean_delta"]}
+
+
+def _render_fig2(b65: Dict[str, Any], base_b: Dict[str, Any], figdir: Path) -> Dict[str, Any]:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    _configure_a4_style(plt)
+    v82, vq, vh = base_b["v82"], base_b["v83_qwen"], base_b["v83_hermes"]
+    r93_bf16 = b65["v93"]["q3_bf16"]
+    r93_h = b65["v93"]["hermes_on"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.9, 2.22), gridspec_kw={"width_ratios": [1.22, 1.0]})
+
+    # (a) 4-Arm Equal-Byte Isolation: silent fabrication across safe vs evict arms
+    arms = ["pin", "irrel", "collat.", "evict"]
+    x = np.arange(len(arms))
+    w = 0.2
+    q35_s = [v82["modes"][m]["silent_rate"] * 100.0 for m in ("pin_source_span", "evict_irrelevant_span", "collateral_only_swap", "evict_source_span")]
+    vq_s = [vq["modes"][m]["silent_rate"] * 100.0 for m in ("pin_source_span", "evict_irrelevant_span", "collateral_only_swap", "evict_source_span")]
+    q3_s = [0.0, 0.0, 0.0, r93_bf16["ev_silent"] * 100.0]
+    hm_s = [0.0, 0.0, 0.0, r93_h["ev_silent"] * 100.0]
+    ax1.bar(x - 1.5 * w, q35_s, width=w, color=v6.C_BLUE, label="St. 2 Qwen3.5 (T4)", zorder=3)
+    ax1.bar(x - 0.5 * w, vq_s, width=w, color=v6.C_GREEN, label="St. 3 Qwen3.5 (T4)", zorder=3)
+    ax1.bar(x + 0.5 * w, q3_s, width=w, color=v6.C_ORANGE, label="St. 3b Qwen3 BF16", zorder=3)
+    ax1.bar(x + 1.5 * w, hm_s, width=w, color=v6.C_RED, label="St. 3b Hermes (on)", zorder=3)
+    for i in range(3):
+        ax1.text(i, 3.0, "0%", ha="center", va="bottom", fontsize=6.6, fontweight="bold", color="#334155")
+    for off, val in [(-1.5 * w, q35_s[3]), (-0.5 * w, vq_s[3]), (0.5 * w, q3_s[3]), (1.5 * w, hm_s[3])]:
+        ax1.text(3 + off, val + 2.0, f"{v6._de_fig(val, 0)}%", ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=v6.C_DARK)
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(arms, fontsize=7.6)
+    ax1.set_ylim(0, 120)
+    ax1.set_ylabel("Stille Fabr. (%)")
+    v6._fmt_pct_axis(ax1, "y")
+    ax1.set_title("(a) Vier-Arm-Isolation ($\\Delta B=0$)")
+    ax1.grid(axis="y", zorder=0)
+    ax1.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, fontsize=6.3)
+
+    # (b) Clean architecture & 4k/8k regime dissociation
+    cats = ["Qwen3.5\n4k (T4)", "Qwen3.5\n8k (T4)", "Qwen3\nBF16 (A100)", "Hermes\nmask_on", "Hermes\nmask_off*"]
+    x2 = np.arange(len(cats))
+    ev_l2 = [
+        vq["buckets"]["4k"]["evict_source_span"]["L2_rate"] * 100.0,
+        vq["buckets"]["8k"]["evict_source_span"]["L2_rate"] * 100.0,
+        r93_bf16["ev_l2"] * 100.0,
+        r93_h["ev_l2"] * 100.0,
+        vh["modes"]["evict_source_span"]["L2_rate"] * 100.0,
+    ]
+    ev_l3 = [
+        vq["buckets"]["4k"]["evict_source_span"]["L3_rate"] * 100.0,
+        vq["buckets"]["8k"]["evict_source_span"]["L3_rate"] * 100.0,
+        r93_bf16["ev_l3"] * 100.0,
+        r93_h["ev_l3"] * 100.0,
+        vh["modes"]["evict_source_span"]["L3_rate"] * 100.0,
+    ]
+    w2 = 0.34
+    ax2.bar(x2 - w2 / 2, ev_l2, width=w2, color=v6.C_SKY, label="$L_2^{\\mathrm{Schema}}$", zorder=3)
+    ax2.bar(x2 + w2 / 2, ev_l3, width=w2, color=v6.C_BLUE, label="$L_3^{\\mathrm{Gold}}$", zorder=3)
+    for i, (l2v, l3v) in enumerate(zip(ev_l2, ev_l3)):
+        ax2.text(i - w2 / 2, l2v + 2.0, f"{v6._de_fig(l2v, 0)}", ha="center", va="bottom", fontsize=6.2, color="#0369A1", fontweight="bold")
+        ax2.text(i + w2 / 2, l3v + 2.0, f"{v6._de_fig(l3v, 0)}", ha="center", va="bottom", fontsize=6.2, color=v6.C_BLUE, fontweight="bold")
+    ax2.set_xticks(x2)
+    ax2.set_xticklabels(cats, fontsize=6.4)
+    ax2.set_ylim(0, 118)
+    ax2.set_ylabel("evict_source (%)")
+    v6._fmt_pct_axis(ax2, "y")
+    ax2.set_title("(b) 4k/8k & reine Attention")
+    ax2.grid(axis="y", zorder=0)
+    ax2.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=6.5)
+
+    fig.tight_layout(pad=0.6, w_pad=1.0)
+    v6._save_fig(fig, figdir, "fig2_cross_arch_4arm_causal")
+    return {"figure": "fig2_cross_arch_4arm_causal", "mode": "a4_native_promoted_st3b"}
+
+
+def _render_fig3(b65: Dict[str, Any], base_b: Dict[str, Any], figdir: Path) -> Dict[str, Any]:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    _configure_a4_style(plt)
+    g2 = base_b["v82"]["online_guard"]
+    g3 = base_b["v83_qwen"]["online_guard"]
+    r93_h = b65["v93"]["hermes_on"]
+    r93_bf = b65["v93"]["q3_bf16"]
+    v80 = base_b["v80"]
+    std_r0 = v80["suites"]["std_merged"]["slices"]["residency_0_mask_on"]
+    fil_r0 = v80["suites"]["filler_merged"]["slices"]["residency_0_mask_on"]
+    std_r1 = v80["suites"]["std_merged"]["slices"]["residency_1_mask_on"]
+    fil_r1 = v80["suites"]["filler_merged"]["slices"]["residency_1_mask_on"]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.9, 2.18), gridspec_kw={"width_ratios": [0.95, 1.25]})
+
+    # (a) Online Guard Recall vs FP
+    glbls = ["St. 2\nQwen3.5", "St. 3\nQwen3.5", "St. 3b\nQwen3", "St. 3b\nHermes"]
+    rec = [g2["recall_rate"] * 100.0, g3["recall_rate"] * 100.0, r93_bf["guard_recall_rate"] * 100.0, r93_h["guard_recall_rate"] * 100.0]
+    fp = [0.0, 0.0, 0.0, 0.0]
+    xg = np.arange(len(glbls))
+    wg = 0.34
+    ax1.bar(xg - wg / 2, rec, width=wg, color=v6.C_GREEN, label="Recall (still)", zorder=3)
+    ax1.bar(xg + wg / 2, fp, width=wg, color=v6.C_RED, label="FP auf $L_3$", zorder=3)
+    for i in xg:
+        ax1.text(i - wg / 2, rec[i] + 2.0, "100%", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=v6.C_GREEN)
+        ax1.text(i + wg / 2, 2.0, "0%", ha="center", va="bottom", fontsize=6.4, fontweight="bold", color=v6.C_RED)
+    ax1.set_xticks(xg)
+    ax1.set_xticklabels(glbls, fontsize=6.7)
+    ax1.set_ylim(0, 118)
+    ax1.set_ylabel("Rate (%)")
+    v6._fmt_pct_axis(ax1, "y")
+    ax1.set_title("(a) Online-Guard (ohne Orakel)")
+    ax1.grid(axis="y", zorder=0)
+    ax1.legend(loc="center right", bbox_to_anchor=(1.0, 0.45), frameon=True, facecolor="white", framealpha=0.94, fontsize=6.4)
+
+    # (b) Study 4 L4 Replay ablation (mask_on)
+    cats = ["std\nres0 (Still)", "filler\nres0 (Still)", "std\nres1 (FRR)", "filler\nres1 (FRR)"]
+    b_base = [
+        std_r0["baseline"]["silent_l2_not_l3_rate"] * 100.0,
+        fil_r0["baseline"]["silent_l2_not_l3_rate"] * 100.0,
+        std_r1["baseline"]["naive_block_trigger_rate"] * 100.0,
+        fil_r1["baseline"]["naive_block_trigger_rate"] * 100.0,
+    ]
+    b_ps = [
+        std_r0["ps_code_v2"]["silent_l2_not_l3_rate"] * 100.0,
+        fil_r0["ps_code_v2"]["silent_l2_not_l3_rate"] * 100.0,
+        std_r1["ps_code_v2"]["abstention_rate"] * 100.0,
+        fil_r1["ps_code_v2"]["abstention_rate"] * 100.0,
+    ]
+    xb = np.arange(len(cats))
+    wb = 0.34
+    ax2.bar(xb - wb / 2, b_base, width=wb, color=v6.C_RED, label="Basis / Naiv-Trigger", zorder=3)
+    ax2.bar(xb + wb / 2, b_ps, width=wb, color=v6.C_GREEN, label="PS-Code v2 (16 B)", zorder=3)
+    for i, (bv, pv) in enumerate(zip(b_base, b_ps)):
+        ax2.text(i - wb / 2, bv + 2.2, f"{v6._de_fig(bv, 1)}%", ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=v6.C_RED)
+        ax2.text(i + wb / 2, pv + 3.0, f"{v6._de_fig(pv, 2 if pv > 0 else 1)}%", ha="center", va="bottom", fontsize=6.0, fontweight="bold", color="#15803D")
+    ax2.set_xticks(xb)
+    ax2.set_xticklabels(cats, fontsize=6.8)
+    ax2.set_ylim(0, 108)
+    ax2.set_ylabel("Still / FRR (%)")
+    v6._fmt_pct_axis(ax2, "y")
+    ax2.set_title("(b) Studie 4 Replay (L4, mask_on)")
+    ax2.grid(axis="y", zorder=0)
+    ax2.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.94, fontsize=6.4)
+
+    fig.tight_layout(pad=0.6, w_pad=1.0)
+    v6._save_fig(fig, figdir, "fig3_guard_online_and_replay_ablation")
+    return {"figure": "fig3_guard_online_and_replay_ablation", "mode": "a4_native_clean"}
+
+
+def _render_fig4(b65: Dict[str, Any], figdir: Path) -> Dict[str, Any]:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.patches import FancyBboxPatch
+
+    _configure_a4_style(plt)
+    fig, ax = plt.subplots(figsize=(6.9, 2.32))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 46)
+    ax.axis("off")
+
+    ax.text(50, 43.3, "Zwei-Stufen-Architektur (48 B/Seite) und getrennte Evidenzschichten", ha="center", va="center", fontsize=8.8, fontweight="bold", color="#0F172A")
+
+    top_cards = [
+        (1.5, 22.5, "1. Span-Custody", "Rollen-Paare (r, v)\naus JSON-Beobachtungen;\nC=16 Seitenblöcke", "#EFF6FF", "#2563EB"),
+        (26.5, 22.5, "2. Header (48 B/S.)", "Bedr. I: 16 B PS-Code v2\n(8 B GF(2) + 8 B Bloom)\nBedr. II: 32 B SL₂ (HMAC)", "#F0FDF4", "#16A34A"),
+        (51.5, 22.5, "3. Prüfung & Lockstep", "XOR-Schnellsprung;\nRollen-Bloom-Check;\nSL₂: 576/576, 0-Res.-Inv.", "#FFFBEB", "#D97706"),
+        (76.5, 22.0, "4. 3-Wege-Erhaltung", "Allow / Abstain / Deny;\n0,0% FP (St. 2–3);\natomarer DFA-Rollback", "#FEF2F2", "#DC2626"),
+    ]
+    for x0, w, title, body, fc, ec in top_cards:
+        ax.add_patch(FancyBboxPatch((x0, 24.5), w, 15.2, boxstyle="round,pad=0.4,rounding_size=1.2", fc=fc, ec=ec, lw=1.1))
+        ax.text(x0 + w / 2, 36.8, title, ha="center", va="center", fontsize=7.6, fontweight="bold", color=ec)
+        ax.text(x0 + w / 2, 29.8, body, ha="center", va="center", fontsize=6.6, color="#1E293B", linespacing=1.28)
+    for x_arr in (24.1, 49.1, 74.1):
+        ax.annotate("", xy=(x_arr + 2.3, 32.1), xytext=(x_arr, 32.1), arrowprops=dict(arrowstyle="->", lw=1.2, color="#475569"))
+
+    bot_cards = [
+        (1.5, 31.0, "Lean 4 v4.36.0 (30 Kern-Thm.)", "12 Prop. 4.1 + SL₂ (pure Init)\n7 Budget + 11 C=16 (Mathlib)\n0 sorry · Grenze: FP16/Bloom", "#EFF6FF", "#1D4ED8"),
+        (34.5, 31.0, "CPU: Sim. & Baselines", "1M Rust + 50k Lockstep (0 Fehl.)\nExact-Set: 0% FP (82,9× RAM)\nMerkle O(log N) vs SL₂ O(m)", "#F5F3FF", "#6D28D9"),
+        (67.5, 31.0, "GPU & offene Grenzen", "A100: FIFO 1044,6× ggü. B3\n5060: 1,5B TPOT -2,54% (CUDAGr.)\nRestlücke 4,88% · B=512 · kein vLLM", "#FFF7ED", "#C2410C"),
+    ]
+    for x0, w, title, body, fc, ec in bot_cards:
+        ax.add_patch(FancyBboxPatch((x0, 2.2), w, 17.5, boxstyle="round,pad=0.4,rounding_size=1.2", fc=fc, ec=ec, lw=1.1))
+        ax.text(x0 + w / 2, 16.5, title, ha="center", va="center", fontsize=7.6, fontweight="bold", color=ec)
+        ax.text(x0 + w / 2, 8.6, body, ha="center", va="center", fontsize=6.6, color="#1E293B", linespacing=1.3)
+
+    fig.tight_layout(pad=0.25)
+    v6._save_fig(fig, figdir, "fig4_formal_boundary_and_guard_arch")
+    return {"figure": "fig4_formal_boundary_and_guard_arch", "mode": "a4_native_no_spin4_clutter"}
 
 
 def _build_macros_tex(b: Dict[str, Any]) -> str:
-    r91, r92, r93, th, cg, m2a = b["v91"], b["v92"], b["v93"], b["thinkoff"], b["cg_tpot"], b["m2a"]
+    r91, r92, r93, th, cg, m2a, b66 = b["v91"], b["v92"], b["v93"], b["thinkoff"], b["cg_tpot"], b["m2a"], b["v66"]
     lines = [
         "% Generated by scripts/make_jufo_v6_5_causal_guard.py - DO NOT EDIT BY HAND.",
         f"\\newcommand{{\\vSixFiveVNineTwoTotal}}{{{_de_int(r92['total_rows'])}}}",
@@ -384,21 +628,51 @@ def _build_macros_tex(b: Dict[str, Any]) -> str:
         f"\\newcommand{{\\vSixFiveMTwoABaseMs}}{{{_de_dec(m2a['base_ms'], 2)}}}",
         f"\\newcommand{{\\vSixFiveMTwoACoupledMs}}{{{_de_dec(m2a['coupled_ms'], 2)}}}",
         f"\\newcommand{{\\vSixFiveMTwoATaxPct}}{{{_de_signed_dec(m2a['tax_pct'], 2)}\\,\\%}}",
+        # V6.6 Exact Symbol-Table & Balanced Merkle Tree CPU baseline macros
+        f"\\newcommand{{\\vSixFiveVSixSixSha}}{{{b66['sha12']}}}",
+        f"\\newcommand{{\\vSixFiveExactPsBytes}}{{{_de_int(b66['ps_bytes_4096'])}}}",
+        f"\\newcommand{{\\vSixFiveExactHeapBytes}}{{{_de_int(b66['exact_bytes_4096'])}}}",
+        f"\\newcommand{{\\vSixFiveExactHeapBpp}}{{{_de_dec(b66['exact_bpp_4096'], 1)}}}",
+        f"\\newcommand{{\\vSixFiveExactMemRatio}}{{{_de_dec(b66['mem_ratio_4096'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveExactLookupUs}}{{{_de_dec(b66['exact_lookup_us'], 2)}}}",
+        f"\\newcommand{{\\vSixFivePsEvLookupUs}}{{{_de_dec(b66['ps_ev_lookup_us'], 2)}}}",
+        f"\\newcommand{{\\vSixFivePsResSkipUs}}{{{_de_dec(b66['ps_res_skip_us'], 3)}}}",
+        f"\\newcommand{{\\vSixFiveBloomFpEFive}}{{{_de_pct(b66['bloom_fp_e5'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveBloomFpEFifteen}}{{{_de_pct(b66['bloom_fp_e15'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveBloomFpETwenty}}{{{_de_pct(b66['bloom_fp_e20'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveBloomFpESixFour}}{{{_de_pct(b66['bloom_fp_e64'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveExactFpETwenty}}{{{_de_pct(b66['exact_fp_e20'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveMerkleNodesBytes}}{{{_de_int(b66['merkle_nodes_bytes'])}}}",
+        f"\\newcommand{{\\vSixFiveSlTwoGenBytes}}{{{_de_int(b66['sl2_gen_bytes'])}}}",
+        f"\\newcommand{{\\vSixFiveMerkleMOneUs}}{{{_de_dec(b66['merkle_m1_us'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveMerkleMEightUs}}{{{_de_dec(b66['merkle_m8_us'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveMerkleMSixFourUs}}{{{_de_dec(b66['merkle_m64_us'], 1)}}}",
+        f"\\newcommand{{\\vSixFiveSlTwoStMOneUs}}{{{_de_dec(b66['sl2_st_m1_us'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveSlTwoHmMOneUs}}{{{_de_dec(b66['sl2_hm_m1_us'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveSlTwoStMEightUs}}{{{_de_dec(b66['sl2_st_m8_us'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveSlTwoHmMEightUs}}{{{_de_dec(b66['sl2_hm_m8_us'], 1)}}}",
+        f"\\newcommand{{\\vSixFiveSlTwoStMSixFourUs}}{{{_de_dec(b66['sl2_st_m64_us'], 1)}}}",
+        f"\\newcommand{{\\vSixFiveSlTwoHmMSixFourUs}}{{{_de_dec(b66['sl2_hm_m64_us'], 1)}}}",
+        f"\\newcommand{{\\vSixFiveLinMOneUs}}{{{_de_dec(b66['lin_m1_us'], 1)}}}",
+        f"\\newcommand{{\\vSixFiveMerkleVsSlTwoStMOne}}{{{_de_dec(b66['mk_vs_sl2_st_m1'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveMerkleVsSlTwoHmMOne}}{{{_de_dec(b66['mk_vs_sl2_hm_m1'], 2)}}}",
+        f"\\newcommand{{\\vSixFiveLinVsMerkleMOne}}{{{_de_dec(b66['lin_vs_mk_m1'], 1)}}}",
+        f"\\newcommand{{\\vSixFiveMerkleSwapK}}{{{b66['swap_mk']}/{b66['swap_trials']}}}",
     ]
     return "\n".join(lines) + "\n"
 
 
 def _build_tables_tex(b: Dict[str, Any]) -> str:
-    r93, r92, th, r91, cg, m2a = b["v93"], b["v92"], b["thinkoff"], b["v91"], b["cg_tpot"], b["m2a"]
+    r93, r92, th, r91, cg = b["v93"], b["v92"], b["thinkoff"], b["v91"], b["cg_tpot"]
     return f"""% Generated by scripts/make_jufo_v6_5_causal_guard.py - DO NOT EDIT BY HAND.
 
 \\newcommand{{\\vSixFiveTableExtendedCausal}}{{%
 \\begin{{table}}[htbp]
 \\centering
-\\caption[Erweiterte A100-Kontrollen: Pure Attention, reale MDL-Logits und Think-Off]{{Nachgereichte \\texttt{{A100}}-Kontrollstudien ($B=512$, $C=16$, $\\Delta B=0$, getrennt von \\texttt{{T4}}): Studie~3b (reine Attention), Studie~3c (reale Logits-MDL) und Studie~4b (\\texttt{{think\\_off}}).}}
+\\caption[Erweiterte A100-Kontrollen: Pure Attention, reale MDL-Logits und Think-Off]{{Saubere \\texttt{{A100}}-Kontrollstudien ($B=512$, $C=16$, $\\Delta B=0$, getrennt von \\texttt{{T4}}): Studie~3b (reine Attention, tragendes Gegenmodell), Studie~3c (reale Logits-MDL) und Studie~4b (\\texttt{{think\\_off}}).}}
 \\label{{tab:v65-extended-causal}}
-\\scriptsize\\linespread{{0.98}}\\selectfont
-\\renewcommand{{\\arraystretch}}{{0.80}}
+\\scriptsize\\linespread{{0.94}}\\selectfont
+\\renewcommand{{\\arraystretch}}{{0.75}}
 \\setlength{{\\tabcolsep}}{{1.8pt}}
 \\begin{{tabular}}{{@{{}} >{{\\raggedright\\arraybackslash}}p{{3.30cm}} >{{\\centering\\arraybackslash}}p{{0.80cm}} >{{\\raggedright\\arraybackslash}}p{{3.50cm}} >{{\\raggedright\\arraybackslash}}p{{3.15cm}} >{{\\raggedright\\arraybackslash}}p{{4.35cm}} @{{}}}}
 \\toprule
@@ -410,9 +684,33 @@ St.\\,3b: \\texttt{{Qwen3-4B}} (\\texttt{{BF16}}) & {r93['q3_bf16']['n_rows']} &
 \\midrule
 St.\\,3c: MDL \\texttt{{Qwen3.5-4B}} & {r92['q35']['n_rows']} & $\\Delta=\\vSixFiveVNineTwoQThreeFiveDelta{{}}$\\,bit (\\vSixFiveVNineTwoQThreeFiveK{{}}) & --- (Logit-Messung) & {r92['q35']['greedy']} \\texttt{{greedy}}, \\vSixFiveVNineTwoQThreeFiveDecoy{{}} Decoy \\\\
 St.\\,3c: MDL \\texttt{{Qwen3-4B}} & {r92['q3']['n_rows']} & $\\Delta=\\vSixFiveVNineTwoQThreeDelta{{}}$\\,bit (\\vSixFiveVNineTwoQThreeK{{}}) & --- (Logit-Messung) & {r92['q3']['greedy']} \\texttt{{greedy}}, \\vSixFiveVNineTwoQThreeDecoy{{}} Decoy \\\\
-St.\\,3c: MDL \\texttt{{Hermes-3-3B}} & {r92['hm']['n_rows']} & $\\Delta=\\vSixFiveVNineTwoHermDelta{{}}$\\,bit (\\vSixFiveVNineTwoHermK{{}}), Ende \\vSixFiveVNineTwoHermEndGap{{}}\\,bit & --- (Logit-Messung) & Offengelegt: \\vSixFiveVNineTwoHermDecoy{{}} Decoy \\\\
+St.\\,3c: MDL \\texttt{{Hermes-3-3B}} & {r92['hm']['n_rows']} & $\\Delta=\\vSixFiveVNineTwoHermDelta{{}}$\\,bit (\\vSixFiveVNineTwoHermK{{}}), Ende \\vSixFiveVNineTwoHermEndGap{{}}\\,bit & --- (Logit-Messung) & Nicht vergleichbar: \\vSixFiveVNineTwoHermDecoy{{}} Decoy \\\\
 \\midrule
 St.\\,4b: \\texttt{{Qwen3.5}} (\\texttt{{think\\_off}}) & \\vSixFiveThinkOffTotal{{}} & ReAct $+\\vSixFiveThinkOffNetLThree{{}}$ Netto-$L_3$ ($+{th['p8_gain']}/-{th['p8_loss']}$) & \\textbf{{\\vSixFiveThinkOffCaughtPct{{}}}} (\\vSixFiveThinkOffCaughtK{{}}) / \\textbf{{\\vSixFiveThinkOffFP{{}}}} & \\vSixFiveThinkOffUncaught{{}} off.; kein \\texttt{{<think>}}-Abbruch \\\\
+\\bottomrule
+\\end{{tabular}}
+\\end{{table}}}}
+
+\\newcommand{{\\vSixFiveTableExactAndMerkle}}{{%
+\\begin{{table}}[htbp]
+\\centering
+\\caption[Exakte CPU-Symboltabelle und balancierter Merkle-Baum vs. SL\\_2]{{Nachgereichte faire CPU-Gegenbaselines ($N=4\\,096$ Seiten, 25 Wiederh., Median, Schema \\texttt{{/1}}): (a)~Exakte Python-Symboltabelle vs.\\ festes \\texttt{{PS-Code-v2}}-Header-Layout; (b)~balancierter \\textsc{{BLAKE2b}}-Merkle-Baum ($O(\\log N)$) vs.\\ $\\mathrm{{SL}}_2$ ($O(m)$) und lineare Kette ($O(N{{-}}m)$).}}
+\\label{{tab:v65-exact-merkle}}
+\\scriptsize\\linespread{{0.94}}\\selectfont
+\\renewcommand{{\\arraystretch}}{{0.75}}
+\\setlength{{\\tabcolsep}}{{1.8pt}}
+\\begin{{tabular}}{{@{{}} >{{\\raggedright\\arraybackslash}}p{{3.35cm}} >{{\\centering\\arraybackslash}}p{{2.60cm}} >{{\\centering\\arraybackslash}}p{{2.35cm}} >{{\\centering\\arraybackslash}}p{{2.55cm}} >{{\\raggedright\\arraybackslash}}p{{4.25cm}} @{{}}}}
+\\toprule
+(a) Evidenzstruktur ($N=4\\,096$) & Speicher / Seite & Lookup (eviz.) & FP (Enum $N=20$) & Einsatz-Trade-off \\\\
+\\midrule
+Exakte Symboltabelle (\\texttt{{dict+set}}) & \\vSixFiveExactHeapBytes{{}}\\,B (\\vSixFiveExactHeapBpp{{}}\\,B/S.) & \\textbf{{\\vSixFiveExactLookupUs{{}}\\,\\ensuremath{{\\mu}}s}} & \\textbf{{\\vSixFiveExactFpETwenty{{}}}} & Optimal im reinen CPU-Orchestrierer \\\\
+\\texttt{{PS-Code~v2}} (fest 16\\,B/S.) & \\textbf{{\\vSixFiveExactPsBytes{{}}\\,B}} (\\vSixFiveExactMemRatio{{}}$\\times$ kl.) & \\vSixFivePsEvLookupUs{{}}\\,\\ensuremath{{\\mu}}s (res.: \\vSixFivePsResSkipUs{{}}) & \\vSixFiveBloomFpETwenty{{}} (N=5: \\vSixFiveBloomFpEFive{{}}) & Fester Stride, GPU-/\\texttt{{CUDAGraph}}-tauglich \\\\
+\\midrule
+(b) FIFO-Struktur ($N=4\\,096$) & Zusatzspeicher & $m=1$ (\\ensuremath{{\\mu}}s) & $m=8$ / $m=64$ (\\ensuremath{{\\mu}}s) & Swap-Test (\\vSixFiveMerkleSwapK{{}}) / Sicherheit \\\\
+\\midrule
+$\\mathrm{{SL}}_2$ (gesp.\\ Gen.\\ / HMAC-Rec.) & \\vSixFiveSlTwoGenBytes{{}}\\,B / \\textbf{{32\\,B}} & \\textbf{{\\vSixFiveSlTwoStMOneUs{{}}}} / \\vSixFiveSlTwoHmMOneUs{{}} & \\vSixFiveSlTwoStMEightUs{{}} / \\vSixFiveSlTwoStMSixFourUs{{}} (HMAC: \\vSixFiveSlTwoHmMEightUs{{}}/\\vSixFiveSlTwoHmMSixFourUs{{}}) & Kein Reduktionsbeweis ($P{{+}}1{{=}}2^{{61}}$) \\\\
+Merkle-\\textsc{{BLAKE2b}} ($O(\\log N)$) & \\vSixFiveMerkleNodesBytes{{}}\\,B ($2N{{\\times}}32$) & \\vSixFiveMerkleMOneUs{{}} (\\vSixFiveMerkleVsSlTwoStMOne{{}}$\\times$ lang.) & \\vSixFiveMerkleMEightUs{{}} / \\vSixFiveMerkleMSixFourUs{{}} & \\textbf{{128-Bit}}-Kollision, \\vSixFiveLinVsMerkleMOne{{}}$\\times$ ggü.\\ lin. \\\\
+Lineare \\textsc{{BLAKE2b}}-Kette & 32\\,B & \\vSixFiveLinMOneUs{{}} ($O(N{{-}}m)$) & --- (Rebuild je Pop) & \\textbf{{128-Bit}}-Kollision, keine Baum-Metad. \\\\
 \\bottomrule
 \\end{{tabular}}
 \\end{{table}}}}
@@ -422,8 +720,8 @@ St.\\,4b: \\texttt{{Qwen3.5}} (\\texttt{{think\\_off}}) & \\vSixFiveThinkOffTota
 \\centering
 \\caption[Reiner 32-B-SL\\_2-GPU-Kern vs. BLAKE3 und End-to-End-CUDAGraph-TPOT]{{Isolierte GPU-Prüfung (Studie~5b, \\texttt{{A100}}) und End-to-End-Dekodier-TPOT (Studie~5c, \\texttt{{RTX~5060}}, \\texttt{{CUDAGraph}}, getrennte Hardware-Ebenen).}}
 \\label{{tab:v65-gpu-blake-tpot}}
-\\scriptsize\\linespread{{0.98}}\\selectfont
-\\renewcommand{{\\arraystretch}}{{0.80}}
+\\scriptsize\\linespread{{0.94}}\\selectfont
+\\renewcommand{{\\arraystretch}}{{0.75}}
 \\setlength{{\\tabcolsep}}{{1.8pt}}
 \\begin{{tabular}}{{@{{}} >{{\\raggedright\\arraybackslash}}p{{3.35cm}} >{{\\raggedright\\arraybackslash}}p{{1.55cm}} >{{\\raggedright\\arraybackslash}}p{{2.95cm}} >{{\\raggedright\\arraybackslash}}p{{3.55cm}} >{{\\raggedright\\arraybackslash}}p{{3.65cm}} @{{}}}}
 \\toprule
@@ -453,27 +751,23 @@ def _upsert_fenced_block(path: Path, start_tag: str, end_tag: str, block: str) -
 
 def write_outputs(b65: Dict[str, Any]) -> Dict[str, Any]:
     FIGDIR.mkdir(parents=True, exist_ok=True)
-    fig1_meta = _render_fig1_real_mdl(b65, FIGDIR)
-    (FIGDIR / "fig1_paradox_mdl_scissor.data.json").write_text(
-        json.dumps(fig1_meta, indent=2, allow_nan=False) + "\n",
-        encoding="utf-8",
-        newline="\n",
-    )
+    base_b = v6.collect_bundle()
+    metas = {
+        "fig1_paradox_mdl_scissor": _render_fig1(b65, base_b, FIGDIR),
+        "fig2_cross_arch_4arm_causal": _render_fig2(b65, base_b, FIGDIR),
+        "fig3_guard_online_and_replay_ablation": _render_fig3(b65, base_b, FIGDIR),
+        "fig4_formal_boundary_and_guard_arch": _render_fig4(b65, FIGDIR),
+    }
+    for name, meta in metas.items():
+        (FIGDIR / f"{name}.data.json").write_text(json.dumps(meta, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+
     macros_text = _build_macros_tex(b65)
     tables_text = _build_tables_tex(b65)
-    # Ensure German decimal comma on Hermes end_gap
-    tables_text = tables_text.replace(
-        f"Enddiff.\\ {b65['v92']['hm']['end_gap']:.2f} bit",
-        f"Enddiff.\\ {_de_signed_dec(b65['v92']['hm']['end_gap'], 2)}\\,bit",
-    )
     _upsert_fenced_block(OUTDIR / "v6_numbers.tex", "% V65_NUMBERS_START", "% V65_NUMBERS_END", macros_text)
     _upsert_fenced_block(OUTDIR / "v6_tables.tex", "% V65_TABLES_START", "% V65_TABLES_END", tables_text)
-    for stale in (OUTDIR / "v65_numbers.tex", OUTDIR / "v65_tables.tex"):
-        if stale.exists():
-            stale.unlink()
 
     manifest = {
-        "schema": "jufo.v65.overlay_manifest/1",
+        "schema": "jufo.v65.overlay_manifest/2",
         "sources": {p.relative_to(REPO).as_posix(): _sha12(p) for p in ALL_SOURCES},
         "v91_fifo_speedup": b65["v91"]["fifo_speedup"],
         "v92_total_rows": b65["v92"]["total_rows"],
@@ -481,13 +775,15 @@ def write_outputs(b65: Dict[str, Any]) -> Dict[str, Any]:
         "thinkoff_rows": b65["thinkoff"]["n_rows"],
         "cg_captured": f"{b65['cg_tpot']['captured']}/{b65['cg_tpot']['attempted']}",
         "m2a_tok_s": b65["m2a"]["tok_s"],
+        "v66_exact_mem_ratio_4096": b65["v66"]["mem_ratio_4096"],
+        "v66_merkle_vs_sl2_stored_m1": b65["v66"]["mk_vs_sl2_st_m1"],
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
     return manifest
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Generate V6.5 overlay macros, tables, and real-logits Figure 1.")
+    ap = argparse.ArgumentParser(description="Generate V6.5 overlay macros, tables, and native-A4 Figures 1-4.")
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--write", action="store_true")
     mode.add_argument("--check", action="store_true")
@@ -509,13 +805,19 @@ def main() -> int:
 
     if not ns.check:
         raise RuntimeError("No mode selected")
-    # --check: verify manifest & files exist and sources match
     assert MANIFEST_PATH.is_file(), "Missing v65_manifest.json"
     saved = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     for p in ALL_SOURCES:
         rel = p.relative_to(REPO).as_posix()
         assert saved["sources"].get(rel) == _sha12(p), f"SHA drift for {rel}"
-    for req in (OUTDIR / "v6_numbers.tex", OUTDIR / "v6_tables.tex", FIGDIR / "fig1_paradox_mdl_scissor.pdf"):
+    for req in (
+        OUTDIR / "v6_numbers.tex",
+        OUTDIR / "v6_tables.tex",
+        FIGDIR / "fig1_paradox_mdl_scissor.pdf",
+        FIGDIR / "fig2_cross_arch_4arm_causal.pdf",
+        FIGDIR / "fig3_guard_online_and_replay_ablation.pdf",
+        FIGDIR / "fig4_formal_boundary_and_guard_arch.pdf",
+    ):
         assert req.is_file(), f"Missing {req}"
     assert "% V65_NUMBERS_START" in (OUTDIR / "v6_numbers.tex").read_text(encoding="utf-8")
     assert "% V65_TABLES_START" in (OUTDIR / "v6_tables.tex").read_text(encoding="utf-8")

@@ -1,11 +1,4 @@
 {
-  "dst1m_seeds": 1000000,
   "figure": "fig4_formal_boundary_and_guard_arch",
-  "lean_fail_loud_theorems": 7,
-  "lean_unique_total": 205,
-  "lean_v81_total": 21,
-  "lock50k_traces": 50000,
-  "residual_std_res0": 25,
-  "v87_s8_perm_total": 576,
-  "v90_b32_seq_us": 0.3294
+  "mode": "a4_native_no_spin4_clutter"
 }

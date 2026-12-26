@@ -1,38 +1,4 @@
 {
   "figure": "fig3_guard_online_and_replay_ablation",
-  "online_abstain": [
-    17.5,
-    22.115384615384613,
-    2.8846153846153846
-  ],
-  "online_fp": [
-    0.0,
-    0.0,
-    0.0
-  ],
-  "online_recall": [
-    100.0,
-    100.0,
-    100.0
-  ],
-  "replay_bars": {
-    "baseline_or_naive": [
-      70.5078,
-      84.2541,
-      35.2054,
-      32.9188
-    ],
-    "ps_code_v2": [
-      4.8828000000000005,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "unkeyed": [
-      21.6797,
-      21.547,
-      0.0,
-      0.0
-    ]
-  }
+  "mode": "a4_native_clean"
 }

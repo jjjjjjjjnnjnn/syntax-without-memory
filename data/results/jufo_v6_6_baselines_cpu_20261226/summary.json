@@ -1,0 +1,150 @@
+{
+  "schema": "jufo.v66.cpu_exact_and_merkle_baselines/1",
+  "python_version": "3.12.8",
+  "warmup": 5,
+  "repeats": 25,
+  "exact_symbol_table_vs_pscode": {
+    "page_scaling": [
+      {
+        "n_pages": 32,
+        "ps_code_v2_fixed_bytes": 512,
+        "ps_code_v2_bytes_per_page": 16,
+        "exact_python_heap_bytes": 42725,
+        "exact_python_bytes_per_page": 1335.2,
+        "heap_over_ps_ratio": 83.45,
+        "exact_lookup_median_us": 0.2281,
+        "ps_evicted_bloom_lookup_median_us": 5.2313,
+        "ps_resident_xor_skip_median_us": 0.0688
+      },
+      {
+        "n_pages": 256,
+        "ps_code_v2_fixed_bytes": 4096,
+        "ps_code_v2_bytes_per_page": 16,
+        "exact_python_heap_bytes": 340045,
+        "exact_python_bytes_per_page": 1328.3,
+        "heap_over_ps_ratio": 83.02,
+        "exact_lookup_median_us": 0.2125,
+        "ps_evicted_bloom_lookup_median_us": 8.9156,
+        "ps_resident_xor_skip_median_us": 0.0566
+      },
+      {
+        "n_pages": 4096,
+        "ps_code_v2_fixed_bytes": 65536,
+        "ps_code_v2_bytes_per_page": 16,
+        "exact_python_heap_bytes": 5435725,
+        "exact_python_bytes_per_page": 1327.1,
+        "heap_over_ps_ratio": 82.94,
+        "exact_lookup_median_us": 0.1709,
+        "ps_evicted_bloom_lookup_median_us": 9.6084,
+        "ps_resident_xor_skip_median_us": 0.0574
+      }
+    ],
+    "enum_saturation": [
+      {
+        "n_enum": 5,
+        "n_negative_probes": 10000,
+        "bloom_fill_fraction": 0.5625,
+        "bloom_fp_count": 176,
+        "bloom_fp_rate": 0.0176,
+        "exact_set_fp_count": 0,
+        "exact_set_fp_rate": 0.0
+      },
+      {
+        "n_enum": 15,
+        "n_negative_probes": 10000,
+        "bloom_fill_fraction": 0.9062,
+        "bloom_fp_count": 3837,
+        "bloom_fp_rate": 0.3837,
+        "exact_set_fp_count": 0,
+        "exact_set_fp_rate": 0.0
+      },
+      {
+        "n_enum": 20,
+        "n_negative_probes": 10000,
+        "bloom_fill_fraction": 0.9375,
+        "bloom_fp_count": 5275,
+        "bloom_fp_rate": 0.5275,
+        "exact_set_fp_count": 0,
+        "exact_set_fp_rate": 0.0
+      },
+      {
+        "n_enum": 64,
+        "n_negative_probes": 10000,
+        "bloom_fill_fraction": 1.0,
+        "bloom_fp_count": 10000,
+        "bloom_fp_rate": 1.0,
+        "exact_set_fp_count": 0,
+        "exact_set_fp_rate": 0.0
+      }
+    ],
+    "note": "In-process CPU Python dict+set exact symbol table eliminates Bloom FP (0.00%) with ~KiB-to-MiB heap footprint, whereas PS-Code v2 keeps constant 16 B/page contiguous metadata suitable for fixed-stride GPU block tables, CUDAGraph capture, zero heap allocation, and O(1) resident GF(2) zero-skip."
+  },
+  "merkle_vs_sl2_vs_linear_blake2b": {
+    "n_pages": 4096,
+    "aux_memory_bytes": {
+      "sl2_state_only": 32,
+      "sl2_with_stored_gen_headers": 131072,
+      "merkle_blake2b_tree_nodes": 262144,
+      "linear_blake2b_state_only": 32
+    },
+    "build_median_us": {
+      "sl2_stored_mul_only": 6190.6,
+      "merkle_blake2b_tree": 4750.4,
+      "linear_blake2b_chain": 6107.0
+    },
+    "fifo_front_pop": [
+      {
+        "m": 1,
+        "sl2_stored_inv_us": 1.1,
+        "sl2_hmac_recompute_us": 4.9,
+        "merkle_blake2b_ologn_us": 14.2,
+        "linear_blake2b_rebuild_us": 5904.8,
+        "merkle_over_sl2_stored_ratio": 12.91,
+        "merkle_over_sl2_hmac_ratio": 2.9,
+        "linear_over_merkle_ratio": 415.83
+      },
+      {
+        "m": 8,
+        "sl2_stored_inv_us": 7.3,
+        "sl2_hmac_recompute_us": 41.1,
+        "merkle_blake2b_ologn_us": 116.55,
+        "linear_blake2b_rebuild_us": 5377.9,
+        "merkle_over_sl2_stored_ratio": 15.97,
+        "merkle_over_sl2_hmac_ratio": 2.84,
+        "linear_over_merkle_ratio": 46.14
+      },
+      {
+        "m": 64,
+        "sl2_stored_inv_us": 106.2,
+        "sl2_hmac_recompute_us": 510.3,
+        "merkle_blake2b_ologn_us": 905.9,
+        "linear_blake2b_rebuild_us": 5663.7,
+        "merkle_over_sl2_stored_ratio": 8.53,
+        "merkle_over_sl2_hmac_ratio": 1.78,
+        "linear_over_merkle_ratio": 6.25
+      }
+    ],
+    "suffix_rollback": [
+      {
+        "k": 1,
+        "sl2_stored_inv_us": 2.5,
+        "merkle_blake2b_ologn_us": 26.3,
+        "linear_blake2b_rebuild_us": 5572.0
+      },
+      {
+        "k": 64,
+        "sl2_stored_inv_us": 53.9,
+        "merkle_blake2b_ologn_us": 845.45,
+        "linear_blake2b_rebuild_us": 5728.8
+      }
+    ],
+    "swap_detection": {
+      "trials": 1000,
+      "adjacent": 500,
+      "random": 500,
+      "sl2_caught": 1000,
+      "merkle_blake2b_caught": 1000,
+      "linear_blake2b_caught": 1000
+    }
+  }
+}

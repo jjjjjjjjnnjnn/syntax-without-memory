@@ -70,7 +70,7 @@
 \setlist{nosep}
 \setlist[itemize,enumerate]{leftmargin=*}
 \setlist[description]{leftmargin=1.4em,style=sameline}
-\renewcommand{\arraystretch}{0.80}
+\renewcommand{\arraystretch}{0.76}
 \setlength{\emergencystretch}{3em}
 \setcounter{tocdepth}{2}
 
@@ -81,11 +81,11 @@
 \renewcommand{\bottomfraction}{0.86}
 \renewcommand{\textfraction}{0.05}
 \renewcommand{\floatpagefraction}{0.78}
-\setlength{\floatsep}{2pt plus 0.5pt minus 0.5pt}
-\setlength{\textfloatsep}{2pt plus 0.5pt minus 0.5pt}
-\setlength{\intextsep}{2pt plus 0.5pt minus 0.5pt}
-\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
-\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\floatsep}{1.5pt plus 0.5pt minus 0.5pt}
+\setlength{\textfloatsep}{1.5pt plus 0.5pt minus 0.5pt}
+\setlength{\intextsep}{1.5pt plus 0.5pt minus 0.5pt}
+\setlength{\abovedisplayskip}{2.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{2.5pt plus 1pt minus 1pt}
 
 % Deterministisch generierte Makro- und Tabellen-SSOT vor \begin{document}
 \input{v6_numbers.tex}
@@ -112,7 +112,7 @@
 \vspace{1.65cm}
 {\LARGE\bfseries Syntax ohne Gedächtnis: Kausale Abwehr stiller Parameter-Fabrikation unter KV-Eviktion\par}
 \vspace{1.2cm}
-{\large Bytegleiche Vier-Arm-Isolation, nicht-abelsche $\mathrm{SL}_2$-Seiten-Provenienz (opt.\ $\mathrm{Spin}(4)$),\\
+{\large Bytegleiche Vier-Arm-Isolation, nicht-abelsche $\mathrm{SL}_2$-Seiten-Provenienz,\\
 1M-Rust-Simulation und maschinengeprüfte \texttt{Lean-4}-Invarianten\par}
 \vfill
 \begin{tabular}{rl}
@@ -153,13 +153,13 @@ Unterschrift
 {\sloppy
 \section*{Projektüberblick}
 
-Lokale Sprachmodell-Agenten auf speicherbegrenzter Hardware müssen während der Inferenz Einträge aus dem Key-Value-Cache (KV-Cache, hier Budget $B=\vSixBudgetB{}$~Tokens bei physischer Blockgröße \mbox{$C=\vSixBlockSize{}$}) verdrängen. Bei strukturierten Funktionsaufrufen (\emph{Tool-Calls}) entsteht dadurch ein verdecktes Versagensmuster: Hohe Syntaxtreue~-- durch externe Grammatikmasken oder instruktionskonforme Modellgewichte~-- verwandelt verlorene Quelldaten-Evidenz in scheinbar gültiges JSON mit erfundenen Argumentwerten (\emph{stille Parameter-Fabrikation}, $L_2^{\mathrm{Schema}}\land\neg L_3^{\mathrm{Gold}}$). Gestützt auf eine idealisierte Zwei-Teile-MDL-Formulierung ($L(H\mid\mathrm{KV}_t)+L(D\mid H,\mathrm{KV}_t)$) vertieft die Arbeit damit das Ausgangsphänomen der Projektanmeldung (\emph{Wortspur vor Struktur}) zur kausalen Erklärung und mehrschichtigen Abwehr.
+Lokale Sprachmodell-Agenten auf speicherbegrenzter Hardware müssen während der Inferenz Einträge aus dem Key-Value-Cache (KV-Cache; Budget $B=\vSixBudgetB{}$~Tokens, Blockgröße \mbox{$C=\vSixBlockSize{}$}) verdrängen. Bei strukturierten Funktionsaufrufen (\emph{Tool-Calls}) entsteht dadurch ein verdecktes Versagensmuster: Hohe Syntaxtreue verwandelt den Verlust einer Quelldatenseite in scheinbar gültiges JSON mit erfundenen Argumentwerten (\emph{stille Parameter-Fabrikation}, $L_2^{\mathrm{Schema}}\land\neg L_3^{\mathrm{Gold}}$). Gestützt auf eine bedingte NLL-Zerlegung (motiviert durch das MDL-Prinzip) vertieft diese Arbeit die Beobachtung der Projektanmeldung (\emph{Wortspur vor Struktur}) zur kausalen Erklärung und mehrschichtigen Abwehr.
 
-Methodisch isolieren wir den Mechanismus über eine physisch bytegleiche Vier-Arm-Intervention ($\max|\Delta\text{Byte}|=\vSixMatchedByteDelta{}$) auf disjunkten \mbox{$C=\vSixBlockSize{}$}-Seitenmengen. Über \vSixTotalTFoursRows{} kontrollierte \texttt{Tesla-T4}-Läufe (Studien~1--3: $n=\vSixVEightOneN{}$, $\vSixVEightTwoN{}$, $\vSixVThreeQwenN{}$ auf \texttt{Qwen3.5-4B} und $\vSixVThreeHermesN{}$ auf \texttt{Hermes-3-3B}) löst ausschließlich \texttt{evict\_source\_span} kausal \vSixVEightTwoEvictSilent{}--\vSixVThreeQwenEvictSilent{} stille Fabrikation auf \texttt{Qwen3.5-4B} (bzw.\ \vSixVThreeHermesEvictSilent{} auf unmaskiertem \texttt{Hermes-3-3B}) aus, während \texttt{collateral\_only\_swap} bei \vSixVEightTwoCollatSilent{} bleibt.
+Über eine physisch bytegleiche Vier-Arm-Intervention ($\max|\Delta\text{Byte}|=\vSixMatchedByteDelta{}$) über \vSixTotalTFoursRows{} \texttt{Tesla-T4}-Läufe (Studien~1--3) sowie \vSixFiveVNineThreeTotal{} kontrollierte \texttt{NVIDIA-A100}-Läufe (Studie~3b: reines Attention-Modell \texttt{Qwen3-4B} sowie \texttt{Hermes-3-3B} mit \texttt{mask\_on}) löst ausschließlich \texttt{evict\_source\_span} kausal stille Fabrikation aus (\vSixVEightTwoEvictSilent{}--\vSixVThreeQwenEvictSilent{} auf \texttt{Qwen3.5-4B}, \vSixFiveVNineThreeHermSil{} auf \texttt{Hermes~mask\_on}), während \texttt{collateral\_only\_swap} bei \vSixVEightTwoCollatSilent{} bleibt. Reale \texttt{A100}-Logits (Studie~3c, \vSixFiveVNineTwoTotal{}~Zeilen) bestätigen die Kostenkreuzung zwischen $25\,\%$ und $50\,\%$ entfernter Quell-KV.
 
-Als Gegenmaßnahme koppelt \texttt{PS-Code~v2} (\vSixHeaderBytes~B/Seite: \vSixSyndromeBits-Bit-$\mathrm{GF}(2)$-Syndrom plus rollentypisierter \vSixBloomBits-Bit-Bloom-Filter; Bedrohungsmodell~I) strikte Drei-Wege-Erhaltung (\emph{Allow/Abstain/Deny}) ohne Gold-Orakel. Der Online-Guard erzielt in Studien~2--3 \vSixVEightTwoGuardRecall{}~Recall bei \vSixVEightTwoGuardFP{}~Fehlalarmen (\vSixVEightTwoGuardFPLThreeK{}, 0/\vSixVThreeQwenGuardPreserved{}, 0/\vSixVThreeHermesGuardPreserved{}); ergänzende \texttt{NVIDIA-A100}-Kontrollen (Studien~3b/3c/4b: \vSixFiveVNineThreeTotal{}\,Z.\ reine Attention inkl.\ \texttt{Hermes~mask\_on} 60/60, \vSixFiveVNineTwoTotal{}\,Z.\ reale Logits-MDL-Schere, \vSixFiveThinkOffTotal{}\,Z.\ \texttt{think\_off} mit \vSixFiveThinkOffFP{}\,FP) bestätigen den Mechanismus ohne Masken- oder Denkbudget-Konfundierung. Im blinden \texttt{CPU}-Replay über \vSixTotalReplayRows{}~\texttt{NVIDIA-L4}-Zeilen (Studie~4: \vSixReplayMaskOnTotalN{} \texttt{mask\_on}, \vSixReplayMaskOffTotalN{} \texttt{<think>}-konfundierte \texttt{mask\_off}-Zeilen) sinkt stille Fabrikation unter \texttt{mask\_on} um \vSixReplayStdResZeroPSDropMagPP{} (\texttt{std}) bzw.\ \vSixReplayFilResZeroPSDropMagPP{} (\texttt{filler}) bei \vSixReplayStdResOnePSFRR{}~Fehlalarmrate (FRR).
+Als orakelfreie Abwehr koppelt \texttt{PS-Code~v2} (\vSixHeaderBytes~B/Seite, Bedrohungsmodell~I) ein $\mathrm{GF}(2)$-Syndrom mit einem rollentypisierten Bloom-Filter unter strikter Drei-Wege-Erhaltung: In Studien~2--3b werden \vSixVEightTwoGuardRecall{}~Recall bei \vSixVEightTwoGuardFP{}~Fehlalarmen erreicht; im blinden \texttt{L4}-Replay (Studie~4, \vSixTotalReplayRows{}~Zeilen) sinkt stille Fabrikation unter \texttt{mask\_on} um \vSixReplayStdResZeroPSDropMagPP{}--\vSixReplayFilResZeroPSDropMagPP{} bei \vSixReplayStdResOnePSFRR{}~FRR (Restlücke \vSixReplayStdResZeroPSSilent{}). Ein Vergleich gegen eine exakte CPU-Symboltabelle belegt den klaren Trade-off zwischen $0\,\%$-Fehlalarm-Präzision auf der CPU und konstantem \vSixHeaderBytes-B-Seitenkopf für GPU-Blocktabellen.
 
-Schließlich falsifizieren wir unser eigenes $\mathrm{GF}(2)$-Syndrom gegen Reihenfolge-Manipulationen (Bedrohungsmodell~II): Weil XOR abelsch ist, erkennt es \vSixVEightSevenSEightGfTwoPermK{} Studie-5-Permutationen (\vSixVEightSevenSEightArgSwaps{}/\vSixVEightSevenSEightTurnInversions{}/\vSixVEightSevenSEightIntraPage{}) und \vSixDstHundredKGfTwoSwapK{} simulierte Vertauschungen. Ein primärer \vSixSLTwoBytes-B/Seite-Seitenkopf aus $\mathrm{SL}_2(\mathbb{F}_{2^{\vSixSLTwoModulusBits{}}-1})$ (HMAC, $\det{=}1$, \vSixVEightSevenRollbackRes{}-Restfehler; gesamt \vSixCombinedPrimaryHeaderBytes{}\,B, opt.\ $+\vSixSpinFourBytes{}$\,B $\mathrm{Spin}(4)$) schließt diese Lücke allein mit \vSixVEightSevenSEightCombinedK{} Treffern bei \vSixVEightSevenSEightFRR{}~FRR, erzielt auf \texttt{A100} \vSixFiveVNineOneFifoSpeedup$\times$ GPU-FIFO-Beschleunigung ggü.\ \textsc{BLAKE3} und verursacht in \texttt{CUDAGraph}-Dekodierschleifen (\texttt{RTX~5060}) \vSixFiveCgSLTwoMinPct{} bis \vSixFiveCgSLTwoMaxPct{} bzw.\ \vSixFiveMTwoATaxPct{} TPOT-Overhead. Baseline ($N=\vSixCpuBaseN{}$), \vSixDstOneMSeeds{} Rust-Seeds, \vSixLockstepTraces{} Lockstep-Traces, \textbf{\vSixLeanCoreTotal{} \texttt{Lean-4}-Kern-Theoreme} ($0$~\texttt{sorry}, Apache~2.0) und \vSixFregFallen{} Falsifikationen grenzen Beweiskraft und Restlücke (\vSixReplayStdResZeroPSSilent{}) ab.
+Gegen Reihenfolge-Manipulationen (Bedrohungsmodell~II) falsifizieren wir unser abelsches $\mathrm{GF}(2)$-Syndrom selbst (\vSixVEightSevenSEightGfTwoPermK{} Permutationen erkannt) und ergänzen es um einen sitzungsgebundenen \vSixSLTwoBytes-B-$\mathrm{SL}_2(\mathbb{F}_{2^{\vSixSLTwoModulusBits{}}-1})$-Seitenkopf (gesamt \vSixCombinedPrimaryHeaderBytes{}\,B/Seite: \vSixVEightSevenSEightCombinedK{} Treffer, \vSixVEightSevenSEightFRR{}~FRR, auf \texttt{A100} \vSixFiveVNineOneFifoSpeedup$\times$ schnellerer GPU-FIFO-Pop als \textsc{BLAKE3}, im \texttt{RTX-5060}-\texttt{CUDAGraph} \vSixFiveCgSLTwoMinPct{} bis \vSixFiveCgSLTwoMaxPct{} TPOT-Overhead). Ein balancierter \textsc{BLAKE2b}-Merkle-Baum, \vSixDstOneMSeeds{} Rust-Seeds, \vSixLockstepTraces{} Lockstep-Traces, \textbf{\vSixLeanCoreTotal{} \texttt{Lean-4}-Kern-Theoreme} ($0$~\texttt{sorry}, Apache~2.0) und \vSixFregFallen{} Falsifikationen grenzen Beweiskraft und offene Grenzen ehrlich ab.
 }
 
 \newpage

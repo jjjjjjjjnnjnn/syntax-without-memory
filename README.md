@@ -15,8 +15,8 @@
 
 | Artifact | Path | Details |
 | :--- | :--- | :--- |
-| **Competition Paper (`V6.5`, German)** | [`paper/jufo2026_v6_5_causal_guard/jufo2026_v6_5_causal_guard.pdf`](paper/jufo2026_v6_5_causal_guard/jufo2026_v6_5_causal_guard.pdf) | `386,939 B`, `15/15` main pages (`4..18`, bibliography `19..20`), `42` embedded fonts (`0` unembedded), `--strict 0/0`, SHA-256 `D62E5765…` |
-| **Portal Text & Change Log (`DE`)** | [`paper/jufo2026_v6_5_causal_guard/V6_5_PORTAL_AND_UPGRADE_SUMMARY_DE.md`](paper/jufo2026_v6_5_causal_guard/V6_5_PORTAL_AND_UPGRADE_SUMMARY_DE.md) | Title (`86/90` ch), `Projektüberblick` (`933/1,000` ch), upgrade summary & Apache-2.0 note |
+| **Competition Paper (`V6.5`, German)** | [`paper/jufo2026_v6_5_causal_guard/jufo2026_v6_5_causal_guard.pdf`](paper/jufo2026_v6_5_causal_guard/jufo2026_v6_5_causal_guard.pdf) | `345,904 B`, `15/15` main pages (`4..18`, bibliography `19..20`), `39` embedded fonts (`0` unembedded), `--strict 0/0`, SHA-256 `866A81D6…` |
+| **Portal Text & Change Log (`DE`)** | [`paper/jufo2026_v6_5_causal_guard/V6_5_PORTAL_AND_UPGRADE_SUMMARY_DE.md`](paper/jufo2026_v6_5_causal_guard/V6_5_PORTAL_AND_UPGRADE_SUMMARY_DE.md) | Title (`86/90` ch), `Projektüberblick` (`876/1,000` ch), R2 changelog & [`REVIEW_LOOP_V65R2.md`](paper/jufo2026_v6_5_causal_guard/REVIEW_LOOP_V65R2.md) |
 | **Lean 4 Core Proofs (Pure `Init`)** | [`formal/jufo_v6_sl2_prop41/JufoV6SL2Prop41.lean`](formal/jufo_v6_sl2_prop41/JufoV6SL2Prop41.lean) | `12` main theorems + `3` helpers (`0` `sorry`, standard axioms only); plus `7` overflow & `11` packing Mathlib theorems (`30` total core theorems) |
 | **Pure-Rust 1M-Seed Simulator** | [`src/kv/sl2_custody_rs/src/lib.rs`](src/kv/sl2_custody_rs/src/lib.rs) | Dependency-free `KV-VOPR` deterministic fault-injection engine (`1,000,000` seeds, `0` faults, bit-identical across `w ∈ {1,4,8}`) |
 | **Defense & Custody Implementations** | [`src/kv/provenance_guard_v8.py`](src/kv/provenance_guard_v8.py) · [`src/kv/holonomy_custody_v87_sl2_spin4.py`](src/kv/holonomy_custody_v87_sl2_spin4.py) · [`src/kv/paged_sidecar_v91_sl2_only_cuda.py`](src/kv/paged_sidecar_v91_sl2_only_cuda.py) | `16-B` `PS-Code v2` guard, `32-B` $\mathrm{SL}_2(\mathbb{F}_{2^{61}-1})$ custody header (opt. `+32 B` $\mathrm{Spin}(4)$), fused CUDA/CPU sidecar |
@@ -30,7 +30,7 @@ Local tool-calling language-model agents operating under tight Key-Value (KV) ca
 This project isolates the mechanism under **physically byte-identical four-arm interventions** ($\max|\Delta\text{Byte}| = 0$) and provides a two-layer, oracle-free defense:
 
 1. **Threat Model I — Benign Eviction (`16 B/page` `PS-Code v2`):** Pairs a `64-bit` $\mathrm{GF}(2)$ block-parity syndrome with a role-typed `64-bit` Bloom filter under strict three-way preservation (`Allow` / `Abstain` / `Deny`).
-2. **Threat Model II — Reordering, Swaps & Rollback (`32 B/page` $\mathrm{SL}_2(\mathbb{F}_{2^{61}-1})$, opt. `+32 B` $\mathrm{Spin}(4)$):** Self-falsifying our abelian $\mathrm{GF}(2)$ syndrome (which catches `0/576` permutations), we add a session-keyed non-abelian $\mathrm{SL}_2$ page header ($\det = 1$, exact residual-`0` inverse rollback, `O(m)` FIFO front-pop).
+2. **Threat Model II — Reordering, Swaps & Rollback (`32 B/page` $\mathrm{SL}_2(\mathbb{F}_{2^{61}-1})$, `48 B/page` total; earlier `Spin(4)` retired):** Self-falsifying our abelian $\mathrm{GF}(2)$ syndrome (which catches `0/576` permutations), we add a session-keyed non-abelian $\mathrm{SL}_2$ page header ($\det = 1$, exact residual-`0` inverse rollback, `O(m)` FIFO front-pop).
 
 ---
 
@@ -48,6 +48,7 @@ Every figure below traces directly to compact aggregate JSON summaries in `data/
 | **Study 5** (Non-Abelian Hardening) | `RTX 5060` & `L4` | `576` perm. + `117` evict. (`1,056` rows/run) | Abelian $\mathrm{GF}(2)$: `0/576`; $\mathrm{SL}_2$ (opt. $\mathrm{Spin}(4)$): **`693/693`**, **`0/360` FRR**, `0` fork copies, residual `0` |
 | **Study 5b** (`32-B` $\mathrm{SL}_2$ vs GPU `BLAKE3`) | `NVIDIA A100` | `N = 4,096`, `10,000` soak steps | Append: `3.85` vs `3.92 µs` ($B_{\mathrm{batch}}=32$); FIFO front-pop ($m=1$): `3.90` vs `4,070.20 µs` (**`1,044.6×`**), `0` faults |
 | **Study 5c** (`CUDAGraph` End-to-End TPOT) | `RTX 5060` | `28/28` MoE + `1.5B-W4A16` | Compact MoE: $\mathrm{SL}_2$ **`-3.60%` to `+3.59%`** vs `BLAKE3` `+50.82%..+149.35%`; `1.5B-W4A16` (`21.61 tok/s`): `-2.54%` (noise) |
+| **Exact-Set & Merkle Baselines** | `CPU` (`Python 3.12`) | `N = 4,096` pages, `25` repeats | `dict+set`: `0.00%` FP / `0.17 µs` / `5,435,725 B` (`82.94×` vs `65,536 B` `PS-Code v2`, `0.057 µs` XOR skip); Merkle `BLAKE2b` `O(log N)`: `14.20 µs` (`m=1`, `12.91×` slower than stored `SL_2` `1.10 µs`, `415.8×` faster than linear, `1,000/1,000` swaps) |
 | **Simulators & Formal Proofs** | `CPU` / `Lean 4` | `1M` Rust seeds · `50k` Lockstep · `Lean 4.36.0` | `0/1,000,000` faults; `0/50,000` desyncs; **`30` core Lean 4 theorems** (`12+7+11`, `0` `sorry`) |
 
 ---
@@ -64,6 +65,7 @@ Run everything locally on CPU (`Python 3.10+`, no GPU or network required):
 python -B -X utf8 -m unittest discover -s tests
 
 # 2. Deterministic V6.5 overlay & source SHA-256 manifest verification
+python -B -X utf8 scripts/eval_v6_6_baselines_cpu.py --selftest
 python -B -X utf8 scripts/make_jufo_v6_5_causal_guard.py --selftest
 python -B -X utf8 scripts/make_jufo_v6_5_causal_guard.py --check
 

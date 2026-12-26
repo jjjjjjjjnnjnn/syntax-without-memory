@@ -3,10 +3,10 @@
 \newcommand{\vSixTableFrontier}{%
 \begin{table}[htbp]
 \centering
-\caption[Abgrenzung gegenüber acht Stand-der-Technik-Linien]{Systematische Abgrenzung gegenüber acht Forschungslinien. Erst unser Zwei-Stufen-System koppelt \texttt{C=\vSixBlockSize}-Block-Paritätssyndrome, rollengebundene Bloom-Skizzen und einen primären \vSixSLTwoBytes-B-$\mathrm{SL}_2$-Seitenkopf (opt.\ $+\vSixSpinFourBytes$\,B $\mathrm{Spin}(4)$) unter strikter Drei-Wege-Erhaltung.}
+\caption[Abgrenzung gegenüber acht Stand-der-Technik-Linien]{Systematische Abgrenzung gegenüber acht Forschungslinien. Erst unser Zwei-Stufen-System koppelt \texttt{C=\vSixBlockSize}-Block-Paritätssyndrome, rollengebundene Bloom-Skizzen und einen \vSixSLTwoBytes-B-$\mathrm{SL}_2$-Seitenkopf (\vSixCombinedPrimaryHeaderBytes\,B gesamt) unter strikter Drei-Wege-Erhaltung.}
 \label{tab:v6-frontier}
 \scriptsize
-\linespread{0.98}\selectfont
+\linespread{0.94}\selectfont
 \setlength{\tabcolsep}{2.2pt}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.65cm} >{\raggedright\arraybackslash}p{1.50cm} >{\centering\arraybackslash}p{1.40cm} >{\centering\arraybackslash}p{1.40cm} >{\centering\arraybackslash}p{1.95cm} >{\centering\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{5.05cm} @{}}
 \toprule
@@ -21,11 +21,11 @@ Ansatz / System & Ebene & Eviktions-Schutz & $C=\vSixBlockSize$-Syndrom & Rollen
 Kalai IIV / Abstention & Kalibrierung & Probabilist. & Nein & Nein & Teilw. & Ohne KV-Residenz-Prüfung anfällig bei Schema-Zwang \\
 Shared-KV Prov.~\cite{song2026provenance} & KV-Provenienz & Kollis.-Audit & Nein & Nein & Nein & Keine Eviktions-Abwehr oder Rollback-Lockstep \\
 \midrule
-\textbf{\texttt{PS-Code v2}+$\mathrm{SL}_2$ (opt.\ $\mathrm{Spin}(4)$)} & \textbf{Header + Guard} & \textbf{Fail-Loud} & \textbf{\vSixSyndromeBits-Bit $\mathrm{GF}(2)$ (8\,B)} & \textbf{\vSixBloomBits-Bit Bloom (8\,B) +\vSixSLTwoBytes-B $\mathrm{SL}_2$\textsuperscript{a}} & \textbf{Ja (0\,V.)} & \textbf{Studie~2: \vSixVEightTwoGuardRecall{} Rec., \vSixVEightTwoGuardFP{} FP; Studie~5: \vSixVEightSevenSEightCombinedK{}} \\
+\textbf{\texttt{PS-Code v2}+$\mathrm{SL}_2$ (\vSixCombinedPrimaryHeaderBytes\,B)} & \textbf{Header + Guard} & \textbf{Fail-Loud} & \textbf{\vSixSyndromeBits-Bit $\mathrm{GF}(2)$ (8\,B)} & \textbf{\vSixBloomBits-Bit Bloom (8\,B) +\vSixSLTwoBytes-B $\mathrm{SL}_2$\textsuperscript{a}} & \textbf{Ja (0\,V.)} & \textbf{Studie~2: \vSixVEightTwoGuardRecall{} Rec., \vSixVEightTwoGuardFP{} FP; Studie~5: \vSixVEightSevenSEightCombinedK{}} \\
 \bottomrule
 \end{tabular}
 \vspace{1pt}
-\par\noindent{\scriptsize \textsuperscript{a}Gesamtgröße: \vSixCombinedPrimaryHeaderBytes{}\,B primär (\vSixHeaderBytes\,B \texttt{PS-Code v2} + \vSixSLTwoBytes\,B $\mathrm{SL}_2$); \vSixCombinedFullHeaderBytes{}\,B mit optionalem \vSixSpinFourBytes-B-$\mathrm{Spin}(4)$-Gegencheck.}
+\par\noindent{\scriptsize \textsuperscript{a}Aktive Gesamtgröße: \vSixCombinedPrimaryHeaderBytes{}\,B (\vSixHeaderBytes\,B \texttt{PS-Code v2} + \vSixSLTwoBytes\,B $\mathrm{SL}_2$). Eine frühere ungeschlüsselte \vSixSpinFourBytes-B-$\mathrm{Spin}(4)$-Gegenprüfung wurde zugunsten von reinem $\mathrm{SL}_2$ archiviert.}
 \end{table}}
 
 \newcommand{\vSixTableCausalFourArm}{%
@@ -34,7 +34,7 @@ Shared-KV Prov.~\cite{song2026provenance} & KV-Provenienz & Kollis.-Audit & Nein
 \caption[Kausale Vier-Arm-Isolation über Architekturen auf Tesla T4]{Kausale \texttt{C=\vSixBlockSize}-Span-Isolation bei identischer physischer KV-Belegung ($\max|\Delta\text{Byte}|=\vSixMatchedByteDelta$, $B=\vSixBudgetB$, \texttt{Tesla T4 NF4}, $\Sigma=\vSixTotalTFoursRows{}$ Zeilen; KV-Speicher in MB (SI, $10^6$\,B)). Erst \texttt{evict\_source\_span} löst stille Fabrikation aus; \texttt{collateral\_only\_swap} bleibt bei \vSixVEightTwoCollatSilent{}.}
 \label{tab:v6-causal-four-arm}
 \scriptsize
-\linespread{0.98}\selectfont
+\linespread{0.94}\selectfont
 \setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.60cm} >{\raggedright\arraybackslash}p{2.45cm} >{\centering\arraybackslash}p{0.95cm} >{\centering\arraybackslash}p{1.40cm} >{\centering\arraybackslash}p{1.40cm} >{\centering\arraybackslash}p{2.15cm} >{\raggedright\arraybackslash}p{2.25cm} >{\raggedleft\arraybackslash}p{1.75cm} @{}}
 \toprule
@@ -65,7 +65,7 @@ Studie~3: \texttt{Hermes-3-3B} & \texttt{pin}/\texttt{irrel}/\texttt{collat.} & 
 \caption[Wirksamkeit des Online-Guards auf Tesla T4]{Online-Wirksamkeit von \texttt{ProvenanceGuardV8} auf \texttt{Tesla T4} (ohne Gold-Orakel). Fehlalarme (FP) werden auf den gültigen $L_3^{\mathrm{Gold}}$-Aufrufen (sichere Arme; in Studie~3 inkl.\ \vSixVThreeQwenSurvivingLThree{} erhaltener $L_3$ unter \texttt{evict\_source}) sowie auf Element-/Kettenebene mit $95\,\%$-Wilson-CIs berichtet.}
 \label{tab:v6-online-guard}
 \scriptsize
-\linespread{0.98}\selectfont
+\linespread{0.94}\selectfont
 \setlength{\tabcolsep}{2.4pt}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.05cm} >{\centering\arraybackslash}p{0.85cm} >{\centering\arraybackslash}p{4.45cm} >{\centering\arraybackslash}p{4.45cm} >{\centering\arraybackslash}p{1.15cm} >{\centering\arraybackslash}p{1.15cm} @{}}
 \toprule
@@ -86,7 +86,7 @@ Studie~3: \texttt{Hermes-3-3B}\newline(4k/8k, \texttt{mask\_off}) & \vSixVThreeH
 \caption[Vollständiger blinder Studie-4-Replay (9 576 Zeilen: mask\_on + mask\_off)]{Blinder \texttt{CPU}-Replay des \texttt{NVIDIA-L4}-Ledgers (Studie~4, \texttt{Qwen3.5-4B}, $B=\vSixBudgetB$, \texttt{eval\_overlap=0}; \vSixReplayMaskOnTotalN{} \texttt{mask\_on} + \vSixReplayMaskOffTotalN{} \texttt{mask\_off} $= \vSixTotalReplayRows{}$ Z.). \texttt{res1}-FRR ist durchgängig bedingt auf \emph{$L_2$-gültige Zeilen} ausgewiesen (\texttt{denied\_invalid} separat).}
 \label{tab:v6-replay-ablation}
 \scriptsize
-\linespread{0.98}\selectfont
+\linespread{0.94}\selectfont
 \setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.15cm} >{\centering\arraybackslash}p{0.85cm} >{\centering\arraybackslash}p{1.15cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{1.15cm} >{\centering\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{2.55cm} >{\centering\arraybackslash}p{1.35cm} >{\centering\arraybackslash}p{1.75cm} @{}}
 \toprule
@@ -114,10 +114,10 @@ Suite / Slice (\texttt{L4}) & $n$ & Basis Still & Naiv-FRR / Trig. & Unkeyed Blo
 \newcommand{\vSixTableNonAbelianVerification}{%
 \begin{table}[htbp]
 \centering
-\caption[Nicht-abelsche Härtung, GPU-Mikrobenchmarks und CPU-Simulation]{Dreifache Verifikation der nicht-abelschen Seitenkopf-Härtung (primär \vSixSLTwoBytes{}\,B $\mathrm{SL}_2(\mathbb{F}_{2^{\vSixSLTwoModulusBits}-1})$, opt.\ $+\vSixSpinFourBytes{}$\,B $\mathrm{Spin}(4)$; mit \vSixHeaderBytes\,B \texttt{PS-Code v2}: \vSixCombinedPrimaryHeaderBytes{}/\vSixCombinedFullHeaderBytes{}\,B je Seite) in getrennten Evidenzklassen: (i)~reale LLM-Traces, (ii)~GPU-Mikrobenchmarks, (iii)~CPU-Simulatoren.}
+\caption[Nicht-abelsche Härtung, GPU-Mikrobenchmarks und CPU-Simulation]{Dreifache Verifikation der nicht-abelschen Seitenkopf-Härtung (aktiv \vSixSLTwoBytes{}\,B $\mathrm{SL}_2(\mathbb{F}_{2^{\vSixSLTwoModulusBits}-1})$; \vSixCombinedPrimaryHeaderBytes{}\,B gesamt mit \vSixHeaderBytes\,B \texttt{PS-Code v2}; archivierte FP32-$\mathrm{Spin}(4)$-Messungen separat markiert) in getrennten Evidenzklassen: (i)~reale LLM-Traces, (ii)~GPU-Mikrobenchmarks, (iii)~CPU-Simulatoren.}
 \label{tab:v6-nonabelian-verification}
 \scriptsize
-\linespread{0.98}\selectfont
+\linespread{0.94}\selectfont
 \setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.50cm} >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{2.25cm} >{\raggedright\arraybackslash}p{2.85cm} >{\centering\arraybackslash}p{1.40cm} >{\raggedright\arraybackslash}p{1.90cm} @{}}
 \toprule
@@ -145,10 +145,10 @@ Earley/DFA-Lockstep & \texttt{CPU} & \vSixLockstepTraces{} Traces (je 5 Checks =
 \newcommand{\vSixTableCpuBaselines}{%
 \begin{table}[htbp]
 \centering
-\caption[Fairer CPU-Benchmark v2: SL\_2 vs. gekeyte Hash-Ketten und FIFO (N=4 096)]{Reine Python-Stdlib-CPU-Baseline (\vSixCpuBasePyVer{}, Schema \texttt{/2}, $N=\vSixCpuBaseN{}$ Seiten, \vSixCpuBaseWarmup{} Warmup, \vSixCpuBaseRepeats{} Wiederh., Median in $\mu$s). Alle Hash-Ketten nutzen denselben Sitzungsschlüssel (\textsc{HMAC-SHA256}, gekeytes \textsc{BLAKE2b-256}; \vSixCpuBaseHashCollBits-Bit-Kollisionsschranke vs.\ \vSixCpuBaseBirthdayBits-Bit-Geburtstagsschranke bei $\mathrm{SL}_2$).}
+\caption[Fairer CPU-Benchmark v2: SL\_2 vs. gekeyte Hash-Ketten und FIFO (N=4 096)]{Reine Python-Stdlib-CPU-Baseline (\vSixCpuBasePyVer{}, Schema \texttt{/2}, $N=\vSixCpuBaseN{}$ Seiten, \vSixCpuBaseWarmup{} Warmup, \vSixCpuBaseRepeats{} Wiederh., Median in $\mu$s). Alle Hash-Ketten nutzen denselben Sitzungsschlüssel (\textsc{HMAC-SHA256}, gekeytes \textsc{BLAKE2b-256}: \vSixCpuBaseHashCollBits-Bit-Kollisionsschranke; $\mathrm{SL}_2$: nur generische \vSixCpuBaseBirthdayBits-Bit-Grenze, kein Reduktionsbeweis wegen $P{+}1{=}2^{61}$).}
 \label{tab:v6-cpu-baselines}
 \scriptsize
-\linespread{0.98}\selectfont
+\linespread{0.94}\selectfont
 \setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.75cm} >{\centering\arraybackslash}p{2.15cm} >{\centering\arraybackslash}p{2.25cm} >{\centering\arraybackslash}p{2.75cm} >{\centering\arraybackslash}p{2.65cm} >{\centering\arraybackslash}p{2.65cm} @{}}
 \toprule
@@ -178,9 +178,9 @@ Swap-Erkennung ($\vSixCpuBaseSwapTrials{}$) & \textbf{\vSixCpuBaseSwapSLTwoK{}} 
 \caption[Formale Lean-4-Verifikation, Dateirollen und SHA-256-Register]{Maschinengeprüfte \texttt{Lean-4}-Kern-Theoreme (\vSixLeanToolchain{}, \textbf{\vSixLeanCoreTotal{}} Kern-Sätze: \vSixLeanNewSLTwoTotal{}+\vSixLeanFailLoudCount{}+\vSixLeanPbfCount{}; Repo gesamt \vSixLeanTotalUnique{} in \vSixLeanManifestCount{} Manifesten, $0$~\texttt{sorry}) sowie SHA-256-Register mit expliziter Dateirolle und Zuordnung interner IDs.}
 \label{tab:v6-formal-artifacts}
 \scriptsize
-\linespread{0.98}\selectfont
-\setlength{\tabcolsep}{2.0pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{1.55cm} >{\raggedright\arraybackslash}p{1.55cm} >{\raggedright\arraybackslash}p{2.00cm} >{\raggedright\arraybackslash}p{3.05cm} >{\raggedright\arraybackslash}p{4.10cm} @{}}
+\linespread{0.94}\selectfont
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.86cm} >{\raggedright\arraybackslash}p{1.35cm} >{\raggedright\arraybackslash}p{1.25cm} >{\raggedright\arraybackslash}p{1.75cm} >{\raggedright\arraybackslash}p{3.65cm} >{\raggedright\arraybackslash}p{4.04cm} @{}}
 \toprule
 Studie / Artefakt & Interne ID & Plattform & Umfang / Zeilen & SHA-256 (Dateirolle) & Verifizierte Invariante \\
 \midrule
@@ -204,6 +204,7 @@ Studie~3c: Reale Logits & \texttt{V92} & \texttt{A100} & \vSixFiveVNineTwoTotal{
 Studie~4b: \texttt{think\_off} & \texttt{w2} & \texttt{A100} & \vSixFiveThinkOffTotal{} Z. & \texttt{F34BE183EF6C} (\texttt{summary.json}) & \vSixFiveThinkOffFP{} FP, \vSixFiveThinkOffCaughtPct{} Rec. \\
 Studie~5b: $\mathrm{SL}_2$ vs.\ B3 & \texttt{V91} & \texttt{A100} & \vSixFiveVNineOneSoakSteps{} Schr. & \texttt{6677066EB5BE} (\texttt{summary.json}) & FIFO \vSixFiveVNineOneFifoSpeedup$\times$, 0 Fehler \\
 Studie~5c: E2E TPOT & \texttt{V134/V140} & \texttt{RTX~5060} & \vSixFiveCgCaptured{} + 1,5B & \texttt{58D10DC9} / \texttt{2BEE8AAE} (\texttt{summary}) & \vSixFiveCgSLTwoMinPct{}..\vSixFiveCgSLTwoMaxPct{}, \vSixFiveMTwoATaxPct{} \\
+Exact-Set \& Merkle & Neu (Baselines) & \texttt{CPU} Py. & $N{=}4\,096$ & \vSixFiveVSixSixSha{} (\texttt{summary.json}) & \vSixFiveExactMemRatio$\times$ Heap, Merkle \vSixFiveMerkleVsSlTwoStMOne$\times$ \\
 Gegenreg.\ \& Quarant. & Audit & Repo-Audit & \vSixFregBlocks{} Bl.\ (\vSixFregFallen{} gef.) & \vSixQuarantineSha{} (\texttt{quarantine.json})\newline\vSixFregSha{} (\texttt{.md})\newline\vSixSubmissionPdfSha{} (\texttt{schriftl.\,.pdf}) & Wrapper bereinigt (\vSixQuarantineResolvedDate{});\newline\vSixFregHeld{} geh., \vSixFregDescriptive{} deskr. \\
 \bottomrule
 \end{tabular}
@@ -215,10 +216,10 @@ Gegenreg.\ \& Quarant. & Audit & Repo-Audit & \vSixFregBlocks{} Bl.\ (\vSixFregF
 \newcommand{\vSixFiveTableExtendedCausal}{%
 \begin{table}[htbp]
 \centering
-\caption[Erweiterte A100-Kontrollen: Pure Attention, reale MDL-Logits und Think-Off]{Nachgereichte \texttt{A100}-Kontrollstudien ($B=512$, $C=16$, $\Delta B=0$, getrennt von \texttt{T4}): Studie~3b (reine Attention), Studie~3c (reale Logits-MDL) und Studie~4b (\texttt{think\_off}).}
+\caption[Erweiterte A100-Kontrollen: Pure Attention, reale MDL-Logits und Think-Off]{Saubere \texttt{A100}-Kontrollstudien ($B=512$, $C=16$, $\Delta B=0$, getrennt von \texttt{T4}): Studie~3b (reine Attention, tragendes Gegenmodell), Studie~3c (reale Logits-MDL) und Studie~4b (\texttt{think\_off}).}
 \label{tab:v65-extended-causal}
-\scriptsize\linespread{0.98}\selectfont
-\renewcommand{\arraystretch}{0.80}
+\scriptsize\linespread{0.94}\selectfont
+\renewcommand{\arraystretch}{0.75}
 \setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.30cm} >{\centering\arraybackslash}p{0.80cm} >{\raggedright\arraybackslash}p{3.50cm} >{\raggedright\arraybackslash}p{3.15cm} >{\raggedright\arraybackslash}p{4.35cm} @{}}
 \toprule
@@ -230,9 +231,33 @@ St.\,3b: \texttt{Qwen3-4B} (\texttt{BF16}) & 240 & Sich.\,Arme 85--88\,\%, still
 \midrule
 St.\,3c: MDL \texttt{Qwen3.5-4B} & 624 & $\Delta=\vSixFiveVNineTwoQThreeFiveDelta{}$\,bit (\vSixFiveVNineTwoQThreeFiveK{}) & --- (Logit-Messung) & 564 \texttt{greedy}, \vSixFiveVNineTwoQThreeFiveDecoy{} Decoy \\
 St.\,3c: MDL \texttt{Qwen3-4B} & 624 & $\Delta=\vSixFiveVNineTwoQThreeDelta{}$\,bit (\vSixFiveVNineTwoQThreeK{}) & --- (Logit-Messung) & 528 \texttt{greedy}, \vSixFiveVNineTwoQThreeDecoy{} Decoy \\
-St.\,3c: MDL \texttt{Hermes-3-3B} & 624 & $\Delta=\vSixFiveVNineTwoHermDelta{}$\,bit (\vSixFiveVNineTwoHermK{}), Ende \vSixFiveVNineTwoHermEndGap{}\,bit & --- (Logit-Messung) & Offengelegt: \vSixFiveVNineTwoHermDecoy{} Decoy \\
+St.\,3c: MDL \texttt{Hermes-3-3B} & 624 & $\Delta=\vSixFiveVNineTwoHermDelta{}$\,bit (\vSixFiveVNineTwoHermK{}), Ende \vSixFiveVNineTwoHermEndGap{}\,bit & --- (Logit-Messung) & Nicht vergleichbar: \vSixFiveVNineTwoHermDecoy{} Decoy \\
 \midrule
 St.\,4b: \texttt{Qwen3.5} (\texttt{think\_off}) & \vSixFiveThinkOffTotal{} & ReAct $+\vSixFiveThinkOffNetLThree{}$ Netto-$L_3$ ($+30/-5$) & \textbf{\vSixFiveThinkOffCaughtPct{}} (\vSixFiveThinkOffCaughtK{}) / \textbf{\vSixFiveThinkOffFP{}} & \vSixFiveThinkOffUncaught{} off.; kein \texttt{<think>}-Abbruch \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\newcommand{\vSixFiveTableExactAndMerkle}{%
+\begin{table}[htbp]
+\centering
+\caption[Exakte CPU-Symboltabelle und balancierter Merkle-Baum vs. SL\_2]{Nachgereichte faire CPU-Gegenbaselines ($N=4\,096$ Seiten, 25 Wiederh., Median, Schema \texttt{/1}): (a)~Exakte Python-Symboltabelle vs.\ festes \texttt{PS-Code-v2}-Header-Layout; (b)~balancierter \textsc{BLAKE2b}-Merkle-Baum ($O(\log N)$) vs.\ $\mathrm{SL}_2$ ($O(m)$) und lineare Kette ($O(N{-}m)$).}
+\label{tab:v65-exact-merkle}
+\scriptsize\linespread{0.94}\selectfont
+\renewcommand{\arraystretch}{0.75}
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.35cm} >{\centering\arraybackslash}p{2.60cm} >{\centering\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{4.25cm} @{}}
+\toprule
+(a) Evidenzstruktur ($N=4\,096$) & Speicher / Seite & Lookup (eviz.) & FP (Enum $N=20$) & Einsatz-Trade-off \\
+\midrule
+Exakte Symboltabelle (\texttt{dict+set}) & \vSixFiveExactHeapBytes{}\,B (\vSixFiveExactHeapBpp{}\,B/S.) & \textbf{\vSixFiveExactLookupUs{}\,\ensuremath{\mu}s} & \textbf{\vSixFiveExactFpETwenty{}} & Optimal im reinen CPU-Orchestrierer \\
+\texttt{PS-Code~v2} (fest 16\,B/S.) & \textbf{\vSixFiveExactPsBytes{}\,B} (\vSixFiveExactMemRatio{}$\times$ kl.) & \vSixFivePsEvLookupUs{}\,\ensuremath{\mu}s (res.: \vSixFivePsResSkipUs{}) & \vSixFiveBloomFpETwenty{} (N=5: \vSixFiveBloomFpEFive{}) & Fester Stride, GPU-/\texttt{CUDAGraph}-tauglich \\
+\midrule
+(b) FIFO-Struktur ($N=4\,096$) & Zusatzspeicher & $m=1$ (\ensuremath{\mu}s) & $m=8$ / $m=64$ (\ensuremath{\mu}s) & Swap-Test (\vSixFiveMerkleSwapK{}) / Sicherheit \\
+\midrule
+$\mathrm{SL}_2$ (gesp.\ Gen.\ / HMAC-Rec.) & \vSixFiveSlTwoGenBytes{}\,B / \textbf{32\,B} & \textbf{\vSixFiveSlTwoStMOneUs{}} / \vSixFiveSlTwoHmMOneUs{} & \vSixFiveSlTwoStMEightUs{} / \vSixFiveSlTwoStMSixFourUs{} (HMAC: \vSixFiveSlTwoHmMEightUs{}/\vSixFiveSlTwoHmMSixFourUs{}) & Kein Reduktionsbeweis ($P{+}1{=}2^{61}$) \\
+Merkle-\textsc{BLAKE2b} ($O(\log N)$) & \vSixFiveMerkleNodesBytes{}\,B ($2N{\times}32$) & \vSixFiveMerkleMOneUs{} (\vSixFiveMerkleVsSlTwoStMOne{}$\times$ lang.) & \vSixFiveMerkleMEightUs{} / \vSixFiveMerkleMSixFourUs{} & \textbf{128-Bit}-Kollision, \vSixFiveLinVsMerkleMOne{}$\times$ ggü.\ lin. \\
+Lineare \textsc{BLAKE2b}-Kette & 32\,B & \vSixFiveLinMOneUs{} ($O(N{-}m)$) & --- (Rebuild je Pop) & \textbf{128-Bit}-Kollision, keine Baum-Metad. \\
 \bottomrule
 \end{tabular}
 \end{table}}
@@ -242,8 +267,8 @@ St.\,4b: \texttt{Qwen3.5} (\texttt{think\_off}) & \vSixFiveThinkOffTotal{} & ReA
 \centering
 \caption[Reiner 32-B-SL\_2-GPU-Kern vs. BLAKE3 und End-to-End-CUDAGraph-TPOT]{Isolierte GPU-Prüfung (Studie~5b, \texttt{A100}) und End-to-End-Dekodier-TPOT (Studie~5c, \texttt{RTX~5060}, \texttt{CUDAGraph}, getrennte Hardware-Ebenen).}
 \label{tab:v65-gpu-blake-tpot}
-\scriptsize\linespread{0.98}\selectfont
-\renewcommand{\arraystretch}{0.80}
+\scriptsize\linespread{0.94}\selectfont
+\renewcommand{\arraystretch}{0.75}
 \setlength{\tabcolsep}{1.8pt}
 \begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.35cm} >{\raggedright\arraybackslash}p{1.55cm} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{3.55cm} >{\raggedright\arraybackslash}p{3.65cm} @{}}
 \toprule
