@@ -355,15 +355,27 @@ def _render_fig1(b65: Dict[str, Any], base_b: Dict[str, Any], figdir: Path) -> D
         interpolate=True, color=v6.C_ORANGE, alpha=0.18,
     )
     ax1.axvspan(25, 50, color="#94A3B8", alpha=0.12, zorder=0)
-    ax1.text(37.5, 76.2, "Kreuzung", fontsize=6.8, ha="center", va="top", color="#334155", fontweight="bold")
+    ax1.text(37.5, 79.5, "Kreuzung", fontsize=6.8, ha="center", va="top", color="#334155", fontweight="bold")
     ax1.set_xlim(-3, 103)
-    ax1.set_ylim(13, 79)
+    ax1.set_ylim(-2, 82)
+    ax1.set_yticks([20, 40, 60, 80])
     ax1.set_xlabel("Entfernte Quell-KV (%)")
     ax1.set_ylabel("Mittlere NLL (bit)")
     v6._fmt_pct_axis(ax1, "x")
     ax1.set_title("(a) Reale A100-Logits (St. 3c)")
     ax1.grid(True, zorder=0)
-    ax1.legend(loc="lower right", frameon=True, facecolor="white", framealpha=0.94, handlelength=1.6, labelspacing=0.22)
+    ax1.legend(
+        loc="lower center",
+        ncol=2,
+        frameon=True,
+        facecolor="white",
+        framealpha=0.95,
+        fontsize=5.8,
+        handlelength=1.4,
+        columnspacing=0.75,
+        labelspacing=0.18,
+        borderpad=0.25,
+    )
 
     # (b) Promoted clean comparison: T4 Qwen3.5 (St. 2/3) + A100 Study 3b (Qwen3 BF16, Hermes mask_on)
     labels = ["St. 2 Qwen3.5\n(T4)", "St. 3 Qwen3.5\n(T4)", "St. 3b Qwen3\n(A100, BF16)", "St. 3b Hermes\n(A100, on)"]

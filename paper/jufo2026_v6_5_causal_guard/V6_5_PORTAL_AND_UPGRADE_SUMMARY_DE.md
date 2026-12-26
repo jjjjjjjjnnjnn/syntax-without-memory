@@ -5,8 +5,8 @@
 ## 1. Artefakt-Steckbrief & Prüfsiegel
 
 - **PDF-Datei:** `paper/jufo2026_v6_5_causal_guard/jufo2026_v6_5_causal_guard.pdf`
-- **Dateigröße:** `343 035 B`
-- **SHA-256:** `D7F00F5104064C8BA0401E2BC17090FFE52E5C2357E5F1CD2344B686D09BD4F3`
+- **Dateigröße:** `342 759 B`
+- **SHA-256:** `8A23A488E10D26841EC0CBEBABAA4B96750592CE8F3EE7AF7C59274719C7A84B`
 - **Seitenzahl:** `20` gesamt (`4..18` Haupttext = **`15/15`** arabische Hauptseiten, `19..20` Literatur, kein Anhang)
 - **Typografie-Check:** `10 pt` TeX Gyre Termes, `\onehalfspacing` im Fließtext, Ränder `2,5 cm` links/rechts/oben und `2,0 cm` unten, `39` eingebettete Schriften (`0` nicht eingebettet), `0` Overfull `\hbox`
 - **Automatisierte Prüfung:** `check_jufo_v6_paper.py --paper-dir paper/jufo2026_v6_5_causal_guard --skip-macro-check --strict` → **`PASS` (`errors=0, warnings=0, bib=37, macros=687`)**

@@ -15,7 +15,7 @@
 
 | Artifact | Path | Details |
 | :--- | :--- | :--- |
-| **Competition Paper (`V6.5 R3`, German)** | [`paper/jufo2026_v6_5_causal_guard/jufo2026_v6_5_causal_guard.pdf`](paper/jufo2026_v6_5_causal_guard/jufo2026_v6_5_causal_guard.pdf) | `343,035 B`, `15/15` main pages (`4..18`, bibliography `19..20`), `39` embedded fonts (`0` unembedded), `--strict 0/0`, SHA-256 `D7F00F51…` |
+| **Competition Paper (`V6.5 R3`, German)** | [`paper/jufo2026_v6_5_causal_guard/jufo2026_v6_5_causal_guard.pdf`](paper/jufo2026_v6_5_causal_guard/jufo2026_v6_5_causal_guard.pdf) | `342,759 B`, `15/15` main pages (`4..18`, bibliography `19..20`), `39` embedded fonts (`0` unembedded), `--strict 0/0`, SHA-256 `8A23A488…` |
 | **Portal Text & Change Log (`DE`)** | [`paper/jufo2026_v6_5_causal_guard/V6_5_PORTAL_AND_UPGRADE_SUMMARY_DE.md`](paper/jufo2026_v6_5_causal_guard/V6_5_PORTAL_AND_UPGRADE_SUMMARY_DE.md) | Title (`86/90` ch), `Projektüberblick` (`876/1,000` ch), R2/R3 changelog & [`REVIEW_LOOP_V65R2.md`](paper/jufo2026_v6_5_causal_guard/REVIEW_LOOP_V65R2.md) |
 | **Lean 4 Core Proofs (Pure `Init`)** | [`formal/jufo_v6_sl2_prop41/JufoV6SL2Prop41.lean`](formal/jufo_v6_sl2_prop41/JufoV6SL2Prop41.lean) | `12` main theorems + `3` helpers (`0` `sorry`, standard axioms only); plus `7` overflow & `11` packing Mathlib theorems (`30` total core theorems) |
 | **Pure-Rust 1M-Seed Simulator** | [`src/kv/sl2_custody_rs/src/lib.rs`](src/kv/sl2_custody_rs/src/lib.rs) | Dependency-free `KV-VOPR` deterministic fault-injection engine (`1,000,000` seeds, `0` faults, bit-identical across `w ∈ {1,4,8}`) |

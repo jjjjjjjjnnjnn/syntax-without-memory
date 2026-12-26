@@ -48,7 +48,7 @@
 
 ## 4. Round 3 Lock-In Polish (`V6.5 R3`, `2026-12-26`)
 
-> **Final Locked PDF:** `jufo2026_v6_5_causal_guard.pdf` (**`343 035 B`**, SHA-256 **`D7F00F5104064C8BA0401E2BC17090FFE52E5C2357E5F1CD2344B686D09BD4F3`**, `20` total / **`15/15`** main pages, `bib_page=19`, `39` embedded fonts / `0` unembedded, `errors=0, warnings=0, bib=37, macros=687`).
+> **Final Locked PDF:** `jufo2026_v6_5_causal_guard.pdf` (**`342 759 B`**, SHA-256 **`8A23A488E10D26841EC0CBEBABAA4B96750592CE8F3EE7AF7C59274719C7A84B`**, `20` total / **`15/15`** main pages, `bib_page=19`, `39` embedded fonts / `0` unembedded, `errors=0, warnings=0, bib=37, macros=687`).
 
 | Round 3 Critique | Root Fix Applied (`V6.5 R3`) | Verified Result |
 | :--- | :--- | :--- |
@@ -59,4 +59,7 @@
 | Residual `opt. Spin(4)` & `Zwei-Teile-MDL` wording | Replaced `opt. Spin(4)` → `arch. Spin(4)` (Tab. 9 & Tab. 11; `0` hits across `*.tex`); unified F2, §2.1, §3 to `bedingte NLL-Schere (MDL-motiviert)`; fixed dangling `tab:v65-exact-merkle` in §4.3; tightened Tab. 13 label to `Schema /2` | `check_jufo_v6_paper.py --strict` **`0/0`** |
 | Extra arXiv author spot-check (`12/12` entries) | Live-verified authors on `2609.36322` (Zhu et al.), `2609.38981` (Qin, Du, Zhang, Lentz, Zhuo), `2606.25605` (Li, Zhang, Lv), `2607.18261` (Yin Li), `2608.13959` (Janghoon Lee); all `12/12` 2025/2026 IDs & titles verified real | `12/12` verified |
 
-**Visual QA Sign-Off (`V6.5 R3`):** PDF pp. 4 (`fig1` with `über`), 12 (`fig2` clean `70%/88%/87%/100%`), 14 (`fig3`), 15 (unified Tab. 10, `E612270E2665`), 16 (Tab. 11 + `fig4`, zero orphan line, `40 B C / 16 B`), 17 (Tab. 13, `Schema /2`), 18 (final main page 15/15).
+| `fig1(a)` lower-right legend overlapped curves | Adjusted `ylim(-2, 82)` (`yticks([20,40,60,80])`), `Kreuzung` at `y=79.5`, compact 2-col bottom legend (`loc="lower center"`) | Visually confirmed zero occlusion on `fig1` PNG & PDF p. 4 |
+| Legacy `CPU-Baseline v2 (D5BEA5DA27D8)` row still in Tab. 13 | Removed superseded row from `tab:v6-formal-artifacts` (`v6_tables.tex`) so Tab. 13 matches unified Tab. 10 1-to-1 | Visually confirmed clean on PDF p. 17 |
+
+**Visual QA Sign-Off (`V6.5 R3`):** PDF pp. 4 (`fig1` with `über` & unobstructed bottom 2-col legend), 12 (`fig2` clean `70%/88%/87%/100%`), 14 (`fig3`), 15 (unified Tab. 10, `E612270E2665`), 16 (Tab. 11 + `fig4`, zero orphan line, `40 B C / 16 B`), 17 (Tab. 13, `Schema /2`, legacy row removed), 18 (final main page 15/15).
