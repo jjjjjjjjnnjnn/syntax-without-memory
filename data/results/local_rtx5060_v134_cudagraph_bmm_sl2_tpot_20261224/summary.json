@@ -1,0 +1,1295 @@
+{
+  "schema": "jufo.v134.rtx5060_cudagraph_bmm_sl2_tpot/1",
+  "evidence_tier": "L-A_measured_sm120_silicon",
+  "timestamp_utc": "2026-12-23T22:13:17Z",
+  "hardware": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "compute_cap": "sm_120",
+  "torch_version": "2.11.0+cu128",
+  "hf_hub_offline": "1",
+  "transformers_offline": "1",
+  "dry_run_cpu": false,
+  "weights_label": "random_init_throughput_and_tpot_tax_only",
+  "src_edits": "none (pure in-process AuxLossFreeMicroMoEFFN.forward torch.bmm override)",
+  "k_loops": 3,
+  "fifo_window_n": 4096,
+  "fifo_ms": [
+    1,
+    8
+  ],
+  "vram_cap_mib": 6500.0,
+  "mem_fraction": 0.75,
+  "overall_peak_memory_reserved_mib": 924.0,
+  "cudagraph_captured_count": 28,
+  "cudagraph_attempted_count": 28,
+  "all_parity_ok": true,
+  "total_custody_faults": 0,
+  "nvidia_smi_pre": {
+    "available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "memory_used_mib": 374.0,
+    "memory_total_mib": 8151.0,
+    "utilization_gpu_pct": 0.0,
+    "compute_apps": [
+      {
+        "pid": 2400,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      },
+      {
+        "pid": 29388,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      },
+      {
+        "pid": 30076,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      },
+      {
+        "pid": 30608,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      }
+    ]
+  },
+  "nvidia_smi_post": {
+    "available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "memory_used_mib": 1196.0,
+    "memory_total_mib": 8151.0,
+    "utilization_gpu_pct": 57.0,
+    "compute_apps": [
+      {
+        "pid": 2400,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      },
+      {
+        "pid": 29388,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      },
+      {
+        "pid": 30076,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      },
+      {
+        "pid": 30608,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      },
+      {
+        "pid": 35120,
+        "process_name": "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "used_memory_mib": 0.0
+      }
+    ]
+  },
+  "nvidia_smi_device_peak": {
+    "device_peak_memory_used_mib": 1460.0,
+    "samples": 38
+  },
+  "parity_bmm_vs_grouped_mm": {
+    "full_loop_0_6": {
+      "B1": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "cosine_sim": 1.0,
+        "parity_ok": true
+      },
+      "B8": {
+        "max_abs_diff": 0.015625,
+        "mean_abs_diff": 6.1e-05,
+        "cosine_sim": 1.0,
+        "parity_ok": true
+      }
+    },
+    "smelt_2_4_iter_adaln": {
+      "B1": {
+        "max_abs_diff": 0.015625,
+        "mean_abs_diff": 0.00278,
+        "cosine_sim": 0.999991,
+        "parity_ok": true
+      },
+      "B8": {
+        "max_abs_diff": 0.03125,
+        "mean_abs_diff": 0.00167,
+        "cosine_sim": 0.999993,
+        "parity_ok": true
+      }
+    }
+  },
+  "topologies": {
+    "full_loop_0_6": {
+      "tier": "50m_a12m",
+      "loop_layer_start": 0,
+      "loop_layer_end": -1,
+      "use_iter_adaln": false,
+      "n_bmm_layers_patched": 6,
+      "param_counts": {
+        "tier": "50m_a12m",
+        "param_count_total": 50764133,
+        "param_count_active_per_token": 13521452,
+        "param_count_active_non_embed": 9327148,
+        "param_count_embed": 4194304,
+        "active_routed_ratio": 0.125,
+        "active_over_total_ratio": 0.266358,
+        "analytical": {
+          "tier": "50m_a12m",
+          "param_count_total": 50764133,
+          "param_count_active_per_token": 13521452,
+          "param_count_active_non_embed": 9327148,
+          "param_count_embed": 4194304,
+          "active_routed_ratio": 0.125,
+          "active_over_total_ratio": 0.266358
+        }
+      },
+      "custody_faults": 0,
+      "by_batch": {
+        "B1": {
+          "batch_size": 1,
+          "active_sidecar_backend": "nvrtc_cuda_fused",
+          "modes": {
+            "no_custody": {
+              "eager": {
+                "n": 30,
+                "med_ms": 68.98426,
+                "p25_ms": 53.23222,
+                "p75_ms": 76.15728,
+                "iqr_ms": 22.92506,
+                "min_ms": 46.11776,
+                "max_ms": 104.40589,
+                "tok_s": 14.5,
+                "tax_ms": 0.0,
+                "tax_us": 0.0,
+                "tax_pct": 0.0
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.35171,
+                  "p25_ms": 3.3097,
+                  "p75_ms": 3.50128,
+                  "iqr_ms": 0.19158,
+                  "min_ms": 3.27837,
+                  "max_ms": 4.20829
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 298.36,
+              "cudagraph_speedup_vs_eager": 20.582,
+              "iqr_collapse_eager_over_graph": 119.66,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.0,
+                "tax_us": 0.0,
+                "tax_pct": 0.0
+              }
+            },
+            "sl2_step": {
+              "eager": {
+                "n": 30,
+                "med_ms": 60.23125,
+                "p25_ms": 56.12525,
+                "p75_ms": 78.48803,
+                "iqr_ms": 22.36278,
+                "min_ms": 50.5719,
+                "max_ms": 99.68102,
+                "tok_s": 16.6,
+                "tax_ms": -8.75301,
+                "tax_us": -8753.01,
+                "tax_pct": -12.6884
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.53486,
+                  "p25_ms": 3.42502,
+                  "p75_ms": 3.65573,
+                  "iqr_ms": 0.2307,
+                  "min_ms": 3.28659,
+                  "max_ms": 4.07344
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 282.9,
+              "cudagraph_speedup_vs_eager": 17.039,
+              "iqr_collapse_eager_over_graph": 96.93,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.18315,
+                "tax_us": 183.15,
+                "tax_pct": 5.4644
+              }
+            },
+            "blake3_step": {
+              "eager": {
+                "n": 30,
+                "med_ms": 59.1511,
+                "p25_ms": 54.72422,
+                "p75_ms": 66.36368,
+                "iqr_ms": 11.63945,
+                "min_ms": 48.34253,
+                "max_ms": 112.65225,
+                "tok_s": 16.91,
+                "tax_ms": -9.83316,
+                "tax_us": -9833.16,
+                "tax_pct": -14.2542
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.50365,
+                  "p25_ms": 3.42906,
+                  "p75_ms": 3.61486,
+                  "iqr_ms": 0.18581,
+                  "min_ms": 3.31798,
+                  "max_ms": 4.05046
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 285.42,
+              "cudagraph_speedup_vs_eager": 16.883,
+              "iqr_collapse_eager_over_graph": 62.64,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.15194,
+                "tax_us": 151.94,
+                "tax_pct": 4.5332
+              }
+            },
+            "sl2_fifo_N4096_m1": {
+              "eager": {
+                "n": 30,
+                "med_ms": 55.48925,
+                "p25_ms": 52.47197,
+                "p75_ms": 58.72669,
+                "iqr_ms": 6.25472,
+                "min_ms": 49.2175,
+                "max_ms": 87.06361,
+                "tok_s": 18.02,
+                "tax_ms": -13.49501,
+                "tax_us": -13495.01,
+                "tax_pct": -19.5624
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.33568,
+                  "p25_ms": 3.30171,
+                  "p75_ms": 3.38101,
+                  "iqr_ms": 0.0793,
+                  "min_ms": 3.26458,
+                  "max_ms": 3.836
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 299.79,
+              "cudagraph_speedup_vs_eager": 16.635,
+              "iqr_collapse_eager_over_graph": 78.87,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": -0.01603,
+                "tax_us": -16.03,
+                "tax_pct": -0.4783
+              }
+            },
+            "sl2_fifo_N4096_m8": {
+              "eager": {
+                "n": 30,
+                "med_ms": 53.17006,
+                "p25_ms": 47.12439,
+                "p75_ms": 60.50464,
+                "iqr_ms": 13.38025,
+                "min_ms": 43.44515,
+                "max_ms": 83.30791,
+                "tok_s": 18.81,
+                "tax_ms": -15.8142,
+                "tax_us": -15814.2,
+                "tax_pct": -22.9244
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.3261,
+                  "p25_ms": 3.28533,
+                  "p75_ms": 3.38901,
+                  "iqr_ms": 0.10368,
+                  "min_ms": 3.27216,
+                  "max_ms": 3.96691
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 300.65,
+              "cudagraph_speedup_vs_eager": 15.986,
+              "iqr_collapse_eager_over_graph": 129.05,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": -0.02561,
+                "tax_us": -25.61,
+                "tax_pct": -0.7641
+              }
+            },
+            "blake3_fifo_N4096_m1": {
+              "eager": {
+                "n": 30,
+                "med_ms": 54.98762,
+                "p25_ms": 50.90515,
+                "p75_ms": 62.60711,
+                "iqr_ms": 11.70195,
+                "min_ms": 45.39882,
+                "max_ms": 85.30938,
+                "tok_s": 18.19,
+                "tax_ms": -13.99664,
+                "tax_us": -13996.64,
+                "tax_pct": -20.2896
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 5.56466,
+                  "p25_ms": 5.53808,
+                  "p75_ms": 5.65482,
+                  "iqr_ms": 0.11674,
+                  "min_ms": 5.50166,
+                  "max_ms": 5.94899
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 179.71,
+              "cudagraph_speedup_vs_eager": 9.882,
+              "iqr_collapse_eager_over_graph": 100.24,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 2.21295,
+                "tax_us": 2212.95,
+                "tax_pct": 66.0245
+              }
+            },
+            "blake3_fifo_N4096_m8": {
+              "eager": {
+                "n": 30,
+                "med_ms": 61.09707,
+                "p25_ms": 54.21574,
+                "p75_ms": 69.12893,
+                "iqr_ms": 14.91319,
+                "min_ms": 47.00733,
+                "max_ms": 81.68214,
+                "tok_s": 16.37,
+                "tax_ms": -7.88719,
+                "tax_us": -7887.19,
+                "tax_pct": -11.4333
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 5.58418,
+                  "p25_ms": 5.56184,
+                  "p75_ms": 5.62341,
+                  "iqr_ms": 0.06157,
+                  "min_ms": 5.53696,
+                  "max_ms": 5.85606
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 179.08,
+              "cudagraph_speedup_vs_eager": 10.941,
+              "iqr_collapse_eager_over_graph": 242.22,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 2.23247,
+                "tax_us": 2232.47,
+                "tax_pct": 66.6069
+              }
+            }
+          }
+        },
+        "B8": {
+          "batch_size": 8,
+          "active_sidecar_backend": "nvrtc_cuda_fused",
+          "modes": {
+            "no_custody": {
+              "eager": {
+                "n": 30,
+                "med_ms": 58.59653,
+                "p25_ms": 49.4231,
+                "p75_ms": 63.99146,
+                "iqr_ms": 14.56835,
+                "min_ms": 41.97511,
+                "max_ms": 82.61536,
+                "tok_s": 136.53,
+                "tax_ms": 0.0,
+                "tax_us": 0.0,
+                "tax_pct": 0.0
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 5.84896,
+                  "p25_ms": 5.67942,
+                  "p75_ms": 5.88037,
+                  "iqr_ms": 0.20094,
+                  "min_ms": 5.62848,
+                  "max_ms": 6.21229
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 1367.76,
+              "cudagraph_speedup_vs_eager": 10.018,
+              "iqr_collapse_eager_over_graph": 72.5,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.0,
+                "tax_us": 0.0,
+                "tax_pct": 0.0
+              }
+            },
+            "sl2_step": {
+              "eager": {
+                "n": 30,
+                "med_ms": 49.78168,
+                "p25_ms": 46.02451,
+                "p75_ms": 54.4111,
+                "iqr_ms": 8.38659,
+                "min_ms": 41.75133,
+                "max_ms": 75.56179,
+                "tok_s": 160.7,
+                "tax_ms": -8.81485,
+                "tax_us": -8814.85,
+                "tax_pct": -15.0433
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 5.84922,
+                  "p25_ms": 5.66082,
+                  "p75_ms": 5.87066,
+                  "iqr_ms": 0.20984,
+                  "min_ms": 5.63469,
+                  "max_ms": 6.12618
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 1367.7,
+              "cudagraph_speedup_vs_eager": 8.511,
+              "iqr_collapse_eager_over_graph": 39.97,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.00026,
+                "tax_us": 0.26,
+                "tax_pct": 0.0044
+              }
+            },
+            "blake3_step": {
+              "eager": {
+                "n": 30,
+                "med_ms": 51.96354,
+                "p25_ms": 47.26186,
+                "p75_ms": 57.7767,
+                "iqr_ms": 10.51485,
+                "min_ms": 42.92621,
+                "max_ms": 69.92214,
+                "tok_s": 153.95,
+                "tax_ms": -6.63299,
+                "tax_us": -6632.99,
+                "tax_pct": -11.3198
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 5.88147,
+                  "p25_ms": 5.85933,
+                  "p75_ms": 5.90317,
+                  "iqr_ms": 0.04384,
+                  "min_ms": 5.63859,
+                  "max_ms": 6.2575
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 1360.2,
+              "cudagraph_speedup_vs_eager": 8.835,
+              "iqr_collapse_eager_over_graph": 239.85,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.03251,
+                "tax_us": 32.51,
+                "tax_pct": 0.5558
+              }
+            },
+            "sl2_fifo_N4096_m1": {
+              "eager": {
+                "n": 30,
+                "med_ms": 53.26818,
+                "p25_ms": 47.44157,
+                "p75_ms": 65.84835,
+                "iqr_ms": 18.40678,
+                "min_ms": 44.23686,
+                "max_ms": 97.1337,
+                "tok_s": 150.18,
+                "tax_ms": -5.32835,
+                "tax_us": -5328.35,
+                "tax_pct": -9.0933
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 5.64126,
+                  "p25_ms": 5.62138,
+                  "p75_ms": 5.66197,
+                  "iqr_ms": 0.04059,
+                  "min_ms": 5.59197,
+                  "max_ms": 6.06976
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 1418.12,
+              "cudagraph_speedup_vs_eager": 9.443,
+              "iqr_collapse_eager_over_graph": 453.48,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": -0.2077,
+                "tax_us": -207.7,
+                "tax_pct": -3.5511
+              }
+            },
+            "sl2_fifo_N4096_m8": {
+              "eager": {
+                "n": 30,
+                "med_ms": 57.6904,
+                "p25_ms": 49.10131,
+                "p75_ms": 62.16521,
+                "iqr_ms": 13.0639,
+                "min_ms": 40.24467,
+                "max_ms": 87.11683,
+                "tok_s": 138.67,
+                "tax_ms": -0.90613,
+                "tax_us": -906.13,
+                "tax_pct": -1.5464
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 5.63835,
+                  "p25_ms": 5.62174,
+                  "p75_ms": 5.65806,
+                  "iqr_ms": 0.03632,
+                  "min_ms": 5.59386,
+                  "max_ms": 6.19242
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 1418.85,
+              "cudagraph_speedup_vs_eager": 10.232,
+              "iqr_collapse_eager_over_graph": 359.69,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": -0.21061,
+                "tax_us": -210.61,
+                "tax_pct": -3.6008
+              }
+            },
+            "blake3_fifo_N4096_m1": {
+              "eager": {
+                "n": 30,
+                "med_ms": 52.58798,
+                "p25_ms": 50.29395,
+                "p75_ms": 60.58743,
+                "iqr_ms": 10.29347,
+                "min_ms": 46.58759,
+                "max_ms": 80.80947,
+                "tok_s": 152.13,
+                "tax_ms": -6.00855,
+                "tax_us": -6008.55,
+                "tax_pct": -10.2541
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 8.83971,
+                  "p25_ms": 8.82195,
+                  "p75_ms": 8.85994,
+                  "iqr_ms": 0.03798,
+                  "min_ms": 8.7759,
+                  "max_ms": 9.24842
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 905.01,
+              "cudagraph_speedup_vs_eager": 5.949,
+              "iqr_collapse_eager_over_graph": 271.02,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 2.99075,
+                "tax_us": 2990.75,
+                "tax_pct": 51.133
+              }
+            },
+            "blake3_fifo_N4096_m8": {
+              "eager": {
+                "n": 30,
+                "med_ms": 55.86736,
+                "p25_ms": 52.24282,
+                "p75_ms": 61.04134,
+                "iqr_ms": 8.79853,
+                "min_ms": 48.73184,
+                "max_ms": 78.22534,
+                "tok_s": 143.2,
+                "tax_ms": -2.72917,
+                "tax_us": -2729.17,
+                "tax_pct": -4.6576
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 8.82162,
+                  "p25_ms": 8.80806,
+                  "p75_ms": 8.84568,
+                  "iqr_ms": 0.03762,
+                  "min_ms": 8.78288,
+                  "max_ms": 9.25421
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 906.86,
+              "cudagraph_speedup_vs_eager": 6.333,
+              "iqr_collapse_eager_over_graph": 233.88,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 2.97266,
+                "tax_us": 2972.66,
+                "tax_pct": 50.8237
+              }
+            }
+          }
+        }
+      },
+      "peak_memory_allocated_mib": 313.97,
+      "peak_memory_reserved_mib": 640.0
+    },
+    "smelt_2_4_iter_adaln": {
+      "tier": "50m_a12m",
+      "loop_layer_start": 2,
+      "loop_layer_end": 4,
+      "use_iter_adaln": true,
+      "n_bmm_layers_patched": 6,
+      "param_counts": {
+        "tier": "50m_a12m",
+        "param_count_total": 50893541,
+        "param_count_active_per_token": 13650572,
+        "param_count_active_non_embed": 9456268,
+        "param_count_embed": 4194304,
+        "active_routed_ratio": 0.125,
+        "active_over_total_ratio": 0.268218,
+        "analytical": {
+          "tier": "50m_a12m",
+          "param_count_total": 50893541,
+          "param_count_active_per_token": 13650572,
+          "param_count_active_non_embed": 9456268,
+          "param_count_embed": 4194304,
+          "active_routed_ratio": 0.125,
+          "active_over_total_ratio": 0.268218
+        }
+      },
+      "custody_faults": 0,
+      "by_batch": {
+        "B1": {
+          "batch_size": 1,
+          "active_sidecar_backend": "nvrtc_cuda_fused",
+          "modes": {
+            "no_custody": {
+              "eager": {
+                "n": 30,
+                "med_ms": 33.66842,
+                "p25_ms": 30.30016,
+                "p75_ms": 36.80493,
+                "iqr_ms": 6.50477,
+                "min_ms": 28.5591,
+                "max_ms": 65.81629,
+                "tok_s": 29.7,
+                "tax_ms": 0.0,
+                "tax_us": 0.0,
+                "tax_pct": 0.0
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 2.07373,
+                  "p25_ms": 2.06006,
+                  "p75_ms": 2.09509,
+                  "iqr_ms": 0.03502,
+                  "min_ms": 2.04304,
+                  "max_ms": 2.45094
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 482.22,
+              "cudagraph_speedup_vs_eager": 16.236,
+              "iqr_collapse_eager_over_graph": 185.74,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.0,
+                "tax_us": 0.0,
+                "tax_pct": 0.0
+              }
+            },
+            "sl2_step": {
+              "eager": {
+                "n": 30,
+                "med_ms": 33.58245,
+                "p25_ms": 30.74096,
+                "p75_ms": 36.6953,
+                "iqr_ms": 5.95434,
+                "min_ms": 28.09773,
+                "max_ms": 49.95757,
+                "tok_s": 29.78,
+                "tax_ms": -0.08597,
+                "tax_us": -85.97,
+                "tax_pct": -0.2553
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 2.16952,
+                  "p25_ms": 2.13469,
+                  "p75_ms": 2.22234,
+                  "iqr_ms": 0.08765,
+                  "min_ms": 2.10675,
+                  "max_ms": 2.92371
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 460.93,
+              "cudagraph_speedup_vs_eager": 15.479,
+              "iqr_collapse_eager_over_graph": 67.93,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.09579,
+                "tax_us": 95.79,
+                "tax_pct": 4.6192
+              }
+            },
+            "blake3_step": {
+              "eager": {
+                "n": 30,
+                "med_ms": 37.49197,
+                "p25_ms": 32.97673,
+                "p75_ms": 43.1753,
+                "iqr_ms": 10.19856,
+                "min_ms": 27.912,
+                "max_ms": 51.59946,
+                "tok_s": 26.67,
+                "tax_ms": 3.82355,
+                "tax_us": 3823.55,
+                "tax_pct": 11.3565
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 2.1064,
+                  "p25_ms": 2.08176,
+                  "p75_ms": 2.15654,
+                  "iqr_ms": 0.07478,
+                  "min_ms": 2.06368,
+                  "max_ms": 2.44685
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 474.74,
+              "cudagraph_speedup_vs_eager": 17.799,
+              "iqr_collapse_eager_over_graph": 136.38,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.03267,
+                "tax_us": 32.67,
+                "tax_pct": 1.5754
+              }
+            },
+            "sl2_fifo_N4096_m1": {
+              "eager": {
+                "n": 30,
+                "med_ms": 34.73997,
+                "p25_ms": 30.51504,
+                "p75_ms": 41.54787,
+                "iqr_ms": 11.03283,
+                "min_ms": 24.98234,
+                "max_ms": 66.10704,
+                "tok_s": 28.79,
+                "tax_ms": 1.07155,
+                "tax_us": 1071.55,
+                "tax_pct": 3.1827
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 2.09448,
+                  "p25_ms": 2.0788,
+                  "p75_ms": 2.11517,
+                  "iqr_ms": 0.03637,
+                  "min_ms": 2.05978,
+                  "max_ms": 2.35005
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 477.45,
+              "cudagraph_speedup_vs_eager": 16.586,
+              "iqr_collapse_eager_over_graph": 303.35,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.02075,
+                "tax_us": 20.75,
+                "tax_pct": 1.0006
+              }
+            },
+            "sl2_fifo_N4096_m8": {
+              "eager": {
+                "n": 30,
+                "med_ms": 33.76936,
+                "p25_ms": 32.24899,
+                "p75_ms": 37.18429,
+                "iqr_ms": 4.9353,
+                "min_ms": 29.01034,
+                "max_ms": 55.17149,
+                "tok_s": 29.61,
+                "tax_ms": 0.10094,
+                "tax_us": 100.94,
+                "tax_pct": 0.2998
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 2.11544,
+                  "p25_ms": 2.09061,
+                  "p75_ms": 2.17587,
+                  "iqr_ms": 0.08526,
+                  "min_ms": 2.0681,
+                  "max_ms": 4.89149
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 472.71,
+              "cudagraph_speedup_vs_eager": 15.963,
+              "iqr_collapse_eager_over_graph": 57.89,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.04171,
+                "tax_us": 41.71,
+                "tax_pct": 2.0114
+              }
+            },
+            "blake3_fifo_N4096_m1": {
+              "eager": {
+                "n": 30,
+                "med_ms": 37.59776,
+                "p25_ms": 35.96758,
+                "p75_ms": 43.34131,
+                "iqr_ms": 7.37373,
+                "min_ms": 33.75725,
+                "max_ms": 53.05968,
+                "tok_s": 26.6,
+                "tax_ms": 3.92934,
+                "tax_us": 3929.34,
+                "tax_pct": 11.6707
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 5.17086,
+                  "p25_ms": 5.13946,
+                  "p75_ms": 5.33182,
+                  "iqr_ms": 0.19237,
+                  "min_ms": 5.11168,
+                  "max_ms": 5.80454
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 193.39,
+              "cudagraph_speedup_vs_eager": 7.271,
+              "iqr_collapse_eager_over_graph": 38.33,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 3.09713,
+                "tax_us": 3097.13,
+                "tax_pct": 149.3507
+              }
+            },
+            "blake3_fifo_N4096_m8": {
+              "eager": {
+                "n": 30,
+                "med_ms": 38.29664,
+                "p25_ms": 36.40503,
+                "p75_ms": 42.68752,
+                "iqr_ms": 6.28249,
+                "min_ms": 32.24899,
+                "max_ms": 52.83961,
+                "tok_s": 26.11,
+                "tax_ms": 4.62822,
+                "tax_us": 4628.22,
+                "tax_pct": 13.7465
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 5.12461,
+                  "p25_ms": 5.10202,
+                  "p75_ms": 5.19846,
+                  "iqr_ms": 0.09645,
+                  "min_ms": 5.0823,
+                  "max_ms": 5.5495
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 195.14,
+              "cudagraph_speedup_vs_eager": 7.473,
+              "iqr_collapse_eager_over_graph": 65.14,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 3.05088,
+                "tax_us": 3050.88,
+                "tax_pct": 147.1204
+              }
+            }
+          }
+        },
+        "B8": {
+          "batch_size": 8,
+          "active_sidecar_backend": "nvrtc_cuda_fused",
+          "modes": {
+            "no_custody": {
+              "eager": {
+                "n": 30,
+                "med_ms": 35.69795,
+                "p25_ms": 31.42886,
+                "p75_ms": 41.05277,
+                "iqr_ms": 9.62391,
+                "min_ms": 30.0023,
+                "max_ms": 56.3488,
+                "tok_s": 224.1,
+                "tax_ms": 0.0,
+                "tax_us": 0.0,
+                "tax_pct": 0.0
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.39243,
+                  "p25_ms": 3.3833,
+                  "p75_ms": 3.40589,
+                  "iqr_ms": 0.02259,
+                  "min_ms": 3.36438,
+                  "max_ms": 3.45194
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 2358.19,
+              "cudagraph_speedup_vs_eager": 10.523,
+              "iqr_collapse_eager_over_graph": 426.03,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.0,
+                "tax_us": 0.0,
+                "tax_pct": 0.0
+              }
+            },
+            "sl2_step": {
+              "eager": {
+                "n": 30,
+                "med_ms": 34.63022,
+                "p25_ms": 32.57584,
+                "p75_ms": 38.18586,
+                "iqr_ms": 5.61002,
+                "min_ms": 29.09389,
+                "max_ms": 53.30902,
+                "tok_s": 231.01,
+                "tax_ms": -1.06773,
+                "tax_us": -1067.73,
+                "tax_pct": -2.991
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.5185,
+                  "p25_ms": 3.50544,
+                  "p75_ms": 3.53517,
+                  "iqr_ms": 0.02973,
+                  "min_ms": 3.48762,
+                  "max_ms": 3.74442
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 2273.7,
+              "cudagraph_speedup_vs_eager": 9.842,
+              "iqr_collapse_eager_over_graph": 188.7,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.12607,
+                "tax_us": 126.07,
+                "tax_pct": 3.7162
+              }
+            },
+            "blake3_step": {
+              "eager": {
+                "n": 30,
+                "med_ms": 38.73803,
+                "p25_ms": 34.11856,
+                "p75_ms": 47.0607,
+                "iqr_ms": 12.94214,
+                "min_ms": 30.48186,
+                "max_ms": 60.93709,
+                "tok_s": 206.52,
+                "tax_ms": 3.04008,
+                "tax_us": 3040.08,
+                "tax_pct": 8.5161
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.44389,
+                  "p25_ms": 3.39224,
+                  "p75_ms": 3.51642,
+                  "iqr_ms": 0.12418,
+                  "min_ms": 3.37331,
+                  "max_ms": 4.50554
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 2322.95,
+              "cudagraph_speedup_vs_eager": 11.248,
+              "iqr_collapse_eager_over_graph": 104.22,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.05146,
+                "tax_us": 51.46,
+                "tax_pct": 1.5169
+              }
+            },
+            "sl2_fifo_N4096_m1": {
+              "eager": {
+                "n": 30,
+                "med_ms": 33.36998,
+                "p25_ms": 31.17821,
+                "p75_ms": 37.3385,
+                "iqr_ms": 6.16029,
+                "min_ms": 29.97203,
+                "max_ms": 50.32493,
+                "tok_s": 239.74,
+                "tax_ms": -2.32797,
+                "tax_us": -2327.97,
+                "tax_pct": -6.5213
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.51419,
+                  "p25_ms": 3.50363,
+                  "p75_ms": 3.53563,
+                  "iqr_ms": 0.032,
+                  "min_ms": 3.47571,
+                  "max_ms": 3.81853
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 2276.48,
+              "cudagraph_speedup_vs_eager": 9.496,
+              "iqr_collapse_eager_over_graph": 192.51,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 0.12176,
+                "tax_us": 121.76,
+                "tax_pct": 3.5892
+              }
+            },
+            "sl2_fifo_N4096_m8": {
+              "eager": {
+                "n": 30,
+                "med_ms": 38.03578,
+                "p25_ms": 32.69811,
+                "p75_ms": 44.45725,
+                "iqr_ms": 11.75914,
+                "min_ms": 28.07629,
+                "max_ms": 56.44989,
+                "tok_s": 210.33,
+                "tax_ms": 2.33783,
+                "tax_us": 2337.83,
+                "tax_pct": 6.5489
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 3.38269,
+                  "p25_ms": 3.3684,
+                  "p75_ms": 3.40534,
+                  "iqr_ms": 0.03694,
+                  "min_ms": 3.35101,
+                  "max_ms": 3.77402
+                }
+              },
+              "sl2_invariants_ok": true,
+              "cudagraph_tok_s": 2364.98,
+              "cudagraph_speedup_vs_eager": 11.244,
+              "iqr_collapse_eager_over_graph": 318.33,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": -0.00974,
+                "tax_us": -9.74,
+                "tax_pct": -0.2871
+              }
+            },
+            "blake3_fifo_N4096_m1": {
+              "eager": {
+                "n": 30,
+                "med_ms": 40.64966,
+                "p25_ms": 36.14166,
+                "p75_ms": 45.78611,
+                "iqr_ms": 9.64445,
+                "min_ms": 32.38131,
+                "max_ms": 64.18022,
+                "tok_s": 196.8,
+                "tax_ms": 4.95171,
+                "tax_us": 4951.71,
+                "tax_pct": 13.8711
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 6.5929,
+                  "p25_ms": 6.56587,
+                  "p75_ms": 6.62864,
+                  "iqr_ms": 0.06277,
+                  "min_ms": 6.54662,
+                  "max_ms": 6.96822
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 1213.43,
+              "cudagraph_speedup_vs_eager": 6.166,
+              "iqr_collapse_eager_over_graph": 153.65,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 3.20047,
+                "tax_us": 3200.47,
+                "tax_pct": 94.3415
+              }
+            },
+            "blake3_fifo_N4096_m8": {
+              "eager": {
+                "n": 30,
+                "med_ms": 39.98637,
+                "p25_ms": 35.80016,
+                "p75_ms": 42.96938,
+                "iqr_ms": 7.16922,
+                "min_ms": 32.59456,
+                "max_ms": 66.18944,
+                "tok_s": 200.07,
+                "tax_ms": 4.28842,
+                "tax_us": 4288.42,
+                "tax_pct": 12.0131
+              },
+              "cudagraph": {
+                "cudagraph_captured": true,
+                "cudagraph_error": null,
+                "traceback_tail": null,
+                "timing": {
+                  "n": 80,
+                  "med_ms": 6.86568,
+                  "p25_ms": 6.85794,
+                  "p75_ms": 6.88629,
+                  "iqr_ms": 0.02835,
+                  "min_ms": 6.84272,
+                  "max_ms": 6.98448
+                }
+              },
+              "sl2_invariants_ok": null,
+              "cudagraph_tok_s": 1165.22,
+              "cudagraph_speedup_vs_eager": 5.824,
+              "iqr_collapse_eager_over_graph": 252.88,
+              "cudagraph_tax_vs_none": {
+                "tax_ms": 3.47325,
+                "tax_us": 3473.25,
+                "tax_pct": 102.3824
+              }
+            }
+          }
+        }
+      },
+      "peak_memory_allocated_mib": 443.98,
+      "peak_memory_reserved_mib": 924.0
+    }
+  },
+  "smelt_cudagraph_speedup_vs_full_loop": {
+    "B1": {
+      "no_custody": 1.616,
+      "sl2_step": 1.629,
+      "blake3_step": 1.663,
+      "sl2_fifo_N4096_m1": 1.593,
+      "sl2_fifo_N4096_m8": 1.572,
+      "blake3_fifo_N4096_m1": 1.076,
+      "blake3_fifo_N4096_m8": 1.09
+    },
+    "B8": {
+      "no_custody": 1.724,
+      "sl2_step": 1.662,
+      "blake3_step": 1.708,
+      "sl2_fifo_N4096_m1": 1.605,
+      "sl2_fifo_N4096_m8": 1.667,
+      "blake3_fifo_N4096_m1": 1.341,
+      "blake3_fifo_N4096_m8": 1.285
+    }
+  },
+  "total_wall_seconds": 79.736,
+  "passed": true
+}

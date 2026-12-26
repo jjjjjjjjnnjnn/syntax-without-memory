@@ -1,0 +1,98 @@
+{
+  "schema_version": "jufo_v6_sl2_prop41_manifest_v1",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_version": "4.36.0",
+  "namespace": "JufoV6.SL2Prop41",
+  "modulus_p": "2305843009213693951",
+  "modulus_formula": "2^61 - 1",
+  "theorem_count": 12,
+  "exported_theorems": [
+    "JufoV6.SL2Prop41.evaluate_call_exhaustive_disjoint",
+    "JufoV6.SL2Prop41.three_way_batch_conservation",
+    "JufoV6.SL2Prop41.l3_exec_le_y_struct_exec_batch",
+    "JufoV6.SL2Prop41.zero_false_abstain_preserves_all_gold",
+    "JufoV6.SL2Prop41.sl2_mul_det_one",
+    "JufoV6.SL2Prop41.sl2_adj_det_one",
+    "JufoV6.SL2Prop41.sl2_mul_adj_right",
+    "JufoV6.SL2Prop41.sl2_adj_mul_left",
+    "JufoV6.SL2Prop41.sl2_rollback_exact_zero_drift",
+    "JufoV6.SL2Prop41.sl2_mul_assoc",
+    "JufoV6.SL2Prop41.sl2_noncommutative_witness",
+    "JufoV6.SL2Prop41.xor_commutative_blind_to_swap"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "verified_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "axioms_per_theorem": {
+    "evaluate_call_exhaustive_disjoint": [],
+    "three_way_batch_conservation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "l3_exec_le_y_struct_exec_batch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_false_abstain_preserves_all_gold": [
+      "propext"
+    ],
+    "sl2_mul_det_one": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_adj_det_one": [
+      "propext"
+    ],
+    "sl2_mul_adj_right": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_adj_mul_left": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_rollback_exact_zero_drift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_mul_assoc": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_noncommutative_witness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "xor_commutative_blind_to_swap": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "files": {
+    "JufoV6SL2Prop41.lean": {
+      "path": "formal/jufo_v6_sl2_prop41/JufoV6SL2Prop41.lean",
+      "sha256": "760c3ccd4bdb22ada4a857219808e810f5d7e4db2dee2e2086ce94a088d03523"
+    },
+    "VerifyAxioms.lean": {
+      "path": "formal/jufo_v6_sl2_prop41/VerifyAxioms.lean",
+      "sha256": "9eabb2b5b87165eca44729ea7e9afd4ee1bed7c785c14bf3540680dc247e303e"
+    }
+  },
+  "lean_binary_exit_code": 0,
+  "verify_axioms_exit_code": 0,
+  "verify_stdout_sha256": "6af8471efc4d2c5fcd772caa66ed492005150cc7ca6db242732f38beac284c38",
+  "warning_count": 0,
+  "sorry_count": 0,
+  "zero_sorry_ax": true,
+  "zero_external_mathlib_imports": true,
+  "pure_init_only": true,
+  "hashes_match_verified_compilation": true
+}

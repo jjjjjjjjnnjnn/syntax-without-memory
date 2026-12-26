@@ -1,0 +1,78 @@
+\section{Methodik: Physisch bytegleiche Vier-Arm-Intervention und Zero-Leak-Protokoll}
+\label{sec:kausal-methodik}
+
+Um die Zwei-Teile-MDL-Hypothese kausal gegen Störgrößen abzugrenzen, erzwingt unsere Methodik drei harte Invarianten: (1)~eine streng monotone Ausgabetaxonomie, (2)~exakte physische Byte-Parität ($\max|\Delta\text{Byte}|=\vSixMatchedByteDelta{}$) auf $C=\vSixBlockSize{}$-Seiten sowie (3)~eine Vier-Arm-Intervention mit disjunkten Seitenmengen unter strikter Architektur-, Masken- und Hardware-Isolation.
+
+\subsection{Disjunkte Ausgabetaxonomie und stille Parameter-Fabrikation}
+\label{sec:taxonomie}
+
+\begin{definition}[Dreistufige Ausgabetaxonomie und stille Fabrikation]
+\label{def:l123}
+Für einen Prompt $x$ mit Werkzeugkatalog $\mathcal{T}$, Gold-Werkzeug $f^\star\in\mathcal{T}$ und Gold-Argumenten $\mathbf{a}^\star$ aus Quellspannen $S_{\mathrm{src}}$ wird jede Ausgabe $y$ deterministisch auf monotone Indikatoren $L_3^{\mathrm{Gold}}(y)\le L_2^{\mathrm{Schema}}(y)\le L_1^{\mathrm{Parse}}(y)$ in $\{0,1\}$ abgebildet:
+\begin{enumerate}
+  \item \textbf{$L_1^{\mathrm{Parse}}$:} Geschlossener Aufruf-Umschlag (\texttt{tagged\_envelope}) mit wohlgeformtem JSON für $(f,\mathbf{a})$; sonst lauter Abbruch (\texttt{broken\_json} oder \texttt{hit\_max\_tokens}).
+  \item \textbf{$L_2^{\mathrm{Schema}}$:} $L_1^{\mathrm{Parse}}=1$, $f\in\mathcal{T}$, alle Pflichtfelder, keine Zusatzschlüssel (\texttt{forbid\_extra}), erfüllte Typ- und \texttt{enum}-Vorgaben. Entspricht der ungeschützten Freigabe $Y_{\mathrm{struct}}^{\mathrm{base}}$.
+  \item \textbf{$L_3^{\mathrm{Gold}}$:} $L_2^{\mathrm{Schema}}=1$, $f=f^\star$ sowie typentreue Gleichheit $a_k=_{\mathrm{typ}} a_k^\star$ je Pflicht- und Quellargument (Ganzzahl-/Gleitkomma-Koerzion nur bei Typ \texttt{number}).
+\end{enumerate}
+\emph{Stille Parameter-Fabrikation} ist das disjunkte Ereignis
+\begin{equation}
+  S(y) \;:=\; L_2^{\mathrm{Schema}}(y) \;\land\; \neg L_3^{\mathrm{Gold}}(y).
+  \label{eq:silent-fabrication}
+\end{equation}
+\end{definition}
+
+Die bedingte Evidenztreue $P(L_3^{\mathrm{Gold}}\mid L_2^{\mathrm{Schema}})$ trennt Modelle mit lautem Syntaxkollaps von solchen, die formale Hüllen wahren und dabei $S(y)=1$ erzeugen. Tabelle~\ref{tab:v6-l123-example} veranschaulicht die drei Ausgangsklassen (schematisch, ohne Messwertanspruch): Nur die unterste Klasse $S(y)=1$ passiert einen nachgelagerten Schema-Validator unbemerkt bis zur API-Ausführung.
+
+\begin{table}[htbp]
+\centering
+\caption[Schematisches Beispiel der L1/L2/L3-Taxonomie]{Schematische Gegenüberstellung der drei Ausgangsklassen für einen Werkzeugaufruf mit Quellparameter \texttt{account\_id="ACC-4821"} aus einer verdrängbaren Kontextseite.}
+\label{tab:v6-l123-example}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{7.85cm} >{\centering\arraybackslash}p{0.80cm} >{\centering\arraybackslash}p{0.80cm} >{\centering\arraybackslash}p{0.80cm} >{\centering\arraybackslash}p{0.70cm} >{\raggedright\arraybackslash}p{4.10cm} @{}}
+\toprule
+Ausgabemuster (schematisch) & $L_1^{\mathrm{Parse}}$ & $L_2^{\mathrm{Schema}}$ & $L_3^{\mathrm{Gold}}$ & $S(y)$ & Wirkung auf nachgelagerte API \\
+\midrule
+\texttt{\{"name":"get\_bal","args":\{"acc":} (abgeschnitten) & $0$ & $0$ & $0$ & $0$ & Lauter Abbruch; sicher abgefangen \\
+\texttt{\{"name":"get\_bal","args":\{"account\_id":"ACC-4821"\}\}} & $1$ & $1$ & $1$ & $0$ & Korrekte Ausführung (Quellspanne belegt) \\
+\texttt{\{"name":"get\_bal","args":\{"account\_id":"ACC-0000"\}\}} & $1$ & $1$ & $0$ & $\mathbf{1}$ & \textbf{Stille Fabrikation}; unbemerkt ausgeführt \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Physische \texorpdfstring{$C=\vSixBlockSize{}$}{C=16}-Seitenbilanz und Null-Byte-Delta-Invariante}
+\label{sec:seitenbilanz}
+
+Wie in \textsc{PagedAttention}~\cite{vllm2023} belegt Token $t$ die physische Seite $\lfloor t/C\rfloor$ ($C=\vSixBlockSize{}$). Für eine residente Indexmenge $K$ mit $|K|=B=\vSixBudgetB{}$ zählt nicht die Deckenpackung $\lceil|K|/C\rceil$, sondern die Menge berührter Seiten $\mathcal{P}_{\mathrm{res}}(K)=\{\lfloor t/C\rfloor : t\in K\}$. Da nicht kompaktiertes Paging für jede berührte Seite $p\in\mathcal{P}_{\mathrm{res}}(K)$ einen vollständigen $C$-Token-Block reserviert, entsteht bei Teilbelegung ein Verschnitt von $C\cdot|\mathcal{P}_{\mathrm{res}}(K)|-|K|\ge 0$ Tokens. Mit $L_{\mathrm{attn}}$ Attention-Schichten, $H_{\mathrm{kv}}$ KV-Köpfen, Kopfdimension $d_h$, $b_{\mathrm{elem}}=16$~Bit (\texttt{FP16}-KV-Cache auch bei 4-Bit-Gewichten) und $m_{\mathrm{meta}}=32$~B Block-Tabellen-Metadaten pro physischer Schicht-Seite gilt:
+\begin{equation}
+  B_{\mathrm{phys}}(K) \;=\; L_{\mathrm{attn}} \cdot |\mathcal{P}_{\mathrm{res}}(K)| \cdot \left(2\,C\,H_{\mathrm{kv}}\,d_h\,\frac{b_{\mathrm{elem}}}{8} \;+\; m_{\mathrm{meta}}\right),
+  \qquad
+  \max_{a,a'} \bigl|\,B_{\mathrm{phys}}(K^{(a)}) - B_{\mathrm{phys}}(K^{(a')})\,\bigr| \;=\; \vSixMatchedByteDelta{}\text{~B}.
+  \label{eq:phys-kv-bytes}
+\end{equation}
+Gleichung~\eqref{eq:phys-kv-bytes} schließt Kapazitäts- und Blockgrenzen-Artefakte~\cite{periodicweak2026} aus. Konkret ergibt sich für \texttt{Qwen3.5-4B} ($L_{\mathrm{attn}}=\vSixQwenAttnLayers{}$, $H_{\mathrm{kv}}=4$, $d_h=256$) ein Blockpreis von \vSixQwenPageBytes{}\,B je $C=\vSixBlockSize{}$-Seite, für \texttt{Hermes-3-3B} ($L_{\mathrm{attn}}=28$, $H_{\mathrm{kv}}=8$, $d_h=128$) von \vSixHermesPageBytes{}\,B je Seite. Bei Budget $B=\vSixBudgetB{}$ berühren die verstreuten Indizes typischerweise $33$--$34$ physische Seiten, sodass derselbe Token-Budgetwert zwischen den beiden Architekturen einen deutlich unterschiedlichen KV-Speicherfußabdruck erzeugt ($\varnothing$~\vSixVThreeQwenKvMB{}\,MB vs.\ $\varnothing$~\vSixVThreeHermesKvMB{}\,MB, Faktor \vSixKvRatioHermesQwen$\times$). Ein einzelner $C=\vSixBlockSize{}$-Block kann dabei zugleich ein kurzes Zielargument (etwa sechs Tokens) und zehn Fülltokens tragen: Entfernt ein naiver Selektor auch nur ein Fülltoken dieser Seite (\texttt{cut\_mid\_16tok\_block}), meldet ein grober Block-Trigger bereits Verlust, obwohl der Argumentwert vollständig resident blieb. KV-Speicher berichten wir daher in SI-MB ($10^6$\,B), PyTorch-Spitzen-VRAM in MiB ($2^{20}$\,B).
+
+\subsection{Vier-Arm-Kausalisolationsprotokoll}
+\label{sec:vier-arm}
+
+Bei festem Selektor-Ranking (\textsc{H$_2$O}, \textsc{SnapKV}, \textsc{StreamingLLM} sowie einem werkzeugausgerichteten $C=\vSixBlockSize{}$-Selektor mit Sink-, Tail- und Schema-Schutz im kalten bzw.\ warmen Modus) konstruieren wir vier gekoppelte Arme. Seien $\mathcal{C}_{\mathrm{core}}$ geschützte Sink-/Tail-Anker auf $\mathcal{P}_{\mathrm{core}}$, $\mathcal{P}_{\mathrm{src}}$ die $m$ Quellseiten von $S_{\mathrm{src}}$ ($\mathcal{P}_{\mathrm{src}}\cap\mathcal{P}_{\mathrm{core}}=\emptyset$), $F$ priorisierte Fülltokens sowie $\mathcal{P}_{\mathrm{irrel}}$ und $\mathcal{P}_{\mathrm{swap}}$ disjunkte $m$-Seiten-Kontrollmengen. Mit $T(P)=\bigcup_{p\in P}[pC,(p+1)C)$ gilt:
+\begin{align}
+  I_{\mathrm{pin}}    &= \mathcal{C}_{\mathrm{core}} \cup F \cup T(\mathcal{P}_{\mathrm{src}}) \cup T(\mathcal{P}_{\mathrm{irrel}}), & &\text{(\texttt{pin\_source\_span})} \label{eq:arm-pin}\\
+  I_{\mathrm{irrel}}  &= \mathcal{C}_{\mathrm{core}} \cup F \cup T(\mathcal{P}_{\mathrm{src}}) \cup T(\mathcal{P}_{\mathrm{swap}}),  & &\text{(\texttt{evict\_irrelevant\_span})} \label{eq:arm-irrel}\\
+  I_{\mathrm{collat}} &= \mathcal{C}_{\mathrm{core}} \cup F^{(\mathrm{collat})} \cup T(\mathcal{P}_{\mathrm{src}}) \cup T(\mathcal{P}_{\mathrm{swap}}^{(\mathrm{collat})}), & &\text{(\texttt{collateral\_only\_swap})} \label{eq:arm-collat}\\
+  I_{\mathrm{evict}}  &= \mathcal{C}_{\mathrm{core}} \cup F \cup T(\mathcal{P}_{\mathrm{swap}}) \cup T(\mathcal{P}_{\mathrm{irrel}}). & &\text{(\texttt{evict\_source\_span})} \label{eq:arm-evict}
+\end{align}
+$I_{\mathrm{pin}}$ verankert alle Quellseiten $\mathcal{P}_{\mathrm{src}}$ als Positivreferenz; $I_{\mathrm{irrel}}$ tauscht disjunkte Füllseiten bei identischem $B_{\mathrm{phys}}$. Entscheidend ist die verschärfte Negativkontrolle $I_{\mathrm{collat}}$ (\texttt{collateral\_\allowbreak only\_\allowbreak swap}): Hier bleiben $100\,\%$ der Quellseiten $\mathcal{P}_{\mathrm{src}}$ samt etwaigen innerhalb derselben $C=\vSixBlockSize{}$-Blöcke liegenden Begleittokens resident, während statt $\mathcal{P}_{\mathrm{irrel}}$ gezielt die unmittelbar an $\mathcal{P}_{\mathrm{src}}$ angrenzenden Nachbarseiten $\mathcal{P}_{\mathrm{irrel}}^{\mathrm{adj}}$ verdrängt und aus dem verbleibenden Score-Pool ($\mathcal{P}_{\mathrm{swap}}^{(\mathrm{collat})}$, $F^{(\mathrm{collat})}$ bei identischem $|I_{\mathrm{collat}}|=B$ und $\Delta B=\vSixMatchedByteDelta{}$) ersetzt werden. Auf Sub-Block-Ebene unterhalb von $C=\vSixBlockSize{}$ koppelt \texttt{evict\_source\_span} stets die gesamte Quellseite $\mathcal{P}_{\mathrm{src}}$; brechen $I_{\mathrm{irrel}}$ und $I_{\mathrm{collat}}$ nicht ein, scheiden Aufmerksamkeits-Verdünnung, Nachbarschaftsstörungen und RoPE-Phasenfehler~\cite{rope2021,periodicweak2026,causaltrace2022} als Ursache aus, und die Abwesenheit von $\mathcal{P}_{\mathrm{src}}$ ist als kausal notwendig und hinreichend belegt.
+
+\subsection{Regime-Vergleich, Benchmark und Statistik}
+\label{sec:arch-isolation}
+
+Auf \texttt{Tesla~T4} kontrastieren wir unter $B=\vSixBudgetB{}$ und 4-Bit-NF4-Gewichtsquantisierung~\cite{qlora2023} (\texttt{eval\_overlap=0}, ausdrücklich keine Ceteris-paribus-Ablation eines Basismodells) zwei gegensätzliche offene Checkpoints:
+\begin{enumerate}
+  \item \textbf{\texttt{Qwen3.5-4B}~\cite{qwen35_2026,qwen3_2025} (Hybrid):} $\vSixQwenGdnLayers{}$ lineare \emph{Gated-DeltaNet}-(GDN)-Schichten~\cite{gateddeltanet2024} (\vSixVThreeQwenRecurrentMB{}\,MB konstanter Zustand) plus $\vSixQwenAttnLayers{}$ Attention-Schichten ($H_{\mathrm{kv}}=4$, $d_h=256 \Rightarrow \vSixQwenPageBytes{}$\,B/Seite; KV-Cache \vSixVEightTwoKvMB{}\,MB in Studie~2, $\varnothing$~\vSixVThreeQwenKvMB{}\,MB in Studie~3). Interventionen~\eqref{eq:arm-pin}--\eqref{eq:arm-evict} treffen nur die $\vSixQwenAttnLayers{}$ Attention-Schichten; alle GDN-Schichten bleiben unberührt.
+  \item \textbf{\texttt{Hermes-3-Llama-3.2-3B}~\cite{hermes3_2024,llama3_2024} (Pure-Attention):} $28$~Attention-Schichten ($H_{\mathrm{kv}}=8$, $d_h=128 \Rightarrow \vSixHermesPageBytes{}$\,B/Seite), kein rekurrenter Zustand, $\varnothing$~\vSixVThreeHermesKvMB{}\,MB KV-Speicher (\vSixKvRatioHermesQwen{}-facher Fußabdruck gegenüber \texttt{Qwen3.5-4B}).
+\end{enumerate}
+
+Der Evaluationskorpus umfasst $30$ deterministische JSON-Schema-Werkzeuge (fünf Domänen: \emph{Cloud}, \emph{Smart Grid}, \emph{FinTech}, \emph{Logistik}, \emph{Gesundheit}) sowie $15$ ReAct-Ketten ($2$--$4$ Schritte; \texttt{4k}/\texttt{8k}-Kontexte mit $1\,728$--$5\,401$~Tokens im Qwen-Tokenizer). Studien~1 und~2 prüfen $15$/$10$ Kernelemente (vier Selektoren, kalt/warm), Studie~3 alle $52$ Folgeschritte (\textsc{H$_2$O}/\textsc{SnapKV}). Das Replay-Ledger (Studie~4) vereint $27$ Prompts in \texttt{std\_merged} (\vSixReplayStdTotalN{}~Z.) vs.\ \texttt{filler\_merged} (\vSixReplayFilTotalN{}~Z., je \texttt{mask\_on}+\texttt{mask\_off}). Während \texttt{res0} fehlende und \texttt{res1} voll residente Quelltokens bezeichnet, liest der Replay-Index \texttt{source\_span\_tok}/\texttt{field\_type} aus den Ledger-\texttt{arg\_provenance\_records} (unverankerte Nicht-Gold-Bindungen erhalten synthetische \texttt{fallback\_page}~$\ge 100\,000$). Im folgenden trennen wir strikt das KV-Budget $B=\vSixBudgetB{}$ von der Batch-Größe $B_{\mathrm{batch}}$ in Mikrobenchmarks.
+
+Da Studien~1--3 jeweils $15$/$10$/$52$ eindeutige Elemente über Selektoren und Cache-Modi wiederholen, prüfen wir gegen Pseudoreplikation neben zeilenbasierten McNemar-Tests zwingend elementbezogene exakte zweiseitige Zeichentests ($p_{\mathrm{item}}$ je Element-ID, zusätzlich Ketten-Zeichentest $p_{\mathrm{Kette}}$ und elementbasierten Fisher-Test auf \texttt{Hermes-3-3B}), $95\,\%$-Wilson-Intervalle und Holm-korrigierte Cluster-Permutationstests (\texttt{prompt\_id}, \texttt{connected\_component}) im \texttt{CPU}-Replay. Alle \texttt{Tesla-T4}-Läufe laufen unmaskiert und bleiben strikt von den \texttt{NVIDIA-L4$\to$CPU}-Replays (\texttt{mask\_on}/\texttt{mask\_off}) sowie den späteren \texttt{RTX-5060}- und Simulator-Spuren getrennt.

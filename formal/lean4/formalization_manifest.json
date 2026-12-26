@@ -1,0 +1,488 @@
+{
+  "schema": "jufo.lean4_formalization_manifest/1",
+  "status": "passed",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "permitted_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "total_proof_modules": 21,
+  "total_verify_modules": 10,
+  "total_theorems": 211,
+  "suites": [
+    {
+      "suite": "jufo_formal",
+      "theorem_count": 49,
+      "proof_modules": [
+        {
+          "path": "JufoFormal/SubspaceBounds.lean",
+          "sha256": "81725bede6b3ec66e9d9c4ffe84f75e0a6621fc87c1d1595f397fba78204d63e",
+          "theorem_count": 20,
+          "theorems": [
+            "JufoFormal.euclideanSpace_norm_eq_vecNorm",
+            "JufoFormal.euclideanSpace_inner_eq_dotProduct",
+            "JufoFormal.vecDot_le",
+            "JufoFormal.vecDot_abs_le",
+            "JufoFormal.frobNorm_mulVec_le",
+            "JufoFormal.box_midpoint_radius_mem",
+            "JufoFormal.box_upper_bound",
+            "JufoFormal.box_upper_bound_guarded",
+            "JufoFormal.forward_psd_metric_pos",
+            "JufoFormal.ellipsoid_upper_bound",
+            "JufoFormal.ellipsoid_upper_bound_guarded",
+            "JufoFormal.ball_upper_bound",
+            "JufoFormal.ball_upper_bound_guarded",
+            "JufoFormal.gram_leak_implies_q_perp_leak",
+            "JufoFormal.gram_leak_norm_implies_q_perp_leak",
+            "JufoFormal.prop_leakage_decomposition",
+            "JufoFormal.prop_leakage_norm_bound",
+            "JufoFormal.subspace_guarded_upper_bound",
+            "JufoFormal.subspace_exact_real_bound",
+            "JufoFormal.thm1_u_det_star_sound"
+          ]
+        },
+        {
+          "path": "JufoFormal/OmissionAndOutputBounds.lean",
+          "sha256": "285e14741386ee076f6615d8d335dc767e57bb94de44ac6512fd314fe0cbdc26",
+          "theorem_count": 13,
+          "theorems": [
+            "JufoFormal.softmax_omission_ratio_bounds",
+            "JufoFormal.softmax_omission_ratio_monotone",
+            "JufoFormal.eta_omit_ub_det_sound_of_pos_kept",
+            "JufoFormal.eta_omit_ub_det_sound",
+            "JufoFormal.delta_o_exact_convex_identity",
+            "JufoFormal.kept_output_norm_le_max",
+            "JufoFormal.delta_o_l2_triangle_bound",
+            "JufoFormal.delta_o_l2_per_page_tight_bound",
+            "JufoFormal.delta_o_l2_per_page_tight_output_bound",
+            "JufoFormal.delta_o_l2_tight_kept_norm_bound",
+            "JufoFormal.delta_o_l2_kept_norm_improves_vmax",
+            "JufoFormal.delta_o_l2_relative_bound",
+            "JufoFormal.delta_o_l2_relative_bound_clamped"
+          ]
+        },
+        {
+          "path": "JufoFormal/ConformalAndFWER.lean",
+          "sha256": "a31e18b6f815f98f535e8a22944bf1689860c14c71dee5b6f01c4f427b6632a4",
+          "theorem_count": 9,
+          "theorems": [
+            "JufoFormal.bonferroni_union_bound",
+            "JufoFormal.bonferroni_omission_violation_le",
+            "JufoFormal.bonferroni_omission_coverage",
+            "JufoFormal.uncorrected_failure_growth_bound",
+            "JufoFormal.split_conformal_finite_sample_rank",
+            "JufoFormal.split_conformal_miscoverage_le_alpha",
+            "JufoFormal.split_conformal_rank_in_bounds",
+            "JufoFormal.single_failure_roc_auc_identity",
+            "JufoFormal.single_failure_09831_rational_witness"
+          ]
+        },
+        {
+          "path": "JufoFormal/StructuralInvariants.lean",
+          "sha256": "d7d7d6ec22ff57dfe5fddd4b2edda2bef96a50778d39d86476c90af149fa6ad9",
+          "theorem_count": 7,
+          "theorems": [
+            "JufoFormal.benign_verdict_conservation",
+            "JufoFormal.l5_le_y_struct_rate",
+            "JufoFormal.hybrid_compression_ceiling",
+            "JufoFormal.permutation_equivariant_key_sort",
+            "JufoFormal.tropical_bellman_sound",
+            "JufoFormal.tropical_horizon_pruning_sound",
+            "JufoFormal.tropical_step_mask_sound"
+          ]
+        }
+      ],
+      "verify_modules": [
+        {
+          "path": "JufoFormal/VerifyAxioms.lean",
+          "sha256": "8482b0e53a0bfb0cc93d35104e670ec5f3db53567506d4c3e9fd4112d3b1ca94",
+          "print_axioms_count": 49
+        }
+      ]
+    },
+    {
+      "suite": "apex_omega_core",
+      "theorem_count": 11,
+      "proof_modules": [
+        {
+          "path": "ApexOmega/Invariants.lean",
+          "sha256": "6cfbf02b47a1931c14fae70f8a895b92a17938659013672bbbb9430adcb70e7b",
+          "theorem_count": 11,
+          "theorems": [
+            "ApexOmega.amdahl_hybrid_compression_upper",
+            "ApexOmega.amdahl_hybrid_ratio_antitone_slow_frac",
+            "ApexOmega.amdahl_hybrid_strict_gap_vs_pure_attn",
+            "ApexOmega.damped_residual_step_lipschitz",
+            "ApexOmega.damped_residual_factor_lt_one",
+            "ApexOmega.damped_residual_iter_decay",
+            "ApexOmega.checked_u16_add_sound",
+            "ApexOmega.checked_u16_mul_sound",
+            "ApexOmega.epoch_guard_rejects_stale_hit",
+            "ApexOmega.alpha_spending_fwer_le",
+            "ApexOmega.alpha_spending_union_bound"
+          ]
+        }
+      ],
+      "verify_modules": [
+        {
+          "path": "ApexOmega/VerifyAxioms.lean",
+          "sha256": "1e2b483b65f702498415487a65317f2044dcaf03a7e284b06224c9dd780ec24c",
+          "print_axioms_count": 11
+        }
+      ]
+    },
+    {
+      "suite": "apex_omega_v63",
+      "theorem_count": 51,
+      "proof_modules": [
+        {
+          "path": "ApexOmega/ExternalBridges.lean",
+          "sha256": "b858c7e861f9bbbac01330ebaa35266a54cbf07a7ab818299e46401c8f6d1e6e",
+          "theorem_count": 14,
+          "theorems": [
+            "ApexOmega.ExternalBridges.interval_add_sound",
+            "ApexOmega.ExternalBridges.interval_widen_sound",
+            "ApexOmega.ExternalBridges.interval_widen_perturb_sound",
+            "ApexOmega.ExternalBridges.square_le_max_endpoint_sq",
+            "ApexOmega.ExternalBridges.weak_farkas_ineq_infeasible",
+            "ApexOmega.ExternalBridges.weak_farkas_nonneg_infeasible",
+            "ApexOmega.ExternalBridges.d8_normSq_even_int",
+            "ApexOmega.ExternalBridges.d8Shift_normSq_even_int",
+            "ApexOmega.ExternalBridges.e8_nonzero_normSq_ge_two",
+            "ApexOmega.ExternalBridges.evalue_markov_threshold_le",
+            "ApexOmega.ExternalBridges.evalue_to_pvalue_valid",
+            "ApexOmega.ExternalBridges.lmsrCost_zero",
+            "ApexOmega.ExternalBridges.lmsrCost_ge_coord",
+            "ApexOmega.ExternalBridges.lmsr_worst_case_subsidy_le"
+          ]
+        },
+        {
+          "path": "ApexOmega/MathlibBridges.lean",
+          "sha256": "4e843634a0364475fb2e4d56b5f79c48aa0d3132426ed033389e389ff9adc9b1",
+          "theorem_count": 19,
+          "theorems": [
+            "ApexOmega.MathlibBridges.damped_residual_contractingWith",
+            "ApexOmega.MathlibBridges.damped_residual_exists_unique_fixedPoint",
+            "ApexOmega.MathlibBridges.cayley_skewAdjoint_mem_orthogonalGroup",
+            "ApexOmega.MathlibBridges.cayley_skewAdjoint_transpose_mul_eq_one",
+            "ApexOmega.MathlibBridges.hadamardIdx_card_eq",
+            "ApexOmega.MathlibBridges.hadamard2_isHadamard",
+            "ApexOmega.MathlibBridges.sylvester_isHadamard",
+            "ApexOmega.MathlibBridges.normHadamard_mem_orthogonalGroup",
+            "ApexOmega.MathlibBridges.rademacher_diagonal_mem_orthogonalGroup",
+            "ApexOmega.MathlibBridges.rademacher_fwht_mem_orthogonalGroup",
+            "ApexOmega.MathlibBridges.tropical_jump_forward_zero_kl",
+            "ApexOmega.MathlibBridges.tropical_postprocessing_dpi",
+            "ApexOmega.MathlibBridges.klDiv_toReal_nonneg",
+            "ApexOmega.MathlibBridges.dualRailTrop_add_comm",
+            "ApexOmega.MathlibBridges.dualRailTrop_add_assoc",
+            "ApexOmega.MathlibBridges.dualRailTrop_zero_add",
+            "ApexOmega.MathlibBridges.dualRailTrop_mul_zero",
+            "ApexOmega.MathlibBridges.bounded_centered_sum_hoeffding_le",
+            "ApexOmega.MathlibBridges.submartingale_maximal_crossing_bound"
+          ]
+        },
+        {
+          "path": "ApexOmega/SequenceRiskControl.lean",
+          "sha256": "bc29efbb22bf5877b218e9d4dbc974e28a171085596388ab1f2e6e1a754f5b05",
+          "theorem_count": 18,
+          "theorems": [
+            "ApexOmega.SequenceRiskControl.split_crc_upper_risk_bounds",
+            "ApexOmega.SequenceRiskControl.split_crc_upper_risk_monotone",
+            "ApexOmega.SequenceRiskControl.split_crc_sentinel_feasible",
+            "ApexOmega.SequenceRiskControl.closed_loop_envelope_ge_raw",
+            "ApexOmega.SequenceRiskControl.closed_loop_envelope_antitone",
+            "ApexOmega.SequenceRiskControl.closed_loop_monotone_envelope_threshold_monotone",
+            "ApexOmega.SequenceRiskControl.closed_loop_calibrator_min_threshold",
+            "ApexOmega.SequenceRiskControl.delayed_aci_single_step_bound",
+            "ApexOmega.SequenceRiskControl.delayed_aci_d_step_drift_bound",
+            "ApexOmega.SequenceRiskControl.delayed_aci_tracking_drift_bound",
+            "ApexOmega.SequenceRiskControl.convex_omission_residual_eq",
+            "ApexOmega.SequenceRiskControl.tightened_output_perturbation_abs_bound",
+            "ApexOmega.SequenceRiskControl.tightened_dimensionless_relative_bound",
+            "ApexOmega.SequenceRiskControl.oracle_free_substitution_verifier_sound",
+            "ApexOmega.SequenceRiskControl.l5_count_le_y_struct_count_list",
+            "ApexOmega.SequenceRiskControl.l5_filtered_to_y_struct_count_le",
+            "ApexOmega.SequenceRiskControl.coarse_block_io_overlap_hidden",
+            "ApexOmega.SequenceRiskControl.coarse_block_coalescing_strict_reduction"
+          ]
+        }
+      ],
+      "verify_modules": [
+        {
+          "path": "ApexOmega/VerifyExternalBridgesAxioms.lean",
+          "sha256": "a9723b92e71fecbcb441b5793bfa7b53f817e3970ee4f42298b340cf568740bb",
+          "print_axioms_count": 14
+        },
+        {
+          "path": "ApexOmega/VerifyMathlibBridgesAxioms.lean",
+          "sha256": "26760ff7999a2f88a8b4f415ac879cfd2eb98706a3b39d635482d2e5238bd473",
+          "print_axioms_count": 19
+        },
+        {
+          "path": "ApexOmega/VerifySequenceRiskAxioms.lean",
+          "sha256": "45e348ad32b29f531aec786133f0b84a2b12f8baf661175f2f7ccf13934ae412",
+          "print_axioms_count": 18
+        }
+      ]
+    },
+    {
+      "suite": "apex_omega_v71",
+      "theorem_count": 29,
+      "proof_modules": [
+        {
+          "path": "ApexOmega/V71/PhysicalBlockFragmentation.lean",
+          "sha256": "51550187dc0a5a1eef6d60bff1de5df3e7fe22de9a334bfc8bef2cff6df4e73e",
+          "theorem_count": 11,
+          "theorems": [
+            "ApexOmega.V71.PhysicalBlockFragmentation.packed_blocks_covers_retained",
+            "ApexOmega.V71.PhysicalBlockFragmentation.packed_blocks_minimal",
+            "ApexOmega.V71.PhysicalBlockFragmentation.resident_ge_packed_ge_retained",
+            "ApexOmega.V71.PhysicalBlockFragmentation.fragmentation_cost_nonneg_and_eq",
+            "ApexOmega.V71.PhysicalBlockFragmentation.compaction_eliminates_fragmentation",
+            "ApexOmega.V71.PhysicalBlockFragmentation.packed_physical_bytes_monotone",
+            "ApexOmega.V71.PhysicalBlockFragmentation.identical_sink_pinned_billing_monotone",
+            "ApexOmega.V71.PhysicalBlockFragmentation.packed_physical_bytes_sum_monotone",
+            "ApexOmega.V71.PhysicalBlockFragmentation.resident_bytes_sum_additive",
+            "ApexOmega.V71.PhysicalBlockFragmentation.within_precision_2x2_cancels_logit_shift",
+            "ApexOmega.V71.PhysicalBlockFragmentation.cross_precision_single_budget_confounded"
+          ]
+        },
+        {
+          "path": "ApexOmega/V71/CodeAsVerifierSoundness.lean",
+          "sha256": "6d17cd5ac058fcce4920fc4f91693edcfeec17554beb3fb24a762ff3b8bc0636",
+          "theorem_count": 4,
+          "theorems": [
+            "ApexOmega.V71.CodeAsVerifierSoundness.verdict_rank_strict_hierarchy",
+            "ApexOmega.V71.CodeAsVerifierSoundness.equiv_class_merge_monotone",
+            "ApexOmega.V71.CodeAsVerifierSoundness.equivalence_clustering_lifts_minority",
+            "ApexOmega.V71.CodeAsVerifierSoundness.nogood_confidence_gate_sound"
+          ]
+        },
+        {
+          "path": "ApexOmega/V71/AnytimeEValueMartingale.lean",
+          "sha256": "699477977461c518f6416ee3660ad030dd43b17fd07d07ce5f359b1c5dec68f9",
+          "theorem_count": 4,
+          "theorems": [
+            "ApexOmega.V71.AnytimeEValueMartingale.finite_markov_threshold_bound",
+            "ApexOmega.V71.AnytimeEValueMartingale.finite_markov_threshold_conclusion",
+            "ApexOmega.V71.AnytimeEValueMartingale.betting_factor_nonneg",
+            "ApexOmega.V71.AnytimeEValueMartingale.eprocess_product_nonneg"
+          ]
+        },
+        {
+          "path": "ApexOmega/V71/WitnessRaceSoundness.lean",
+          "sha256": "b6e53cf092c04d5db0e79dbae2f12bac9b5754332c89c6912eee971214a18d33",
+          "theorem_count": 5,
+          "theorems": [
+            "ApexOmega.V71.WitnessRaceSoundness.safe_miss_preserves_baseline",
+            "ApexOmega.V71.WitnessRaceSoundness.failed_replay_never_overrides",
+            "ApexOmega.V71.WitnessRaceSoundness.verified_replay_wins_when_passing",
+            "ApexOmega.V71.WitnessRaceSoundness.zero_overlap_cartridge_library",
+            "ApexOmega.V71.WitnessRaceSoundness.abstracted_schema_reuse_monotone"
+          ]
+        },
+        {
+          "path": "ApexOmega/V71/Omega2RecurrentContraction.lean",
+          "sha256": "055eccd3340fbf8d1f8701258eebad7df70a3cf90738ea3d1b6ee917845ed1cd",
+          "theorem_count": 5,
+          "theorems": [
+            "ApexOmega.V71.Omega2RecurrentContraction.damped_loop_spectral_bound",
+            "ApexOmega.V71.Omega2RecurrentContraction.over_contraction_attenuation",
+            "ApexOmega.V71.Omega2RecurrentContraction.task_injection_lower_bound",
+            "ApexOmega.V71.Omega2RecurrentContraction.scanStep_prefix_eq",
+            "ApexOmega.V71.Omega2RecurrentContraction.causal_slot_carry_sound"
+          ]
+        }
+      ],
+      "verify_modules": [
+        {
+          "path": "ApexOmega/V71/VerifyV71Axioms.lean",
+          "sha256": "e0c47d03a5f9ecb731b3c0dc7263b0d2296967befb1bab589546731c07322cd3",
+          "print_axioms_count": 29
+        }
+      ]
+    },
+    {
+      "suite": "apex_omega_v73",
+      "theorem_count": 23,
+      "proof_modules": [
+        {
+          "path": "ApexOmega/V73/IncumbentLock.lean",
+          "sha256": "c9ec6f8ca88e784f56fde8fb9b1d07fd589de1ee2010c462a43ac29fec6b78b9",
+          "theorem_count": 6,
+          "theorems": [
+            "ApexOmega.V73.IncumbentLock.syntaxOnly_critique_preserves_incumbent",
+            "ApexOmega.V73.IncumbentLock.verifier_gated_replacement_monotone",
+            "ApexOmega.V73.IncumbentLock.memory_relabeling_preserves_payload_digest",
+            "ApexOmega.V73.IncumbentLock.consensus_or_adjudication_dominates_heuristic",
+            "ApexOmega.V73.IncumbentLock.monotonic_think_latch_nonrearmable",
+            "ApexOmega.V73.IncumbentLock.think_latch_preserves_outside_think"
+          ]
+        },
+        {
+          "path": "ApexOmega/V73/GershgorinContraction.lean",
+          "sha256": "421b9ca7c648423fbac73efef2543e625e9db0757d72e0729ade5a9f4794956e",
+          "theorem_count": 5,
+          "theorems": [
+            "ApexOmega.V73.GershgorinContraction.cayley_skew_orthogonal",
+            "ApexOmega.V73.GershgorinContraction.cayley_norm_preserving",
+            "ApexOmega.V73.GershgorinContraction.gershgorin_row_sum_contraction",
+            "ApexOmega.V73.GershgorinContraction.gershgorin_strict_contraction_unit_disk",
+            "ApexOmega.V73.GershgorinContraction.gershgorin_multistep_contraction_k_ge_5"
+          ]
+        },
+        {
+          "path": "ApexOmega/V73/WeylDavisKahanSubspace.lean",
+          "sha256": "35c0d7f6e0171b731a036cf5ce5545cf5280b1b399a9c27527f295dbabcb3987",
+          "theorem_count": 5,
+          "theorems": [
+            "ApexOmega.V73.WeylDavisKahanSubspace.hermitian_rayleigh_spectral_eq",
+            "ApexOmega.V73.WeylDavisKahanSubspace.hermitian_rayleigh_abs_le_max_eigenvalue",
+            "ApexOmega.V73.WeylDavisKahanSubspace.hermitian_rayleigh_perturbation_bound",
+            "ApexOmega.V73.WeylDavisKahanSubspace.davis_kahan_eigenvector_tail_bound",
+            "ApexOmega.V73.WeylDavisKahanSubspace.sinkstate_rank_truncation_drift_bound"
+          ]
+        },
+        {
+          "path": "ApexOmega/V73/TurboSealDispersion.lean",
+          "sha256": "85827c0c14de67469f69a985397386cb44548d9ed979e37053403a80c538533c",
+          "theorem_count": 7,
+          "theorems": [
+            "ApexOmega.V73.TurboSealDispersion.minTropical_path_cost_monotone",
+            "ApexOmega.V73.TurboSealDispersion.sign_rot_inner_product_isometry",
+            "ApexOmega.V73.TurboSealDispersion.hadamard_single_coord_linf_dispersion",
+            "ApexOmega.V73.TurboSealDispersion.hadamard_l1_linf_dispersion",
+            "ApexOmega.V73.TurboSealDispersion.crc32c_single_bit_nonzero",
+            "ApexOmega.V73.TurboSealDispersion.crc32c_adjacent_two_bit_nonzero",
+            "ApexOmega.V73.TurboSealDispersion.crc32c_castagnoli_single_bit_nonzero"
+          ]
+        }
+      ],
+      "verify_modules": [
+        {
+          "path": "ApexOmega/V73/VerifyV73Axioms.lean",
+          "sha256": "38ad6c87453d73c7c952bb4edab93d9ee2cbb103480f2c532692099bc72457e7",
+          "print_axioms_count": 23
+        }
+      ]
+    },
+    {
+      "suite": "apex_omega_v75",
+      "theorem_count": 9,
+      "proof_modules": [
+        {
+          "path": "ApexOmega/V75/RedesignedRefiner.lean",
+          "sha256": "590d4ec3ae18da6deff9d961b88631ae223d94fd31e09fdc523b0989d99b6ee6",
+          "theorem_count": 9,
+          "theorems": [
+            "ApexOmega.V75.RedesignedRefiner.convex_gated_cursor_endpoints",
+            "ApexOmega.V75.RedesignedRefiner.convex_gated_cursor_abs_bound",
+            "ApexOmega.V75.RedesignedRefiner.convex_gated_cursor_norm_bound",
+            "ApexOmega.V75.RedesignedRefiner.convex_gated_cursor_multistep_bound",
+            "ApexOmega.V75.RedesignedRefiner.cayley_multistep_norm_preserving",
+            "ApexOmega.V75.RedesignedRefiner.post_rope_rotation_score_eq",
+            "ApexOmega.V75.RedesignedRefiner.value_rotation_unfold_eq",
+            "ApexOmega.V75.RedesignedRefiner.factored_delta_update_exact",
+            "ApexOmega.V75.RedesignedRefiner.holm_first_true_null_fwer_le"
+          ]
+        }
+      ],
+      "verify_modules": [
+        {
+          "path": "ApexOmega/V75/VerifyV75Axioms.lean",
+          "sha256": "9fe0e666657d5aa5238d783bbb0f9ae790868db371acbf587589c25fcc5ff254",
+          "print_axioms_count": 9
+        }
+      ]
+    },
+    {
+      "suite": "apex_omega_v80",
+      "theorem_count": 18,
+      "proof_modules": [
+        {
+          "path": "ApexOmega/V80/ImplicitInvariantsV8.lean",
+          "sha256": "b7f4d42268b6c2c713de9197da3f1855e3cae70063177d008f2face881d74e8b",
+          "theorem_count": 18,
+          "theorems": [
+            "ApexOmega.V80.ImplicitInvariantsV8.provenance_3way_2way_conservation",
+            "ApexOmega.V80.ImplicitInvariantsV8.three_level_l5_y_struct_lattice",
+            "ApexOmega.V80.ImplicitInvariantsV8.unsigned_vram_margin_conservation",
+            "ApexOmega.V80.ImplicitInvariantsV8.gf2_syndrome_eviction_soundness",
+            "ApexOmega.V80.ImplicitInvariantsV8.hd1_hd2_orthogonal_isometry",
+            "ApexOmega.V80.ImplicitInvariantsV8.weyl_rank_hysteresis_bounds",
+            "ApexOmega.V80.ImplicitInvariantsV8.appellate_incumbent_lock_shield",
+            "ApexOmega.V80.ImplicitInvariantsV8.lmsr_probs_simplex",
+            "ApexOmega.V80.ImplicitInvariantsV8.oof_fold_disjoint",
+            "ApexOmega.V80.ImplicitInvariantsV8.padded_fwht_inner_product_eq",
+            "ApexOmega.V80.ImplicitInvariantsV8.rdkv_kkt_waterfilling_optimality",
+            "ApexOmega.V80.ImplicitInvariantsV8.hola_admittance_residual_bound",
+            "ApexOmega.V80.ImplicitInvariantsV8.muongs_radial_removal_orthogonal_and_norm",
+            "ApexOmega.V80.ImplicitInvariantsV8.native_veto_fail_closed_nonfinite",
+            "ApexOmega.V80.ImplicitInvariantsV8.encode_seq_bijection_injective",
+            "ApexOmega.V80.ImplicitInvariantsV8.cow_epoch_retirement_rejects_stale",
+            "ApexOmega.V80.ImplicitInvariantsV8.basel_alpha_spending_fwer_le",
+            "ApexOmega.V80.ImplicitInvariantsV8.martingale_betting_factor_pos"
+          ]
+        }
+      ],
+      "verify_modules": [
+        {
+          "path": "ApexOmega/V80/VerifyV80Axioms.lean",
+          "sha256": "ed90c9864f93fd13ee8c324e823d603e24b1ec733985d18f25ec42077e9782ba",
+          "print_axioms_count": 18
+        }
+      ]
+    },
+    {
+      "suite": "apex_omega_v81",
+      "theorem_count": 21,
+      "proof_modules": [
+        {
+          "path": "ApexOmega/V81/DecoupledContractionAndCayley.lean",
+          "sha256": "b68bf987d2ff2dcf744bc64795db8ea396b0b3feb37bb0bdac82e8d8b6c88171",
+          "theorem_count": 10,
+          "theorems": [
+            "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_contraction",
+            "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_nine_tenths",
+            "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_depth_contraction",
+            "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_persistent_memory_separation_invariant",
+            "ApexOmega.V81.DecoupledContractionAndCayley.state_dependent_gate_contraction_counterexample",
+            "ApexOmega.V81.DecoupledContractionAndCayley.cayley_one_add_injective",
+            "ApexOmega.V81.DecoupledContractionAndCayley.cayley_minus_one_obstruction_inner",
+            "ApexOmega.V81.DecoupledContractionAndCayley.cayley_matrix_minus_one_obstruction",
+            "ApexOmega.V81.DecoupledContractionAndCayley.householder_reflection_properties",
+            "ApexOmega.V81.DecoupledContractionAndCayley.householder_matrix_reflection_properties"
+          ]
+        },
+        {
+          "path": "ApexOmega/V81/FailLoudBudgetAndSmallCoreQR.lean",
+          "sha256": "060eaf296e92ecab1ea63e5f6fd0664b200aee6d207e94b21c84c06880888f8e",
+          "theorem_count": 11,
+          "theorems": [
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_int",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_capacity_eviction_int",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_real",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_nat",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_shortfall_nat",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.budget_exhaustion_threshold_iff",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.fail_loud_certified_pager_zero_silent_omissions",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_frob_norm_sq_invariant",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_core_svd_exact_parity",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_subspace_svd_optimality_parity",
+            "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.hybrid_drift_monitor_fp32_bypass_zero_drift"
+          ]
+        }
+      ],
+      "verify_modules": [
+        {
+          "path": "ApexOmega/V81/VerifyV81Axioms.lean",
+          "sha256": "05743580e4ad45b3fbee9b55ecfdd3c730798c8ad41e2b2b736a514793ccf14f",
+          "print_axioms_count": 21
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

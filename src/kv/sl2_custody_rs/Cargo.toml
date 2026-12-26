@@ -1,0 +1,20 @@
+[package]
+name = "sl2_custody_rs"
+version = "0.89.0"
+edition = "2021"
+description = "Zero-dependency exact u128 SL_2(F_{2^61-1}) holonomy custody engine and 1,000,000-seed TigerBeetle-style KV-VOPR swarm DST harness."
+
+[dependencies]
+
+[lib]
+name = "sl2_custody_rs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kv_vopr_1m_swarm"
+path = "src/bin/kv_vopr_1m_swarm.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1

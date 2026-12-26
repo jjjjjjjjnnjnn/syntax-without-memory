@@ -1,0 +1,728 @@
+{
+  "version": "1.0.0-p8-b2",
+  "note": "P8 Unseen Enterprise B2 Evaluation Toolset. 30 tools across Cloud, Finance, Logistics, Grid, Healthcare.",
+  "tools_count": 30,
+  "tools": [
+    {
+      "name": "provision_cloud_vm",
+      "description_en": "Provisions a virtual machine instance in the specified cloud datacenter zone.",
+      "description_zh": "在指定的云数据中心区域中配置虚拟机实例。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "instance_type": {
+            "type": "string",
+            "enum": [
+              "c6g.large",
+              "m6i.xlarge",
+              "r6g.2xlarge"
+            ],
+            "description": "Compute hardware tier."
+          },
+          "region": {
+            "type": "string",
+            "description": "Cloud target region, e.g. eu-central-1."
+          },
+          "vcpus": {
+            "type": "integer",
+            "description": "Allocated CPU core count."
+          }
+        },
+        "required": [
+          "instance_type",
+          "region"
+        ]
+      }
+    },
+    {
+      "name": "scale_container_cluster",
+      "description_en": "Scales the worker node count for a managed Kubernetes cluster.",
+      "description_zh": "缩放托管 Kubernetes 集群的工作节点数量。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cluster_name": {
+            "type": "string",
+            "description": "Target cluster name."
+          },
+          "desired_replicas": {
+            "type": "integer",
+            "description": "Desired count of worker nodes."
+          }
+        },
+        "required": [
+          "cluster_name",
+          "desired_replicas"
+        ]
+      }
+    },
+    {
+      "name": "attach_storage_volume",
+      "description_en": "Attaches an elastic block storage volume to an active cloud instance.",
+      "description_zh": "将弹性块存储卷挂载到活动的云实例。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "volume_id": {
+            "type": "string",
+            "description": "Identifier of the storage volume."
+          },
+          "device_mount": {
+            "type": "string",
+            "description": "Device path such as /dev/xvdf."
+          }
+        },
+        "required": [
+          "volume_id",
+          "device_mount"
+        ]
+      }
+    },
+    {
+      "name": "configure_virtual_firewall",
+      "description_en": "Updates firewall ingress rules for a cloud security group.",
+      "description_zh": "更新云安全组的入站防火墙规则。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "group_id": {
+            "type": "string",
+            "description": "Security group ID."
+          },
+          "port": {
+            "type": "integer",
+            "description": "TCP/UDP port number."
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "tcp",
+              "udp",
+              "icmp"
+            ],
+            "description": "Network transport protocol."
+          }
+        },
+        "required": [
+          "group_id",
+          "port"
+        ]
+      }
+    },
+    {
+      "name": "restart_database_instance",
+      "description_en": "Triggers a controlled restart of an enterprise database replica.",
+      "description_zh": "对企业数据库副本进行可控重启。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "db_identifier": {
+            "type": "string",
+            "description": "Database identifier string."
+          },
+          "force_failover": {
+            "type": "boolean",
+            "description": "Whether to initiate multi-AZ failover."
+          }
+        },
+        "required": [
+          "db_identifier"
+        ]
+      }
+    },
+    {
+      "name": "snapshot_block_storage",
+      "description_en": "Creates a point-in-time snapshot backup of a block storage volume.",
+      "description_zh": "为块存储卷创建时间点快照备份。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "volume_id": {
+            "type": "string",
+            "description": "Target volume identifier."
+          },
+          "retention_days": {
+            "type": "integer",
+            "description": "Backup retention period in days."
+          }
+        },
+        "required": [
+          "volume_id"
+        ]
+      }
+    },
+    {
+      "name": "fetch_stock_quote",
+      "description_en": "Retrieves real-time bid, ask, and volume data for a financial ticker symbol.",
+      "description_zh": "检索金融股票代码的实时买价、卖价和成交量数据。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticker": {
+            "type": "string",
+            "description": "Market ticker symbol, e.g. AAPL, NVDA, SAP."
+          },
+          "exchange": {
+            "type": "string",
+            "enum": [
+              "NYSE",
+              "NASDAQ",
+              "XETRA"
+            ],
+            "description": "Financial exchange identifier."
+          }
+        },
+        "required": [
+          "ticker"
+        ]
+      }
+    },
+    {
+      "name": "execute_limit_order",
+      "description_en": "Submits a limit trade order to the exchange broker gateway.",
+      "description_zh": "向交易所经纪商网关提交限价交易订单。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "description": "Instrument symbol."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Order share count."
+          },
+          "price_limit": {
+            "type": "number",
+            "description": "Maximum buying or minimum selling price."
+          }
+        },
+        "required": [
+          "symbol",
+          "quantity",
+          "price_limit"
+        ]
+      }
+    },
+    {
+      "name": "calculate_portfolio_beta",
+      "description_en": "Calculates the systematic risk beta coefficient of an investment portfolio.",
+      "description_zh": "计算投资组合的系统风险贝塔系数。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "portfolio_id": {
+            "type": "string",
+            "description": "Portfolio unique ID."
+          },
+          "benchmark_index": {
+            "type": "string",
+            "enum": [
+              "SP500",
+              "DAX40",
+              "MSCI_WORLD"
+            ],
+            "description": "Benchmark index."
+          }
+        },
+        "required": [
+          "portfolio_id",
+          "benchmark_index"
+        ]
+      }
+    },
+    {
+      "name": "query_foreign_exchange_rate",
+      "description_en": "Queries the interbank foreign exchange conversion rate between two currencies.",
+      "description_zh": "查询两种货币之间的银行间外汇兑换汇率。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "base_currency": {
+            "type": "string",
+            "description": "Base currency ISO code (EUR, USD, CHF)."
+          },
+          "quote_currency": {
+            "type": "string",
+            "description": "Target currency ISO code."
+          }
+        },
+        "required": [
+          "base_currency",
+          "quote_currency"
+        ]
+      }
+    },
+    {
+      "name": "rebalance_asset_weights",
+      "description_en": "Executes target weight rebalancing across asset classes.",
+      "description_zh": "在资产类别之间执行目标权重重新平衡。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "account_number": {
+            "type": "string",
+            "description": "Investment account number."
+          },
+          "drift_tolerance_pct": {
+            "type": "number",
+            "description": "Maximum allowed weight drift."
+          }
+        },
+        "required": [
+          "account_number"
+        ]
+      }
+    },
+    {
+      "name": "generate_tax_statement",
+      "description_en": "Generates a fiscal annual capital gains tax report for an investor.",
+      "description_zh": "为投资者生成年度资本利得税务申报单。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tax_id": {
+            "type": "string",
+            "description": "Investor tax identification number."
+          },
+          "fiscal_year": {
+            "type": "integer",
+            "description": "Calendar tax year."
+          }
+        },
+        "required": [
+          "tax_id",
+          "fiscal_year"
+        ]
+      }
+    },
+    {
+      "name": "track_freight_shipment",
+      "description_en": "Tracks real-time telemetry and status for an international multimodal shipment.",
+      "description_zh": "跟踪国际多式联运货物的实时遥测和状态。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "tracking_number": {
+            "type": "string",
+            "description": "Shipment tracking number."
+          },
+          "carrier": {
+            "type": "string",
+            "enum": [
+              "DHL",
+              "MAERSK",
+              "FEDEX"
+            ],
+            "description": "Shipping carrier."
+          }
+        },
+        "required": [
+          "tracking_number"
+        ]
+      }
+    },
+    {
+      "name": "dispatch_delivery_drone",
+      "description_en": "Dispatches an autonomous delivery drone to the specified GPS coordinates.",
+      "description_zh": "派遣自主送货无人机前往指定的 GPS 坐标。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "drone_id": {
+            "type": "string",
+            "description": "Identifier of the aerial vehicle."
+          },
+          "destination_lat": {
+            "type": "number",
+            "description": "Target latitude coordinate."
+          },
+          "destination_lon": {
+            "type": "number",
+            "description": "Target longitude coordinate."
+          }
+        },
+        "required": [
+          "drone_id",
+          "destination_lat",
+          "destination_lon"
+        ]
+      }
+    },
+    {
+      "name": "update_warehouse_inventory",
+      "description_en": "Adjusts recorded stock quantity for an item SKU in a distribution center.",
+      "description_zh": "调整配送中心中某商品 SKU 的库存记录数量。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sku": {
+            "type": "string",
+            "description": "Stock keeping unit code."
+          },
+          "delta_quantity": {
+            "type": "integer",
+            "description": "Stock quantity change (+/-)."
+          },
+          "warehouse_code": {
+            "type": "string",
+            "description": "Facility identifier."
+          }
+        },
+        "required": [
+          "sku",
+          "delta_quantity",
+          "warehouse_code"
+        ]
+      }
+    },
+    {
+      "name": "optimize_shipping_route",
+      "description_en": "Computes shortest fuel-efficient transit route between fulfillment hubs.",
+      "description_zh": "计算履约中心之间最短且节油的运输路线。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "origin_hub": {
+            "type": "string",
+            "description": "Origin hub code."
+          },
+          "destination_hub": {
+            "type": "string",
+            "description": "Destination hub code."
+          }
+        },
+        "required": [
+          "origin_hub",
+          "destination_hub"
+        ]
+      }
+    },
+    {
+      "name": "calculate_customs_tariff",
+      "description_en": "Calculates customs duty and import value-added tax for cross-border cargo.",
+      "description_zh": "计算跨境货物的关税和进口增值税。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "hs_code": {
+            "type": "string",
+            "description": "Harmonized System tariff code."
+          },
+          "declared_value_eur": {
+            "type": "number",
+            "description": "Declared commercial value in EUR."
+          }
+        },
+        "required": [
+          "hs_code",
+          "declared_value_eur"
+        ]
+      }
+    },
+    {
+      "name": "reserve_docking_bay",
+      "description_en": "Reserves an unloading dock bay for an inbound freight truck.",
+      "description_zh": "为进港货车预约卸货泊位。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "terminal_id": {
+            "type": "string",
+            "description": "Logistics terminal ID."
+          },
+          "scheduled_hour": {
+            "type": "integer",
+            "description": "Arrival hour (0..23)."
+          }
+        },
+        "required": [
+          "terminal_id",
+          "scheduled_hour"
+        ]
+      }
+    },
+    {
+      "name": "read_grid_frequency",
+      "description_en": "Reads real-time electrical grid AC frequency and phase angle from a synchrophasor PMU.",
+      "description_zh": "从同步相量测量装置 PMU 读取电网实时交流频率和相角。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "pmu_id": {
+            "type": "string",
+            "description": "Phasor measurement unit ID."
+          },
+          "substation": {
+            "type": "string",
+            "description": "Electrical substation name."
+          }
+        },
+        "required": [
+          "pmu_id"
+        ]
+      }
+    },
+    {
+      "name": "throttle_solar_inverter",
+      "description_en": "Sets active power curtailment limit on an industrial solar array inverter.",
+      "description_zh": "设置工业太阳能光伏阵列逆变器的有功功率限额。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "inverter_id": {
+            "type": "string",
+            "description": "Inverter device identifier."
+          },
+          "power_limit_kw": {
+            "type": "number",
+            "description": "Maximum export power in kilowatts."
+          }
+        },
+        "required": [
+          "inverter_id",
+          "power_limit_kw"
+        ]
+      }
+    },
+    {
+      "name": "schedule_battery_discharge",
+      "description_en": "Schedules a grid-scale battery storage system to discharge during peak demand hours.",
+      "description_zh": "安排电网级电池储能系统在用电高峰时段放电。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "bess_id": {
+            "type": "string",
+            "description": "Battery energy storage system identifier."
+          },
+          "discharge_rate_mw": {
+            "type": "number",
+            "description": "Discharge power rate in megawatts."
+          },
+          "duration_minutes": {
+            "type": "integer",
+            "description": "Discharge window duration."
+          }
+        },
+        "required": [
+          "bess_id",
+          "discharge_rate_mw",
+          "duration_minutes"
+        ]
+      }
+    },
+    {
+      "name": "measure_substation_load",
+      "description_en": "Measures total MVA transformer apparent load at a regional substation.",
+      "description_zh": "测量区域变电站的变压器总视在负荷 MVA。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "substation_id": {
+            "type": "string",
+            "description": "Substation code."
+          },
+          "transformer_bank": {
+            "type": "string",
+            "enum": [
+              "TR-1",
+              "TR-2",
+              "TR-AUX"
+            ],
+            "description": "Transformer unit."
+          }
+        },
+        "required": [
+          "substation_id",
+          "transformer_bank"
+        ]
+      }
+    },
+    {
+      "name": "isolate_faulty_feeder",
+      "description_en": "Opens circuit breakers to isolate an electrical distribution feeder exhibiting fault currents.",
+      "description_zh": "断开断路器以隔离出现故障电流的配电馈线。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "feeder_line_id": {
+            "type": "string",
+            "description": "Feeder cable identifier."
+          },
+          "station_bus": {
+            "type": "string",
+            "description": "Busbar identifier."
+          }
+        },
+        "required": [
+          "feeder_line_id"
+        ]
+      }
+    },
+    {
+      "name": "report_carbon_intensity",
+      "description_en": "Retrieves the regional marginal carbon emissions intensity (gCO2/kWh).",
+      "description_zh": "获取区域电网边际碳排放强度（gCO2/kWh）。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "grid_zone": {
+            "type": "string",
+            "description": "Bidding zone or ISO territory (e.g. DE-LU, CAISO)."
+          }
+        },
+        "required": [
+          "grid_zone"
+        ]
+      }
+    },
+    {
+      "name": "query_patient_vitals",
+      "description_en": "Queries current telemetry vital signs from a patient bedside monitor.",
+      "description_zh": "从患者床边监护仪查询当前生命体征遥测数据。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "patient_mrn": {
+            "type": "string",
+            "description": "Medical record number."
+          },
+          "vital_type": {
+            "type": "string",
+            "enum": [
+              "heart_rate",
+              "spo2",
+              "blood_pressure"
+            ],
+            "description": "Vital parameter."
+          }
+        },
+        "required": [
+          "patient_mrn",
+          "vital_type"
+        ]
+      }
+    },
+    {
+      "name": "analyze_ecg_rhythm",
+      "description_en": "Runs algorithmic arrhythmia detection on a 12-lead electrocardiogram trace.",
+      "description_zh": "在 12 导联心电图跟踪信号上运行心律失常算法检测。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "recording_id": {
+            "type": "string",
+            "description": "ECG recording session identifier."
+          },
+          "lead": {
+            "type": "string",
+            "enum": [
+              "II",
+              "V1",
+              "V5",
+              "ALL"
+            ],
+            "description": "Electrode lead to analyze."
+          }
+        },
+        "required": [
+          "recording_id"
+        ]
+      }
+    },
+    {
+      "name": "lookup_drug_interaction",
+      "description_en": "Checks adverse pharmacological contraindications between two pharmaceutical compounds.",
+      "description_zh": "检查两种药物化合物之间的不良药理禁忌配伍。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "drug_a": {
+            "type": "string",
+            "description": "First chemical drug substance name."
+          },
+          "drug_b": {
+            "type": "string",
+            "description": "Second chemical drug substance name."
+          }
+        },
+        "required": [
+          "drug_a",
+          "drug_b"
+        ]
+      }
+    },
+    {
+      "name": "schedule_mri_scan",
+      "description_en": "Schedules a diagnostic magnetic resonance imaging scan in radiology.",
+      "description_zh": "在放射科安排诊断性磁共振成像 MRI 扫描。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "patient_id": {
+            "type": "string",
+            "description": "Patient identifier."
+          },
+          "anatomy_region": {
+            "type": "string",
+            "enum": [
+              "brain",
+              "lumbar_spine",
+              "knee_joint"
+            ],
+            "description": "Scanned anatomical region."
+          }
+        },
+        "required": [
+          "patient_id",
+          "anatomy_region"
+        ]
+      }
+    },
+    {
+      "name": "record_surgical_implant",
+      "description_en": "Records medical device serial number and lot number into implant registry.",
+      "description_zh": "将植入物序列号和批号记录到医疗器械植入登记册。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "implant_serial": {
+            "type": "string",
+            "description": "UDI serial number."
+          },
+          "implant_type": {
+            "type": "string",
+            "description": "Device category (e.g. stent, pacemaker)."
+          }
+        },
+        "required": [
+          "implant_serial",
+          "implant_type"
+        ]
+      }
+    },
+    {
+      "name": "calculate_dosage_infusion",
+      "description_en": "Calculates continuous intravenous medication infusion rate based on patient body mass.",
+      "description_zh": "根据患者体重计算连续静脉输液药物给药速率。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "patient_weight_kg": {
+            "type": "number",
+            "description": "Body mass in kilograms."
+          },
+          "target_dose_ug_kg_min": {
+            "type": "number",
+            "description": "Target dose in micrograms per kg per minute."
+          }
+        },
+        "required": [
+          "patient_weight_kg",
+          "target_dose_ug_kg_min"
+        ]
+      }
+    }
+  ]
+}

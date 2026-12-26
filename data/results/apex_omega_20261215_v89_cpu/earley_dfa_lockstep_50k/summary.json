@@ -1,0 +1,66 @@
+{
+  "schema": "jufo.v89.earley_dfa_lockstep_50k/1",
+  "status": "pass_zero_desyncs",
+  "hardware": "CPU_ONLY",
+  "offline_cpu_only": true,
+  "strict_rfc8259_json": true,
+  "allow_nan": false,
+  "zero_local_paths_verified": true,
+  "dry_run": false,
+  "base_seed": 20261215,
+  "traces_requested": 50000,
+  "traces_executed": 50000,
+  "block_size": 250,
+  "workers_used": 8,
+  "grammar_kv_desyncs": 0,
+  "grammar_kv_desync_ratio": "0/50000",
+  "fault_samples": [],
+  "max_sl2_int_residual": 0,
+  "max_spin4_rollback_err": 1.110569915127e-15,
+  "benign_checks": 200000,
+  "benign_false_rejects": 0,
+  "benign_frr": 0.0,
+  "adversarial_checks": 250000,
+  "adversarial_caught": 250000,
+  "adversarial_catch_rate": 1.0,
+  "rollback_coverage": {
+    "eos_boundary_rollbacks": 20000,
+    "fast_forward_rollbacks": 25000,
+    "full_k_eq_t_rollbacks": 5000
+  },
+  "adversarial_breakdown": {
+    "silent_l3_eviction_l2_masked": {
+      "checks": 50000,
+      "caught": 50000,
+      "catch_rate": 1.0
+    },
+    "order_swap": {
+      "checks": 50000,
+      "caught": 50000,
+      "catch_rate": 1.0
+    },
+    "injected_eos_drift_llguidance_450": {
+      "checks": 50000,
+      "caught": 50000,
+      "catch_rate": 1.0
+    },
+    "injected_fast_forward_desync": {
+      "checks": 50000,
+      "caught": 50000,
+      "catch_rate": 1.0
+    },
+    "corrupted_cold_tier_repair": {
+      "benign_checks": 50000,
+      "benign_ok": 50000,
+      "corrupt_checks": 50000,
+      "corrupt_rejected": 50000,
+      "rejection_rate": 1.0
+    }
+  },
+  "all_gates_passed": true,
+  "ledger_path": "data/results/apex_omega_20261215_v89_cpu/earley_dfa_lockstep_50k/ledger.jsonl",
+  "ledger_rows": 200,
+  "ledger_sha256": "5020D6F8B3EFF27109B2EC5FD2D8131E6236BE42FA50338EAFB36AEEA72E51CF",
+  "wall_s_total": 23.2257,
+  "traces_per_sec": 2152.79
+}

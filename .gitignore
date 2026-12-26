@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv*/
+target/
+.lake/
+*.log
+*.blg
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+.DS_Store
+Thumbs.db

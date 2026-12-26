@@ -1,0 +1,42 @@
+\section{Stand der Forschung, MDL-Grundlagen und Abgrenzung}
+\label{sec:stand-theorie}
+
+\subsection{Zwei-Teile-MDL-Schere, Transklusion und graduierte Evidenzträger}
+\label{sec:mdl-theorie}
+
+Wir formulieren Tool-Call-Dekodierung unter reduziertem KV-Zustand $\mathrm{KV}_t$ ($B=\vSixBudgetB{}$, $C=\vSixBlockSize{}$) als Minimum-Description-Length-(MDL)-Auswahl~\cite{grunwald2007mdl} über Strukturhypothese $H$ (Tool-Name, JSON-Gerüst, Schlüssel) und Parameterwerte $D$ mit Zulässigkeitsstrafe $\iota_{\mathcal{G}}$:
+\begin{equation}
+  L_{\mathrm{MDL}}(H, D \mid \mathrm{KV}_t) \;=\; \underbrace{-\log_2 P_\theta(H \mid \mathrm{KV}_t) + \iota_{\mathcal{G}}(H)}_{=\;L(H \mid \mathrm{KV}_t)} \;+\; \underbrace{-\log_2 P_\theta(D \mid H, \mathrm{KV}_t)}_{=\;L(D \mid H, \mathrm{KV}_t)}.
+  \label{eq:two-part-mdl}
+\end{equation}
+Da autoregressives Dekodieren Struktur-Tokens ($H$, z.\,B.\ JSON-Schlüssel) und Wert-Tokens ($D$) zeitlich verschränkt, bildet Gleichung~\eqref{eq:two-part-mdl} eine idealisierte Zwei-Teile-Faktorisierung; in Studie~3c (Abb.~\ref{fig:v6-paradox-mdl}(a), Tab.~\ref{tab:v65-extended-causal}) messen wir die bedingten NLL-Kurven direkt über reale \texttt{A100}-Logits ($\vSixFiveVNineTwoTotal{}$ Zeilen). Solange Quellseiten physisch resident sind ($I(D^{\star};\mathrm{KV}_t\mid H)>0$), bleibt die wörtliche Kopie des Gold-Wertes $D^{\star}$ mit geringen bedingten Datenkosten $L(D^{\star}\mid H,\mathrm{KV}_t)$ günstig. Unter starker Syntaxbindung kippt dieses Gleichgewicht in~\eqref{eq:two-part-mdl} über zwei komplementäre Effekte:
+\begin{enumerate}
+  \item \textbf{Sperrung struktureller Enthaltung ($\Delta L(H)\gg 0$):} Eine externe Grammatikmaske (\texttt{mask\_on}) belegt jede Nicht-Schema-Hypothese $H_{\mathrm{abstain}}\notin\mathcal{G}_{\mathrm{JSON}}$ mit $\iota_{\mathcal{G}}(H_{\mathrm{abstain}})=\infty$, während starkes Instruktions-Tuning $P_\theta(\mathcal{G}_{\mathrm{JSON}}\mid\mathrm{KV}_t)\approx 1$ erzwingt. Die relative Strukturmarge $\Delta L(H):=L(H_{\mathrm{abstain}}\mid\mathrm{KV}_t)-L(H_{\mathrm{JSON}}\mid\mathrm{KV}_t)$ schließt Syntaxabbruch oder freie textuelle Enthaltung als kostengünstigen Ausweg aus~\cite{kalai2025hallucinate}.
+  \item \textbf{Bedingte Entropie-Schranke unter Evidenzverlust:} Verdrängt die Eviktionspolitik die Quellblöcke, fällt $I(D^{\star};\mathrm{KV}_t\mid H)\to 0$. Aus $\mathbb{E}[L(D^{\star}\mid H,\mathrm{KV}_t)]\ge H(D^{\star}\mid H)-I(D^{\star};\mathrm{KV}_t\mid H)$ folgt für entropiereiche Bezeichner (Kontonummern, Patienten-IDs, Buchungsreferenzen) ein steiler Kostenanstieg gegen die unkonditionierte Entropie $H(D^{\star}\mid H)$, während ein generischer Vorverteilungs-Platzhalter $\hat{D}$ (etwa \texttt{ACC-0000}) geringe bedingte Perplexität $-\log_2 P_\theta(\hat{D}\mid H,\mathrm{KV}_t)<H(D^{\star}\mid H)$ trägt.
+\end{enumerate}
+Genau dann, wenn $L(\hat{D}\mid H,\mathrm{KV}_t)<L(D^{\star}\mid H,\mathrm{KV}_t)$ gilt, wandert das MDL-Optimum auf eine stille Parameter-Fabrikation ($L_2^{\mathrm{Schema}}\land\neg L_3^{\mathrm{Gold}}$). Empirisch erzeugt diese Schere bei $\Delta B=\vSixMatchedByteDelta{}$ bis zu \vSixVThreeQwenEvictSilent{} stille Fabrikation (\texttt{Qwen3.5-4B}, Studie~3).
+
+Unser konstruktiver Gegenentwurf verbindet zwei klassische Informatik-Invarianten statt bloßer Prompt-Appelle: Erstens fordert Theodor Nelsons Prinzip der \emph{Transklusion}~\cite{nelson1981literary}, dass übernommene Datenobjekte eine prüfbare Identitätsbindung zu ihrem physischen Ursprungsort behalten, anstatt als entkoppelte Kopie weiterzuleben. Zweitens verankern Orchard et~al.\ über \emph{graduierte modale Typensysteme} (\textsc{Granule}~\cite{orchard2019granule}) Ressourcen- und Herkunftsgrade im Typsystem: Sinkt der Evidenzgrad eines Parameters bei Seitenverlust oder Manipulationsverdacht auf null, verbietet die Invariante eine stille Weiterführung und erzwingt ein explizites \emph{Fail-Loud}-Verweigern.
+
+\subsection{Thematische Einordnung im Stand der Forschung}
+\label{sec:verwandte-arbeiten}
+
+{\sloppy
+\paragraph{KV-Eviktion, Paging und Retrieval Heads.}
+\textsc{StreamingLLM}~\cite{streamingllm2024} sichert Sinks und Fenster, verwirft aber frühe Kontextspannen. \textsc{H$_2$O}~\cite{h2o2023} und \textsc{SnapKV}~\cite{snapkv2024} wählen nach Aufmerksamkeits-Scores bzw.\ Beobachtungsfenstern; \textsc{KVzip}~\cite{kvzip2025} komprimiert rekonstruktionsbasiert. \textsc{PagedAttention}~\cite{vllm2023} verwaltet KV-Tensoren in $C=\vSixBlockSize{}$-Blöcken ohne Provenienz-Header. Mechanistische Arbeiten verknüpfen Langkontext-Faktentreue mit Retrieval Heads~\cite{retrievalhead2024}, periodischen RoPE-Phasenfehlern~\cite{periodicweak2026} sowie Kausal-Interventionen (\emph{Causal Tracing}~\cite{causaltrace2022}, Attributionsgraphen~\cite{anthropic2025biology}), koppeln dies jedoch weder an bytegleiche Interventionen ($\Delta B=\vSixMatchedByteDelta{}$) noch an laufzeitgeprüfte Seiten-Provenienz.
+}
+
+\paragraph{Constrained Decoding und Format-Tax.}
+\textsc{Outlines}~\cite{outlines2023} und \textsc{XGrammar-2}~\cite{xgrammar2_2026} erzwingen gültiges JSON per Automatenmaske; GAD~\cite{park2024gad} korrigiert Stichproben-Verzerrungen, \textsc{JSONSchemaBench}~\cite{jsonschemabench2025} prüft Schema-Abdeckung. Empirische Arbeiten dokumentieren jedoch Kosten dieser Strukturbindung: Formatvorgaben schwächen Schlussfolgerungen~\cite{tam2024letmespeak}; \emph{Format Tax}~\cite{lee2026formattax} und \emph{Constraint Tax}~\cite{li2026constrainttax} zeigen unterdrückte Enthaltungen; \textsc{OrderBench}~\cite{orderbench2026} belegt Bestellfehler in gültigem JSON, und Lee~\cite{repairnotimprove2026} trennt Syntaxreparatur von Tool-Abstention. Unsere Vier-Arm-Intervention verlagert den Hebel in den KV-Cache: Bereits bei konstantem Byte-Budget lenkt der Verlust einzelner Argumentseiten denselben Maskenzwang in stille Werte-Erfindung um.
+
+\paragraph{Provenienz, externes Gedächtnis und Agenten-Kontrolle.}
+Hierarchische Speicher wie \textsc{PHOTON}~\cite{photon2025} und \textsc{MemPalace}~\cite{dey2026mempalace} lagern Episoden aus, ohne nach Eviktion ein algebraisches Seitensyndrom gegen Argumentwerte zu prüfen. LBAC~\cite{zhou2026lbac} kontrolliert Agenten auf Richtlinienebene jenseits von KV-Verdrängung. Song et~al.~\cite{song2026provenance} analysieren Konfigurations-Provenienz beim geteilten KV-Caching, jedoch ohne rollengebundenen Bloom-Filter, nicht-abelsche Reihenfolge-Holonomie oder Drei-Wege-Erhaltung im blinden Replay.
+
+\subsection{Systematische Abgrenzung}
+\label{sec:abgrenzung}
+
+\vSixTableFrontier
+
+{\sloppy
+Tabelle~\ref{tab:v6-frontier} grenzt unseren Ansatz gegen acht Stand-der-Technik-Linien ab. Erst Byte-Parität über \vSixTotalTFoursRows{} \texttt{T4}-Läufe, \vSixHeaderBytes-B-Header (Bedr.\,I), nicht-abelsche \vSixSLTwoBytes-B-$\mathrm{SL}_2$-Holonomie (zus.\ \vSixCombinedPrimaryHeaderBytes{}\,B; opt.\ \vSixCombinedFullHeaderBytes{}\,B mit $\mathrm{Spin}(4)$) und \vSixTotalReplayRows{} blinde Replay-Zeilen verbinden Kausalisolation, Evidenz-Schutz und Reihenfolge-Integrität.
+}

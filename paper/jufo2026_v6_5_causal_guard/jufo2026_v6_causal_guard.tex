@@ -1,0 +1,189 @@
+% Syntax ohne Gedaechtnis: Kausale Abwehr stiller Parameter-Fabrikation unter KV-Eviktion
+% Jugend forscht 2026/2027 -- Fachgebiet Mathematik / Informatik (Projekt-ID: 126724)
+% V6 ("Super-Causal-Guard") Single-Thesis Master-Dokument (<= 15 Seiten Haupttext, ohne Anhang).
+%
+% Zahlen-Disziplin: Alle empirischen Kennzahlen und Tabellen stammen ueber
+% \vSix*-Makros direkt aus scripts/make_jufo_v6_causal_guard.py
+% (v6_numbers.tex / v6_tables.tex).
+
+\documentclass[10pt,a4paper]{article}
+
+% Jugend forscht Formvorgaben:
+%  * Schrift Arial oder Times New Roman, mind. 10 pt -> TeX Gyre Termes
+%  * Zeilenabstand mind. 1,5                        -> \onehalfspacing
+%  * Raender mind. 2,5 cm links/rechts/oben, 2 cm unten
+%  * max. 15 Seiten arabischer Haupttext, kein Anhang
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[
+  Extension      = .otf ,
+  UprightFont    = *-regular ,
+  BoldFont       = *-bold ,
+  ItalicFont     = *-italic ,
+  BoldItalicFont = *-bolditalic ]
+\setmonofont{texgyrecursor}[
+  Extension      = .otf ,
+  UprightFont    = *-regular ,
+  BoldFont       = *-bold ]
+
+\usepackage[ngerman]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage[nopatch=footnote]{microtype}
+\usepackage{xcolor}
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=blue!45!black,
+  urlcolor=blue!45!black,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  pdftitle={Syntax ohne Gedächtnis: Kausale Abwehr stiller Parameter-Fabrikation unter KV-Eviktion},
+  pdfauthor={Jiajun Rong}
+]{hyperref}
+\usepackage{geometry}
+\geometry{left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.0cm}
+\usepackage{caption}
+\captionsetup{font=footnotesize,skip=1.5pt}
+\graphicspath{{figures/}}
+
+% Theorem-Umgebungen fuer formale Herleitungen und Lean-4-Spezifikationen
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\hyphenation{arXiv Page-Syndrome Paged-Attention Streaming-LLM Lock-step Holono-mie}
+
+\sisetup{output-decimal-marker={,}}
+\setlist{nosep}
+\setlist[itemize,enumerate]{leftmargin=*}
+\setlist[description]{leftmargin=1.4em,style=sameline}
+\renewcommand{\arraystretch}{0.80}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{2}
+
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.93}
+\renewcommand{\bottomfraction}{0.86}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.78}
+\setlength{\floatsep}{2pt plus 0.5pt minus 0.5pt}
+\setlength{\textfloatsep}{2pt plus 0.5pt minus 0.5pt}
+\setlength{\intextsep}{2pt plus 0.5pt minus 0.5pt}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+
+% Deterministisch generierte Makro- und Tabellen-SSOT vor \begin{document}
+\input{v6_numbers.tex}
+\input{v6_tables.tex}
+
+\title{Syntax ohne Gedächtnis: Kausale Abwehr stiller Parameter-Fabrikation unter KV-Eviktion}
+\author{Jiajun Rong}
+\date{Dezember 2026}
+
+\begin{document}
+\shorthandoff{"}
+
+% ---------------------------------------------------------------------
+% Titelblatt (Pflichtfelder gemaess Jugend-forscht-Vorgaben)
+% ---------------------------------------------------------------------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+{\large Jugend forscht 2026/2027\par}
+\vspace{0.35cm}
+{\large Fachgebiet Mathematik / Informatik\par}
+\vspace{0.35cm}
+{\normalsize Projekt-ID: 126724\par}
+\vspace{1.65cm}
+{\LARGE\bfseries Syntax ohne Gedächtnis: Kausale Abwehr stiller Parameter-Fabrikation unter KV-Eviktion\par}
+\vspace{1.2cm}
+{\large Bytegleiche Vier-Arm-Isolation, nicht-abelsche $\mathrm{SL}_2$-Seiten-Provenienz (opt.\ $\mathrm{Spin}(4)$),\\
+1M-Rust-Simulation und maschinengeprüfte \texttt{Lean-4}-Invarianten\par}
+\vfill
+\begin{tabular}{rl}
+Projekt-ID: & 126724\\[0.18cm]
+Verfasser: & Jiajun Rong\\[0.18cm]
+Schule: & Landschulheim Schloss Heessen\\[0.18cm]
+Ort/Datum: & Hamm, den 26. Dezember 2026\\
+\end{tabular}
+\vspace{1.0cm}
+
+\parbox{0.92\textwidth}{\small
+\textbf{Erklärung der eigenständigen Anfertigung.}\\[2pt]
+Ich versichere, dass ich die vorliegende Arbeit selbstständig angefertigt,
+keine anderen als die angegebenen Quellen und Hilfsmittel benutzt und die
+eingesetzten KI-Werkzeuge im Abschnitt~„Eigenleistung, Erklärung zur KI-Nutzung und Reproduzierbarkeit“
+am Ende des Hauptteils (Kapitel~6) vollständig offengelegt habe. Alle Messungen,
+Auswertungen, Beweise und Kennzahlen sind aus den dokumentierten Programmen und
+Mess-Ledgern vollständig reproduzierbar.
+\vspace{0.85cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+\rule{\linewidth}{0.4pt}\\[2pt]
+Ort, Datum
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}
+\rule{\linewidth}{0.4pt}\\[2pt]
+Unterschrift
+\end{minipage}}
+\end{titlepage}
+
+% ---------------------------------------------------------------------
+% Roemischer Vorspann: Projektueberblick & Inhaltsverzeichnis
+% ---------------------------------------------------------------------
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+
+{\sloppy
+\section*{Projektüberblick}
+
+Lokale Sprachmodell-Agenten auf speicherbegrenzter Hardware müssen während der Inferenz Einträge aus dem Key-Value-Cache (KV-Cache, hier Budget $B=\vSixBudgetB{}$~Tokens bei physischer Blockgröße \mbox{$C=\vSixBlockSize{}$}) verdrängen. Bei strukturierten Funktionsaufrufen (\emph{Tool-Calls}) entsteht dadurch ein verdecktes Versagensmuster: Hohe Syntaxtreue~-- durch externe Grammatikmasken oder instruktionskonforme Modellgewichte~-- verwandelt verlorene Quelldaten-Evidenz in scheinbar gültiges JSON mit erfundenen Argumentwerten (\emph{stille Parameter-Fabrikation}, $L_2^{\mathrm{Schema}}\land\neg L_3^{\mathrm{Gold}}$). Gestützt auf eine idealisierte Zwei-Teile-MDL-Formulierung ($L(H\mid\mathrm{KV}_t)+L(D\mid H,\mathrm{KV}_t)$) vertieft die Arbeit damit das Ausgangsphänomen der Projektanmeldung (\emph{Wortspur vor Struktur}) zur kausalen Erklärung und mehrschichtigen Abwehr.
+
+Methodisch isolieren wir den Mechanismus über eine physisch bytegleiche Vier-Arm-Intervention ($\max|\Delta\text{Byte}|=\vSixMatchedByteDelta{}$) auf disjunkten \mbox{$C=\vSixBlockSize{}$}-Seitenmengen. Über \vSixTotalTFoursRows{} kontrollierte \texttt{Tesla-T4}-Läufe (Studien~1--3: $n=\vSixVEightOneN{}$, $\vSixVEightTwoN{}$, $\vSixVThreeQwenN{}$ auf \texttt{Qwen3.5-4B} und $\vSixVThreeHermesN{}$ auf \texttt{Hermes-3-3B}) löst ausschließlich \texttt{evict\_source\_span} kausal \vSixVEightTwoEvictSilent{}--\vSixVThreeQwenEvictSilent{} stille Fabrikation auf \texttt{Qwen3.5-4B} (bzw.\ \vSixVThreeHermesEvictSilent{} auf unmaskiertem \texttt{Hermes-3-3B}) aus, während \texttt{collateral\_only\_swap} bei \vSixVEightTwoCollatSilent{} bleibt.
+
+Als Gegenmaßnahme koppelt \texttt{PS-Code~v2} (\vSixHeaderBytes~B/Seite: \vSixSyndromeBits-Bit-$\mathrm{GF}(2)$-Syndrom plus rollentypisierter \vSixBloomBits-Bit-Bloom-Filter; Bedrohungsmodell~I) strikte Drei-Wege-Erhaltung (\emph{Allow/Abstain/Deny}) ohne Gold-Orakel. Der Online-Guard erzielt in Studien~2--3 \vSixVEightTwoGuardRecall{}~Recall bei \vSixVEightTwoGuardFP{}~Fehlalarmen (\vSixVEightTwoGuardFPLThreeK{}, 0/\vSixVThreeQwenGuardPreserved{}, 0/\vSixVThreeHermesGuardPreserved{}); ergänzende \texttt{NVIDIA-A100}-Kontrollen (Studien~3b/3c/4b: \vSixFiveVNineThreeTotal{}\,Z.\ reine Attention inkl.\ \texttt{Hermes~mask\_on} 60/60, \vSixFiveVNineTwoTotal{}\,Z.\ reale Logits-MDL-Schere, \vSixFiveThinkOffTotal{}\,Z.\ \texttt{think\_off} mit \vSixFiveThinkOffFP{}\,FP) bestätigen den Mechanismus ohne Masken- oder Denkbudget-Konfundierung. Im blinden \texttt{CPU}-Replay über \vSixTotalReplayRows{}~\texttt{NVIDIA-L4}-Zeilen (Studie~4: \vSixReplayMaskOnTotalN{} \texttt{mask\_on}, \vSixReplayMaskOffTotalN{} \texttt{<think>}-konfundierte \texttt{mask\_off}-Zeilen) sinkt stille Fabrikation unter \texttt{mask\_on} um \vSixReplayStdResZeroPSDropMagPP{} (\texttt{std}) bzw.\ \vSixReplayFilResZeroPSDropMagPP{} (\texttt{filler}) bei \vSixReplayStdResOnePSFRR{}~Fehlalarmrate (FRR).
+
+Schließlich falsifizieren wir unser eigenes $\mathrm{GF}(2)$-Syndrom gegen Reihenfolge-Manipulationen (Bedrohungsmodell~II): Weil XOR abelsch ist, erkennt es \vSixVEightSevenSEightGfTwoPermK{} Studie-5-Permutationen (\vSixVEightSevenSEightArgSwaps{}/\vSixVEightSevenSEightTurnInversions{}/\vSixVEightSevenSEightIntraPage{}) und \vSixDstHundredKGfTwoSwapK{} simulierte Vertauschungen. Ein primärer \vSixSLTwoBytes-B/Seite-Seitenkopf aus $\mathrm{SL}_2(\mathbb{F}_{2^{\vSixSLTwoModulusBits{}}-1})$ (HMAC, $\det{=}1$, \vSixVEightSevenRollbackRes{}-Restfehler; gesamt \vSixCombinedPrimaryHeaderBytes{}\,B, opt.\ $+\vSixSpinFourBytes{}$\,B $\mathrm{Spin}(4)$) schließt diese Lücke allein mit \vSixVEightSevenSEightCombinedK{} Treffern bei \vSixVEightSevenSEightFRR{}~FRR, erzielt auf \texttt{A100} \vSixFiveVNineOneFifoSpeedup$\times$ GPU-FIFO-Beschleunigung ggü.\ \textsc{BLAKE3} und verursacht in \texttt{CUDAGraph}-Dekodierschleifen (\texttt{RTX~5060}) \vSixFiveCgSLTwoMinPct{} bis \vSixFiveCgSLTwoMaxPct{} bzw.\ \vSixFiveMTwoATaxPct{} TPOT-Overhead. Baseline ($N=\vSixCpuBaseN{}$), \vSixDstOneMSeeds{} Rust-Seeds, \vSixLockstepTraces{} Lockstep-Traces, \textbf{\vSixLeanCoreTotal{} \texttt{Lean-4}-Kern-Theoreme} ($0$~\texttt{sorry}, Apache~2.0) und \vSixFregFallen{} Falsifikationen grenzen Beweiskraft und Restlücke (\vSixReplayStdResZeroPSSilent{}) ab.
+}
+
+\newpage
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------------
+% Arabischer Hauptteil (strikte Jufo-Grenze <= 15 Seiten, kein Anhang)
+% ---------------------------------------------------------------------
+\pagenumbering{arabic}
+
+\input{sec1_einleitung}
+\input{sec2_stand_theorie}
+\input{sec3_kausal_methodik}
+\input{sec4_guard_architektur}
+\input{sec5_ergebnisse}
+\input{sec6_formal_grenzen}
+
+\clearpage
+\renewcommand{\refname}{Literatur}
+\addcontentsline{toc}{section}{Literatur}
+\bibliographystyle{plain}
+{\small
+\bibliography{references}
+}
+
+\end{document}

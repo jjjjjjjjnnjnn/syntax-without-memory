@@ -1,0 +1,26 @@
+{
+  "schema": "jufo.q1.artefact/1",
+  "block": "Q1.0",
+  "status": "measured",
+  "defect": null,
+  "ledger_path": "data/gold/q1_items_b3_120.jsonl",
+  "ledger_rows": 120,
+  "tools_sha256": "119C6F5B6D13E741EA9FFB660099B78AF584A1118CEB04D04B43264E20AFF8B2",
+  "items_sha256": "095CD9BD24ADEFFD490F72AA4A5A3C7B9B35F93965F7276C754682E9E21F17B6",
+  "n_families": 30,
+  "n_tools": 120,
+  "n_items": 120,
+  "leak_count_tool_name": 0,
+  "leak_count_arg_key": 0,
+  "leak_details": [],
+  "problems": [],
+  "invariants": {
+    "zero_errors": true,
+    "complete": true,
+    "zero_leak": true,
+    "isomorphic_families": true,
+    "typed_enum_properties": true,
+    "gold_calls_schema_valid": true,
+    "unique_item_ids": true
+  }
+}

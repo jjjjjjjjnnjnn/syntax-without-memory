@@ -1,0 +1,21 @@
+{
+  "schema": "jufo.v65.overlay_manifest/1",
+  "sources": {
+    "data/results/colab_a100_harvest_20261222/raw/out_g4/stage1/v91_h100/summary.json": "6677066EB5BE",
+    "data/results/colab_a100_harvest_20261222/raw/out_g4/stage2/worker2/v92_mdl_qwen35_4b_fixed/summary.json": "D751DA124C6C",
+    "data/results/colab_a100_harvest_20261222/raw/out_g4/stage2/worker2/v92_mdl_qwen3_4b/summary.json": "E2BF78A9253B",
+    "data/results/colab_a100_harvest_20261222/raw/out_g4/stage2/worker2/v92_mdl_hermes3b/summary.json": "BA5F38706437",
+    "data/results/colab_a100_harvest_20261222/raw/out_g4/stage2/worker1/v93_hermes_mask_on/summary.json": "04717219E07D",
+    "data/results/colab_a100_harvest_20261222/raw/out_g4/stage2/worker1/v93_qwen3_4b_nf4_fixed/summary.json": "CED90D2C235E",
+    "data/results/colab_a100_harvest_20261222/raw/out_g4/stage2/worker1/v93_qwen3_4b_bf16_fixed/summary.json": "7DBDA7097EE0",
+    "data/results/colab_a100_harvest_20261224_thinkoff_complete/w2_qwen35_4b_thinkoff/summary.json": "F34BE183EF6C",
+    "data/results/local_rtx5060_v134_cudagraph_bmm_sl2_tpot_20261224/summary.json": "58D10DC920E6",
+    "data/results/local_rtx5060_v140_1p5b_cudagraph/summary.json": "2BEE8AAE138D"
+  },
+  "v91_fifo_speedup": 1044.631,
+  "v92_total_rows": 1872,
+  "v93_total_rows": 720,
+  "thinkoff_rows": 780,
+  "cg_captured": "28/28",
+  "m2a_tok_s": 21.61
+}

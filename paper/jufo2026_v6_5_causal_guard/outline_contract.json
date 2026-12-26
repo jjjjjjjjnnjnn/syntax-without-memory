@@ -1,0 +1,353 @@
+{
+  "schema": "jufo.paper_orchestra.outline/1",
+  "contract_version": "jufo.single_thesis_outline_contract/1",
+  "stage_slug": "jufo2026_v6_causal_guard",
+  "title": "Syntax ohne Gedächtnis: Kausale Abwehr stiller Parameter-Fabrikation unter KV-Eviktion",
+  "project_id": "126724",
+  "venue_profile": "jufo_de_v4",
+  "max_main_pages": 15,
+  "target_main_pages": 14.8,
+  "cutoff_date": "2026-12",
+  "macro_prefix": "vSix",
+  "thesis_statement": "Unter KV-Cache-Eviktion verwandelt Syntaxtreue bei bytegleichem Budget (C=16, 0 Byte Differenz) fehlende Quellseiten kausal in stille Parameter-Fabrikation (L2_schema ohne L3_gold); PS-Code v2 (16 B GF(2)+Rollen-Bloom) und der nicht-abelsche 64-B-Header SL_2(F_{2^61-1}) x Spin(4) schliessen sowohl Eviktions- als auch Reihenfolge-Luecken bei 0,0 % Fehlalarmen unter expliziter Trennung formaler, GPU-mikrobenchmarkter und simulativer Evidenz.",
+  "epistemic_scope": {
+    "eval_overlap_zero": true,
+    "hardware_isolation_strict": true,
+    "grade_d_isolated": true,
+    "measured_models": [
+      "Qwen3.5-4B (NF4, Tesla T4: V81 n=360, V82 n=320, V83 4k+8k n=416)",
+      "Hermes-3-Llama-3.2-3B (NF4, Tesla T4: V83 4k+8k n=416)"
+    ],
+    "falsified_claims_disclosed": [
+      "Constrained decoding preserves L2_schema while failing to protect L3_gold under source-span eviction.",
+      "Unkeyed value-only Bloom provenance leaves 21.68% (111/512) residual silent fabrications on S8_L4 vs 4.88% (25/512) for role-keyed PS-Code v2.",
+      "Abelian GF(2) parity syndromes miss 576/576 S8 order permutations (192 arg swaps, 360 turn inversions, 24 intra-page tampers) and 100,000/100,000 DST order swaps.",
+      "CPU DST (100k/1M) and Earley/DFA lockstep (50k) are deterministic simulators rather than physical SSD power-loss or live external-engine runs; V90 is single-GPU RTX 5060 microbenchmark.",
+      "Lean 4 FailLoudBudgetAndSmallCoreQR holds over exact mathematical N/Z/R rather than hardware FP16/NF4 arithmetic or PS-Code v2/SL_2 code."
+    ]
+  },
+  "forbidden_out_of_scope_patterns": [
+    "StateTier",
+    "REACH",
+    "Two-Thin-QR",
+    "TwoThinQR",
+    "Cauchy",
+    "SM120",
+    "sinkstate",
+    "live_factored",
+    "Omega-1",
+    "Omega-2",
+    "OmegaV29",
+    "statetrack_s4",
+    "475/530",
+    "89,6",
+    "Omega-Unity",
+    "InfiLoop",
+    "TALA",
+    "FLM",
+    "MuonQ",
+    "NVFP4"
+  ],
+  "scope_boundary_policy": {
+    "start_marker": "% SCOPE_BOUNDARY_START",
+    "end_marker": "% SCOPE_BOUNDARY_END",
+    "allowed_section_id": "sec6_formal_grenzen",
+    "max_paragraphs": 1,
+    "max_chars": 900
+  },
+  "plotting_plan": [
+    {
+      "figure_id": "fig1_paradox_mdl_scissor",
+      "title": "Zwei-Teile-MDL-Schere und empirische L2/L3-Divergenz auf Tesla T4",
+      "plot_type": "plot",
+      "generator_mode": "deterministic_python",
+      "script_path": "scripts/make_jufo_v6_causal_guard.py",
+      "data_artifacts": [
+        "data/results/colab_v81_t4_20261214/v81_s8_causal_merged/summary.json",
+        "data/results/colab_v82_t4_20261214/v82_s8_online_merged/summary.json",
+        "data/results/colab_v83_t4_20261214/qwen35_4b_merged/summary.json",
+        "data/results/colab_v83_t4_20261214/hermes3b_merged/summary.json"
+      ],
+      "aspect_ratio": "16:9",
+      "objective": "Two-panel MDL scissor and empirical Tesla T4 L2_schema vs L3_gold divergence under B=512, C=16, max_abs_matched_byte_delta=0."
+    },
+    {
+      "figure_id": "fig2_cross_arch_4arm_causal",
+      "title": "4-Arm-Kausalisolation bei Delta B=0 (Tesla T4) und 4k/8k-Regime-Dissoziation",
+      "plot_type": "plot",
+      "generator_mode": "deterministic_python",
+      "script_path": "scripts/make_jufo_v6_causal_guard.py",
+      "data_artifacts": [
+        "data/results/colab_v82_t4_20261214/v82_s8_online_merged/summary.json",
+        "data/results/colab_v83_t4_20261214/qwen35_4b_merged/summary.json",
+        "data/results/colab_v83_t4_20261214/hermes3b_merged/summary.json"
+      ],
+      "aspect_ratio": "16:9",
+      "objective": "4-arm matched-byte isolation and 4k vs 8k regime dissociation across Qwen3.5-4B and Hermes-3-3B."
+    },
+    {
+      "figure_id": "fig3_guard_online_and_replay_ablation",
+      "title": "Online ProvenanceGuardV8 auf Tesla T4 und blinder S8_L4-Replay",
+      "plot_type": "plot",
+      "generator_mode": "deterministic_python",
+      "script_path": "scripts/make_jufo_v6_causal_guard.py",
+      "data_artifacts": [
+        "data/results/colab_v82_t4_20261214/v82_s8_online_merged/summary.json",
+        "data/results/colab_v83_t4_20261214/qwen35_4b_merged/summary.json",
+        "data/results/colab_v83_t4_20261214/hermes3b_merged/summary.json",
+        "data/results/apex_omega_20261213_v80_cpu/provenance_guard_s8_replay/summary.json"
+      ],
+      "aspect_ratio": "16:9",
+      "objective": "Online 100% caught / 0% FP verification and blind CPU S8_L4 replay ablation against naive trigger and unkeyed Bloom."
+    },
+    {
+      "figure_id": "fig4_formal_boundary_and_guard_arch",
+      "title": "V6-Architektur: PS-Code v2, SL_2 x Spin(4), Simulatoren und Lean-4-Grenze",
+      "plot_type": "plot",
+      "generator_mode": "deterministic_python",
+      "script_path": "scripts/make_jufo_v6_causal_guard.py",
+      "data_artifacts": [
+        "data/results/apex_omega_20261214_v81_cpu/lean4_v81_verification_summary.json",
+        "data/results/jufo_v6_lean4_sl2_prop41_20261220/summary.json",
+        "data/results/jufo_v6_cpu_baselines_20261220/summary.json",
+        "data/results/apex_omega_20261213_v80_cpu/provenance_guard_s8_replay/summary.json",
+        "data/results/apex_omega_20261215_v87_gpu/fusion_v87_sl2_spin4_cuda/summary.json",
+        "data/results/colab_v88_l4_20261215/fusion_v87_linux_cuda/summary.json",
+        "data/results/apex_omega_20261215_v90_gpu/paged_sidecar_v90_cuda/summary.json",
+        "data/results/apex_omega_20261215_v89_cpu/kv_vopr_1m_swarm_dst/summary.json",
+        "data/results/apex_omega_20261215_v89_cpu/earley_dfa_lockstep_50k/summary.json"
+      ],
+      "aspect_ratio": "16:9",
+      "objective": "Unified V6 architecture flow and sharp separation of Lean 4, CPU simulators, and GPU kernel microbenchmarks."
+    }
+  ],
+  "research_graph": {
+    "intro_macro_directions": [
+      "Silent semantic parameter fabrication masked by syntax preservation under finite KV budgets",
+      "Matched-byte physical page isolation and non-Abelian order-sensitive provenance sidecars"
+    ],
+    "related_work_micro_directions": [
+      {
+        "topic": "Attention-based and sink-window KV eviction policies (StreamingLLM, H2O, SnapKV, KVzip, Retrieval Heads)",
+        "evaluated_in_experiments": true
+      },
+      {
+        "topic": "Constrained finite-state decoding, Grammar-Aligned Decoding, and Format/Constraint Tax",
+        "evaluated_in_experiments": true
+      },
+      {
+        "topic": "Two-part MDL, transclusion, graded modal types, and shared-KV provenance",
+        "evaluated_in_experiments": false
+      },
+      {
+        "topic": "Hallucination attribution biology, reward incentives, and Lean 4 verification boundaries",
+        "evaluated_in_experiments": false
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "sec1_einleitung",
+      "name": "1 Einleitung und Forschungsfrage",
+      "page_budget": 1.6,
+      "word_budget": 520,
+      "evidence_sources": [
+        "data/results/colab_v81_t4_20261214/v81_s8_causal_merged/summary.json",
+        "data/results/colab_v82_t4_20261214/v82_s8_online_merged/summary.json",
+        "data/results/colab_v83_t4_20261214/qwen35_4b_merged/summary.json"
+      ],
+      "required_macros": [
+        "vSixVEightOneN",
+        "vSixVEightTwoN",
+        "vSixVThreeQwenN",
+        "vSixVThreeHermesN",
+        "vSixVEightTwoEvictSilent",
+        "vSixNonAbelianHeaderBytes",
+        "vSixVEightSevenSEightCombinedK"
+      ],
+      "citation_candidates": [
+        "qlora2023",
+        "streamingllm2024",
+        "h2o2023",
+        "snapkv2024",
+        "outlines2023",
+        "xgrammar2_2026",
+        "bfcl2025",
+        "kalai2025hallucinate"
+      ]
+    },
+    {
+      "id": "sec2_stand_theorie",
+      "name": "2 Stand der Forschung, MDL-Grundlagen und Abgrenzung",
+      "page_budget": 2.0,
+      "word_budget": 680,
+      "evidence_sources": [
+        "data/results/q1_local_global_drift.json",
+        "data/results/q1_b3_corpus_audit.json"
+      ],
+      "required_macros": [
+        "vSixBlockSize",
+        "vSixBudgetB",
+        "vSixMatchedByteDelta",
+        "vSixVThreeQwenEvictSilent",
+        "vSixTotalTFoursRows",
+        "vSixTotalReplayRows"
+      ],
+      "citation_candidates": [
+        "grunwald2007mdl",
+        "nelson1981literary",
+        "orchard2019granule",
+        "anthropic2025biology",
+        "kalai2025hallucinate",
+        "photon2025",
+        "dey2026mempalace",
+        "zhou2026lbac",
+        "song2026provenance",
+        "kvzip2025",
+        "retrievalhead2024",
+        "vllm2023",
+        "park2024gad",
+        "tam2024letmespeak",
+        "lee2026formattax",
+        "li2026constrainttax",
+        "orderbench2026",
+        "repairnotimprove2026",
+        "jsonschemabench2025",
+        "periodicweak2026",
+        "causaltrace2022"
+      ]
+    },
+    {
+      "id": "sec3_kausal_methodik",
+      "name": "3 Methodik: Physisch bytegleiche Vier-Arm-Intervention und Zero-Leak-Protokoll",
+      "page_budget": 2.1,
+      "word_budget": 700,
+      "evidence_sources": [
+        "data/results/colab_v81_t4_20261214/v81_s8_causal_merged/summary.json",
+        "data/results/colab_v82_t4_20261214/v82_s8_online_merged/summary.json"
+      ],
+      "required_macros": [
+        "vSixBlockSize",
+        "vSixBudgetB",
+        "vSixMatchedByteDelta",
+        "vSixVThreeQwenKvMB",
+        "vSixVThreeHermesKvMB",
+        "vSixKvRatioHermesQwen"
+      ],
+      "citation_candidates": [
+        "rope2021",
+        "qwen35_2026",
+        "qwen3_2025",
+        "hermes3_2024",
+        "llama3_2024",
+        "gateddeltanet2024",
+        "qlora2023",
+        "periodicweak2026"
+      ]
+    },
+    {
+      "id": "sec4_guard_architektur",
+      "name": "4 Architektur: PS-Code v2, nicht-abelsche Holonomie und Grammatik-Lockstep",
+      "page_budget": 2.8,
+      "word_budget": 950,
+      "evidence_sources": [
+        "data/results/apex_omega_20261213_v80_cpu/provenance_guard_s8_replay/summary.json",
+        "data/results/apex_omega_20261215_v87_gpu/fusion_v87_sl2_spin4_cuda/summary.json",
+        "data/results/apex_omega_20261215_v90_gpu/paged_sidecar_v90_cuda/summary.json"
+      ],
+      "required_macros": [
+        "vSixSyndromeBits",
+        "vSixBloomBits",
+        "vSixHeaderBytes",
+        "vSixSLTwoModulusBits",
+        "vSixSLTwoBytes",
+        "vSixSpinFourBytes",
+        "vSixNonAbelianHeaderBytes",
+        "vSixNonAbelianOverheadQwenPct"
+      ],
+      "citation_candidates": [
+        "orchard2019granule",
+        "zhou2026lbac",
+        "song2026provenance",
+        "nelson1981literary",
+        "xgrammar2_2026",
+        "park2024gad"
+      ]
+    },
+    {
+      "id": "sec5_ergebnisse",
+      "name": "5 Ergebnisse: Kausale Isolation, Online-Schutz und nicht-abelsche Haertung",
+      "page_budget": 3.8,
+      "word_budget": 1250,
+      "evidence_sources": [
+        "data/results/apex_omega_20261215_v87_gpu/fusion_v87_sl2_spin4_cuda/summary.json",
+        "data/results/colab_v88_l4_20261215/fusion_v87_linux_cuda/summary.json",
+        "data/results/apex_omega_20261215_v90_gpu/paged_sidecar_v90_cuda/summary.json",
+        "data/results/apex_omega_20261215_v88_cpu/kv_vopr_100k_dst/summary.json",
+        "data/results/apex_omega_20261215_v89_cpu/kv_vopr_1m_swarm_dst/summary.json",
+        "data/results/apex_omega_20261215_v89_cpu/earley_dfa_lockstep_50k/summary.json",
+        "data/results/jufo_v6_cpu_baselines_20261220/summary.json"
+      ],
+      "required_macros": [
+        "vSixVEightOneEvictSilent",
+        "vSixVEightTwoEvictSilent",
+        "vSixVThreeQwenEvictSilent",
+        "vSixVThreeHermesEvictSilent",
+        "vSixReplayStdResZeroPSSilent",
+        "vSixReplayMaskOnTotalN",
+        "vSixReplayMaskOffTotalN",
+        "vSixReplayStdAmpPP",
+        "vSixReplayFilAmpPP",
+        "vSixVEightTwoGuardFPLThreeK",
+        "vSixVEightSevenSEightGfTwoPermK",
+        "vSixVEightSevenSEightSLTwoPermK",
+        "vSixVEightSevenBThirtyTwoSeqUs",
+        "vSixVEightEightLFourBThirtyTwoSeqUs",
+        "vSixVNinetyBThirtyTwoSeqUs",
+        "vSixCpuBaseN",
+        "vSixCpuBaseSwapSLTwoK",
+        "vSixCpuBaseSwapXorK",
+        "vSixDstOneMSeeds",
+        "vSixLockstepTraces"
+      ],
+      "citation_candidates": [
+        "h2o2023",
+        "snapkv2024",
+        "streamingllm2024",
+        "qwen35_2026",
+        "hermes3_2024",
+        "llama3_2024"
+      ]
+    },
+    {
+      "id": "sec6_formal_grenzen",
+      "name": "6 Formale Garantien, Falsifikationsdisziplin, Grenzen und Fazit",
+      "page_budget": 2.5,
+      "word_budget": 800,
+      "evidence_sources": [
+        "data/results/apex_omega_20261214_v81_cpu/lean4_v81_verification_summary.json",
+        "data/results/jufo_v6_lean4_sl2_prop41_20261220/summary.json",
+        "data/results/apex_omega_20261213_v80_cpu/provenance_guard_s8_replay/summary.json"
+      ],
+      "required_macros": [
+        "vSixLeanVEightOneTotal",
+        "vSixLeanFailLoudCount",
+        "vSixLeanFailLoudModTotal",
+        "vSixLeanOldUnique",
+        "vSixLeanNewSLTwoTotal",
+        "vSixLeanTotalUnique",
+        "vSixFregFallen",
+        "vSixFregHeld",
+        "vSixReplayStdResZeroPSSilent",
+        "vSixVEightSevenSEightGfTwoPermK"
+      ],
+      "citation_candidates": [
+        "demoura2021lean4",
+        "bastounis2026ns",
+        "vosti2026",
+        "kalai2025hallucinate",
+        "anthropic2025biology"
+      ]
+    }
+  ]
+}

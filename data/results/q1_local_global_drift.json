@@ -1,0 +1,85 @@
+{
+  "schema": "jufo.q1.artefact/1",
+  "block": "Q1.1",
+  "status": "measured",
+  "defect": null,
+  "ledger_path": "data/results/results_q1_drift.jsonl",
+  "ledger_rows": 150,
+  "expected_rows": 150,
+  "scope": "one_per_family_30",
+  "declared_scope": "one_per_family_30",
+  "scope_registered": true,
+  "ledger_sha256": "9929C7A37505EC69C3080A2E3528FA21C843BF7363A7CDD82EFE13B2BB9AF385",
+  "gold_sha256": {
+    "items": "095CD9BD24ADEFFD490F72AA4A5A3C7B9B35F93965F7276C754682E9E21F17B6",
+    "tools": "119C6F5B6D13E741EA9FFB660099B78AF584A1118CEB04D04B43264E20AFF8B2"
+  },
+  "unmeasured_arms": [
+    "schema_cd_role",
+    "schema_cd_am1"
+  ],
+  "invariants": {
+    "zero_errors": true,
+    "complete": true,
+    "missing": [],
+    "extra": [],
+    "shares_prompts_with_eval": false,
+    "l4_recomputed_from_output_text": true
+  },
+  "hypotheses": {
+    "H-Q1-1a": {
+      "holds": true,
+      "status": "measured_on_sink_arm_only",
+      "note": "schema_cd_am1@512 registered but NOT MEASURED (no MIT AM1 instrument)",
+      "n": 30,
+      "L4_rate": 1.0,
+      "L5_rate": 0.06666666666666667,
+      "drift_gap_pp": 93.33333333333333,
+      "discordant_4_only": 28,
+      "discordant_5_only": 0,
+      "mcnemar_p": 7.450580596923828e-09,
+      "ci95": [
+        83.33333333333334,
+        100.0
+      ],
+      "n_boot": 2000,
+      "cluster_bootstrapped": true
+    },
+    "H-Q1-1b": {
+      "holds": false,
+      "l5_full": 0.13333333333333333,
+      "l5_sink_512": 0.0,
+      "delta_pp": 13.333,
+      "statement": "zero-leak corpus dissociates under eviction (vs 1.7 pp on leaked B2, A53)"
+    }
+  },
+  "descriptive": {
+    "per_arm": {
+      "envelope_cd_sink/B512": {
+        "n": 30,
+        "L4": 0.0,
+        "L5": 0.0,
+        "mask_rate": 0.0
+      },
+      "schema_cd_sink/B512": {
+        "n": 30,
+        "L4": 1.0,
+        "L5": 0.0667,
+        "mask_rate": 0.2696
+      },
+      "unconstrained_sink/BNone": {
+        "n": 30,
+        "L4": 1.0,
+        "L5": 0.1333,
+        "mask_rate": 0.0
+      },
+      "unconstrained_sink/B512": {
+        "n": 30,
+        "L4": 0.0333,
+        "L5": 0.0,
+        "mask_rate": 0.0
+      }
+    },
+    "note": "H-Q1-1c coherence monotonicity is not evaluated: the driver does not capture key Gram matrices (coherence_mu = None)."
+  }
+}

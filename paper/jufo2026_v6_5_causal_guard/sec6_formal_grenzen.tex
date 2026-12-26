@@ -1,0 +1,50 @@
+\section{Formale Garantien, Falsifikationsdisziplin und Grenzen}
+\label{sec:formal-grenzen}
+
+\subsection{Maschinengeprüfte Lean-4-Verifikation und Verifikationslücke}
+\label{sec:lean4-garantien}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.68\linewidth]{figures/fig4_formal_boundary_and_guard_arch.pdf}
+  \caption[Zwei-Stufen-Architektur, Simulatoren und Lean-4-Grenze]{Gesamtarchitektur und getrennte Evidenzschichten. Oben: Transklusion, Zwei-Stufen-Header (\vSixHeaderBytes-B-\texttt{PS-Code-v2} + primär \vSixSLTwoBytes-B-$\mathrm{SL}_2$, opt.\ \vSixSpinFourBytes-B-$\mathrm{Spin}(4)$), Drei-Wege-Erhaltung (Prop.~\ref{prop:3way}) und Earley/DFA-Lockstep. Unten: \textbf{\vSixLeanCoreTotal{} \texttt{Lean-4}-Kern-Theoreme} (\vSixLeanNewSLTwoTotal{}+\vSixLeanFailLoudCount{}+\vSixLeanPbfCount{}; Repo: \vSixLeanTotalUnique{}, $0$~\texttt{sorry}), CPU-Simulatoren/Baseline v2 sowie GPU-Mikrobenchmarks und \vSixReplayStdResZeroPSSilent{}-Restlücke.}
+  \label{fig:v6-formal-boundary}
+\end{figure}
+
+\vSixTableFormalAndArtifacts
+
+{\sloppy
+Unsere \texttt{Lean-4}-Kern-Basis~\cite{demoura2021lean4} (\vSixLeanToolchain{}, $0$~\texttt{sorry}, nur Standardaxiome) umfasst \textbf{\vSixLeanCoreTotal{} direkt themenbezogene Theoreme} (das Gesamt-Repository zählt \vSixLeanTotalUnique{} Sätze über \vSixLeanManifestCount{} Manifeste, \vSixLeanOldUnique{} davon Mathlib-Bestand; Abb.~\ref{fig:v6-formal-boundary}, Tab.~\ref{tab:v6-formal-artifacts}):
+\begin{enumerate}
+  \item \textbf{\vSixLeanNewSLTwoTotal{} Haupttheoreme (+ \vSixLeanNewSLTwoHelpers{} Hilfslemmata) in \texttt{JufoV6.SL2Prop41} (pure \texttt{Init}, \vSixLeanNewSLTwoSha{}):} Formalisiert das 4-Bool-Verzweigungsskelett von Proposition~\ref{prop:3way} (nicht Bloom oder Syndrom; Gold-Erhalt setzt explizit \texttt{hNoFalseAbstain} $\land$ \texttt{hNoFalseDeny} voraus), die $\mathrm{SL}_2$-Ringidentitäten über $\mathbb{Z}/P\mathbb{Z}$ für $P=\vSixSLTwoModulusPrime{}$ ($\det{=}1$, Adjunkten-Rollback mit Rest \vSixVEightSevenRollbackRes{}, Assoziativität, nicht-kommutatives Paar~-- ohne Primalitätsannahme im Kernel) sowie XOR-Kommutativitäts-Blindheit.
+  \item \textbf{\vSixLeanFailLoudCount{} Überlaufsätze + \vSixLeanPbfCount{} Packungssätze (Mathlib):} In \texttt{FailLoud\allowbreak BudgetAnd\allowbreak SmallCoreQR} (\vSixLeanFailLoudModTotal{} Sätze; \vSixLeanVEightOneTotal{} in \vSixLeanVEightOneMods{}~Modulen, Summary \vSixLeanSummarySha{}, Modul \vSixLeanFailLoudSha{}) sichern \vSixLeanFailLoudCount{} Theoreme fünf Schranken über $\mathbb{Z}/\mathbb{R}/\mathbb{N}$ ($B<N_{\mathrm{sink}}+R+T_{\min}$), die Schwellen-Äquivalenz und null stille Auslassungen bei \texttt{BUDGET\_\allowbreak EXHAUSTED} (Tail-Puffer empirisch $\ge\vSixVEightOneTailBudgetMin{}$ bzw.\ \texttt{Hermes} $\ge\vSixVThreeHermesTailBudgetMin{}$ über $T_{\min}=\vSixTailKeepFloor{}$); \texttt{Physical\allowbreak Block\allowbreak Fragmentation} (\vSixLeanPbfModSha{}) liefert \vSixLeanPbfCount{} $C=\vSixBlockSize{}$-Packungssätze.
+\end{enumerate}
+\emph{Außerhalb} von \texttt{Lean~4} liegen \textsc{SHA-256}-Kollisionsschranken, Bloom-Filter-Skizzen, \texttt{Spin(4)}-FP32-Rundung und IEEE-754-FP16/NF4-GPU-Kerne~\cite{bastounis2026ns,vosti2026,kalai2025hallucinate,anthropic2025biology}.
+}
+
+\subsection{Falsifikationsdisziplin und negative Befunde}
+\label{sec:falsifikation}
+
+Das Falsifikationsregister bilanziert \vSixFregBlocks{} Blöcke (\vSixFregInvalid{} wegen fehlender Positivkontrolle ungültig, \vSixFregFallen{} gefallen, \vSixFregHeld{} gehalten, \vSixFregDescriptive{} deskriptiv). Vier Negativbefunde prägten die Architektur: (1)~der naive Block-Trigger (\vSixReplayStdResOneNaiveFRR{} FRR); (2)~ungeschlüsselter Bloom (\vSixReplayStdResZeroUnkeyedSilent{} Rest); (3)~das Quarantäne-Register (Ablage zurückgezogener Vorläufer-Messungen) bereinigte am \vSixQuarantineResolvedDate{} eine Wrapper-Fehlattribution der Vorläufer-Arbeit (\vSixSubmissionPdfSha{}); und (4)~\textbf{Selbstfalsifikation des abelschen $\mathrm{GF}(2)$-Syndroms}: Weil XOR kommutativ ist, erkannte \texttt{PS-Code~v2} allein \vSixVEightSevenSEightGfTwoPermK{} Studie-5-Permutationen und \vSixDstHundredKGfTwoSwapK{} DST-Swaps~-- erst $\mathrm{SL}_2$ (opt.\ $\mathrm{Spin}(4)$) schloss diese Lücke.
+
+\subsection{Limitationen und verbleibende Restlücke}
+\label{sec:limitationen}
+
+Acht Grenzen stecken den Geltungsbereich ab: (1)~\vSixReplayStdResNumMiss{} Fälle der Restlücke \vSixReplayStdResZeroPSSilentK{} (\vSixReplayStdResZeroPSSilent{}) sind \texttt{locally\_\allowbreak derived\_\allowbreak numeric}-Felder (inkl.\ $4/43$ numerischer Swaps); (2)~\vSixReplayStdResEnumMiss{} sind \texttt{in\_enum}-Verwechslungen (Enum-Skizzen sättigen ab $N\ge 15$: $58\,\%$ FP bei $N=20$, produktiv exakter Mengen-Lookup); (3)~Same-Role-Swaps bei $\tau_{\mathrm{ent}}=\bot$ sowie unverankerte optionale Felder entgehen $\mathcal{A}$, und in \texttt{res1} (\texttt{mask\_on}) verbleiben \vSixReplayStdResOneBaseSilent{} Falsch-Tool-Griffe; (4)~\textbf{Studie-4-\texttt{mask\_off}-Konfundierung:} Das 64-Token-Limit schnitt \texttt{<think>}-Blöcke ab (Abbruch \vSixReplayStdOffResZeroUnclosedPct{}/\vSixReplayFilOffResZeroUnclosedPct{}); Studie~4b (\texttt{think\_off}, \vSixFiveThinkOffTotal{}\,Z.) behebt dies, belässt jedoch \vSixFiveThinkOffUncaught{} unentdeckte Fälle; (5)~Cluster-Power in \texttt{p8\_\allowbreak chains\_\allowbreak react\_\allowbreak 4k8k} (\vSixReplayPFiveClusters{} Komponenten, Holm $p=\vSixReplayPFiveHolmP{}$) ist begrenzt; die reale Logits-Schere (Studie~3c) nutzt bei \texttt{Hermes-3-3B} \vSixFiveVNineTwoHermDecoy{} Decoy-Werte; (6)~\textbf{Bedr.-Modell~II} vertraut der Orchestrator-TCB; (7)~\textbf{CPU-DST} (\vSixDstOneMSeeds{} Seeds), \textbf{CPU-Baseline~v2} ($N=\vSixCpuBaseN{}$) und \textbf{Lockstep-Sim.} (\vSixLockstepTraces{} Traces) ersetzen keinen physischen SSD-Stromausfall- oder Live-\textsc{llguidance}-Test; (8)~Studien~5b/5c decken \texttt{A100}-Kernel und \texttt{RTX-5060}-TPOT ab, nicht jedoch \texttt{L4}-TPOT oder Mehrkarten-Cluster.
+
+\subsection{Thematische Abgrenzung}
+\label{sec:scope-boundary}
+
+% SCOPE_BOUNDARY_START
+Zur Fokussierung auf ein einziges kausales Sicherheits-Theorem bleiben parallel untersuchte Speicher- und Rekonstruktionslinien ausdrücklich außerhalb dieser Arbeit: mehrstufige Zustandsraum-Kompression, algebraische KV-Wiederherstellung, niedrig-rangige Faktorisierungen sowie nachgelagerte Laufzeit-Ausbaustufen. Keine Messung, Tabelle oder Garantie dieser Arbeit stützt sich auf diese Vorhaben; Gegenstand sind ausschließlich bytegleiche Kausalisolation unter KV-Eviktion, orakelfreie Provenienz-Verifikation via \texttt{PS-Code~v2} und deren nicht-abelsche $\mathrm{SL}_2$-Härtung (opt.\ $\mathrm{Spin}(4)$).
+% SCOPE_BOUNDARY_END
+
+\subsection{Eigenleistung, Erklärung zur KI-Nutzung und Reproduzierbarkeit}
+\label{sec:eigenleistung}
+
+Der Verfasser konzipierte, implementierte und prüfte Forschungsfrage, MDL-Formulierung, Vier-Arm-Protokoll, \texttt{PS-Code~v2}, $\mathrm{SL}_2$-Härtung (opt.\ $\mathrm{Spin}(4)$), Simulatoren und Auswertungen eigenständig. Als \emph{untersuchte Messobjekte} dienten \texttt{Qwen3.5-4B} und \texttt{Hermes-3-Llama-3.2-3B}; als \emph{unterstützende KI-Werkzeuge} wurden Gemini- (Entwurf/Review-Durchsicht), DeepSeek- (Skript-Gegenprüfungen) und MiniMax-Modelle (LaTeX-Syntaxprüfung und \texttt{Lean-4}-Taktiksuche) eingesetzt und im beiliegenden Protokoll dokumentiert. Der gesamte Quellcode sowie alle \texttt{Lean-4}-Beweise stehen unter \textbf{Apache~License~2.0} (Texte/Daten unter \texttt{CC-BY-4.0} bzw.\ offenen Einzellizenzen) reproduzierbar bereit. Jede Kennzahl ist offline über vier Begleitwege reproduzierbar: (1)~Abgleich der SHA-256-Präfixe und Dateirollen in Tab.~\ref{tab:v6-formal-artifacts} (inkl.\ Studien~1--5c); (2)~\texttt{scripts/\allowbreak make\_jufo\_\allowbreak v6\_\allowbreak causal\_\allowbreak guard.py} sowie \texttt{make\_jufo\_\allowbreak v6\_5\_\allowbreak causal\_\allowbreak guard.py --write/--check} (deterministische Makros, Tabellen, Abbildungen); (3)~\texttt{formal/\allowbreak jufo\_v6\_sl2\_prop41/\allowbreak JufoV6\allowbreak SL2Prop41.lean} (Null-\texttt{sorry}-Kernelprüfung); (4)~\texttt{scripts/\allowbreak check\_jufo\_\allowbreak v6\_paper.py --strict} sowie Protokoll \texttt{REVIEW\_AND\_\allowbreak REBUTTAL\_\allowbreak V61.md}.
+
+\subsection{Fazit}
+\label{sec:fazit}
+
+Syntaxschutz ohne Evidenzkopplung verdeckt Speicherverlust: Sobald Grammatikmasken oder Format-Priors Enthaltung sperren, verwandelt der Verlust einer $C=\vSixBlockSize{}$-Quellseite bei $\Delta B=\vSixMatchedByteDelta{}$ Lücken in stille Parameter-Fabrikation. Erst \texttt{PS-Code~v2} (\vSixHeaderBytes\,B, \vSixReplayStdResZeroPSDropMagPP{}--\vSixReplayFilResZeroPSDropMagPP{} weniger stille Fabrikation, \vSixReplayStdResOnePSFRR{} FRR), primäre \vSixSLTwoBytes-B-$\mathrm{SL}_2$-Holonomie (zus.\ \vSixCombinedPrimaryHeaderBytes\,B; opt.\ \vSixCombinedFullHeaderBytes\,B mit $\mathrm{Spin}(4)$; \vSixVEightSevenSEightCombinedK{} Treffer, 0 Fork-Kopien, klarer FIFO-Vorteil ggü.\ Hash-Ketten), \vSixLeanCoreTotal{} \texttt{Lean-4}-Kern-Theoreme und die offene Benennung aller Grenzen machen das Versagensmuster präzise beherrschbar.

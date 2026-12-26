@@ -1,0 +1,1205 @@
+{
+  "version": "1.0.0-p5b1",
+  "locale_pair": [
+    "en",
+    "zh"
+  ],
+  "note": "P5 distractor toolset (Track B). Tools 1-24 are copied VERBATIM from the frozen Track A gold (data/gold/tools.json); tools 25-40 are self-authored same-domain near-miss tools. Built deterministically by scripts/build_p5_tools.py (B1: derivation freeze); see docs/P5B_SPEC.md sections 4 and 16.",
+  "genesis": {
+    "builder": "scripts/build_p5_tools.py",
+    "track_a_sha256": {
+      "data/gold/tools.json": "69774D2260B1B32F41B1328DE63C3B5E75C59C7C829103DD335E741B94C364A3",
+      "data/gold/chains.json": "B4A5F99C5BBE6A33E59824DF5109016A0F9060F193115660D6BAC787E575299A",
+      "scripts/validate_gold.py": "D487A40A1B9889C6B9EF1675216E47A205B22FFFB164B16B8F5DCE34560A4437"
+    },
+    "verbatim_prefix_count": 24,
+    "authored_count": 16
+  },
+  "tools": [
+    {
+      "name": "read_lab_thermometer",
+      "description_en": "Reads the current temperature from a school-lab thermometer sensor.",
+      "description_zh": "从学校实验室温度计传感器读取当前温度。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sensor_id": {
+            "type": "string",
+            "description": "Thermometer sensor identifier, e.g. PHY-101-A."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "celsius",
+              "kelvin"
+            ],
+            "description": "Output temperature unit."
+          }
+        },
+        "required": [
+          "sensor_id"
+        ]
+      }
+    },
+    {
+      "name": "log_experiment_entry",
+      "description_en": "Appends a timestamped entry with ambient conditions to an experiment logbook.",
+      "description_zh": "向实验记录本追加一条带时间戳和环境条件的记录。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "experiment_id": {
+            "type": "string",
+            "description": "Experiment logbook identifier."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Observation notes for this entry."
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Topic tags, e.g. optics, error-analysis."
+          },
+          "conditions": {
+            "type": "object",
+            "description": "Ambient conditions at measurement time.",
+            "properties": {
+              "temperature_c": {
+                "type": "number",
+                "description": "Room temperature in Celsius."
+              },
+              "humidity_pct": {
+                "type": "number",
+                "description": "Relative humidity in percent."
+              }
+            }
+          }
+        },
+        "required": [
+          "experiment_id",
+          "notes"
+        ]
+      }
+    },
+    {
+      "name": "reserve_physics_lab",
+      "description_en": "Reserves a physics lab room for a given date and lesson period.",
+      "description_zh": "为指定日期和课时预订一间物理实验室。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "room_code": {
+            "type": "string",
+            "description": "Lab room code, e.g. PHY-LAB-2."
+          },
+          "date": {
+            "type": "string",
+            "description": "Reservation date in YYYY-MM-DD format."
+          },
+          "period": {
+            "type": "integer",
+            "description": "Lesson period number, 1-8."
+          },
+          "purpose": {
+            "type": "string",
+            "description": "Short purpose statement for the reservation."
+          }
+        },
+        "required": [
+          "room_code",
+          "date",
+          "period"
+        ]
+      }
+    },
+    {
+      "name": "borrow_library_book",
+      "description_en": "Borrows a library book by ISBN onto a student library card.",
+      "description_zh": "用学生借书卡按 ISBN 借出一本图书。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "isbn": {
+            "type": "string",
+            "description": "13-digit ISBN of the book."
+          },
+          "user_card": {
+            "type": "string",
+            "description": "Borrower library card number."
+          },
+          "loan_days": {
+            "type": "integer",
+            "description": "Loan period in days, default 28."
+          }
+        },
+        "required": [
+          "isbn",
+          "user_card"
+        ]
+      }
+    },
+    {
+      "name": "return_library_book",
+      "description_en": "Returns a borrowed book and records its physical condition.",
+      "description_zh": "归还已借图书并记录其物理状况。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Loan transaction identifier."
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "good",
+              "worn",
+              "damaged"
+            ],
+            "description": "Observed book condition."
+          }
+        },
+        "required": [
+          "loan_id",
+          "condition"
+        ]
+      }
+    },
+    {
+      "name": "search_library_catalog",
+      "description_en": "Full-text search over the school library catalog.",
+      "description_zh": "对学校图书馆馆藏目录进行全文检索。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search keywords."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "zh"
+            ],
+            "description": "Result language filter."
+          },
+          "max_hits": {
+            "type": "integer",
+            "description": "Maximum number of hits, default 10."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "fetch_timetable_slot",
+      "description_en": "Browses timetable slots; all filters optional, empty query lists the whole week.",
+      "description_zh": "浏览课程表时段；全部为可选过滤条件，空查询返回整周课表。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "class_code": {
+            "type": "string",
+            "description": "Class code, e.g. 10B."
+          },
+          "weekday": {
+            "type": "string",
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "description": "Weekday filter."
+          },
+          "period": {
+            "type": "integer",
+            "description": "Lesson period filter, 1-8."
+          }
+        },
+        "required": []
+      }
+    },
+    {
+      "name": "order_canteen_meal",
+      "description_en": "Pre-orders a canteen meal for a school day.",
+      "description_zh": "为某个上学日预订一份食堂餐食。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "meal_id": {
+            "type": "string",
+            "description": "Canteen meal identifier from the weekly menu."
+          },
+          "date": {
+            "type": "string",
+            "description": "Serving date in YYYY-MM-DD format."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Number of portions."
+          },
+          "vegetarian": {
+            "type": "boolean",
+            "description": "Request the vegetarian variant."
+          }
+        },
+        "required": [
+          "meal_id",
+          "date",
+          "quantity"
+        ]
+      }
+    },
+    {
+      "name": "report_canteen_allergy",
+      "description_en": "Reports an allergen concern for a canteen meal with a severity level.",
+      "description_zh": "上报某份食堂餐食的过敏原问题及严重程度。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "meal_id": {
+            "type": "string",
+            "description": "Canteen meal identifier."
+          },
+          "allergen": {
+            "type": "string",
+            "description": "Suspected allergen, e.g. peanuts, gluten."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "mild",
+              "severe",
+              "emergency"
+            ],
+            "description": "Reaction severity."
+          }
+        },
+        "required": [
+          "meal_id",
+          "allergen"
+        ]
+      }
+    },
+    {
+      "name": "calibrate_balance_scale",
+      "description_en": "Calibrates a lab balance scale against a reference mass.",
+      "description_zh": "用标准砝码校准一台实验室天平。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "scale_id": {
+            "type": "string",
+            "description": "Balance scale identifier."
+          },
+          "reference_mass_g": {
+            "type": "number",
+            "description": "Reference mass in grams."
+          },
+          "operator": {
+            "type": "string",
+            "description": "Name of the calibrating student."
+          }
+        },
+        "required": [
+          "scale_id",
+          "reference_mass_g"
+        ]
+      }
+    },
+    {
+      "name": "record_chemical_inventory",
+      "description_en": "Records a chemical substance into the lab inventory cabinet log.",
+      "description_zh": "将某种化学品登记到实验室药品柜台账。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "substance": {
+            "type": "string",
+            "description": "Substance name, e.g. copper-sulfate."
+          },
+          "amount_g": {
+            "type": "number",
+            "description": "Amount in grams."
+          },
+          "cabinet": {
+            "type": "string",
+            "description": "Storage cabinet code."
+          },
+          "hazard_class": {
+            "type": "string",
+            "enum": [
+              "none",
+              "irritant",
+              "corrosive",
+              "toxic"
+            ],
+            "description": "GHS-style hazard class."
+          }
+        },
+        "required": [
+          "substance",
+          "amount_g",
+          "cabinet"
+        ]
+      }
+    },
+    {
+      "name": "schedule_microscope_session",
+      "description_en": "Schedules a microscope session with magnification preset.",
+      "description_zh": "预约一次显微镜使用并预设放大倍数。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "microscope_id": {
+            "type": "string",
+            "description": "Microscope identifier."
+          },
+          "date": {
+            "type": "string",
+            "description": "Session date in YYYY-MM-DD format."
+          },
+          "duration_min": {
+            "type": "integer",
+            "description": "Session length in minutes."
+          },
+          "magnification": {
+            "type": "integer",
+            "description": "Objective magnification, e.g. 40, 100, 400."
+          }
+        },
+        "required": [
+          "microscope_id",
+          "date",
+          "duration_min"
+        ]
+      }
+    },
+    {
+      "name": "upload_lab_photo",
+      "description_en": "Uploads a lab-session photo into the experiment archive with a caption.",
+      "description_zh": "将一张实验课照片上传到实验档案并附说明文字。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Lab session identifier."
+          },
+          "image_path": {
+            "type": "string",
+            "description": "Relative path of the image file."
+          },
+          "caption": {
+            "type": "string",
+            "description": "Short caption describing the photo."
+          }
+        },
+        "required": [
+          "session_id",
+          "image_path"
+        ]
+      }
+    },
+    {
+      "name": "control_robot_arm",
+      "description_en": "Sends a motion command to the robotics-club arm.",
+      "description_zh": "向机器人社团的机械臂发送一个动作指令。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "arm_id": {
+            "type": "string",
+            "description": "Robot arm identifier."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "grab",
+              "release",
+              "rotate",
+              "reset"
+            ],
+            "description": "Motion primitive."
+          },
+          "angle_deg": {
+            "type": "number",
+            "description": "Rotation angle in degrees (rotate only)."
+          },
+          "speed": {
+            "type": "integer",
+            "description": "Speed level 1-5, default 2."
+          }
+        },
+        "required": [
+          "arm_id",
+          "action"
+        ]
+      }
+    },
+    {
+      "name": "read_weather_station",
+      "description_en": "Reads current measurements from the school roof weather station.",
+      "description_zh": "读取学校楼顶气象站的当前测量值。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "station_id": {
+            "type": "string",
+            "description": "Weather station identifier."
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Requested metrics, e.g. wind, rain, pressure."
+          },
+          "interval_s": {
+            "type": "integer",
+            "description": "Sampling interval in seconds."
+          }
+        },
+        "required": [
+          "station_id"
+        ]
+      }
+    },
+    {
+      "name": "book_3d_printer",
+      "description_en": "Books a school 3D printer with filament selection.",
+      "description_zh": "预约一台学校 3D 打印机并选择耗材类型。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "printer_id": {
+            "type": "string",
+            "description": "Printer identifier."
+          },
+          "date": {
+            "type": "string",
+            "description": "Booking date in YYYY-MM-DD format."
+          },
+          "duration_min": {
+            "type": "integer",
+            "description": "Booking length in minutes."
+          },
+          "filament": {
+            "type": "string",
+            "enum": [
+              "pla",
+              "petg",
+              "abs"
+            ],
+            "description": "Filament material."
+          }
+        },
+        "required": [
+          "printer_id",
+          "date",
+          "duration_min"
+        ]
+      }
+    },
+    {
+      "name": "submit_homework_file",
+      "description_en": "Submits a homework file for a course assignment.",
+      "description_zh": "为某门课程的作业提交一个文件。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "course_code": {
+            "type": "string",
+            "description": "Course code, e.g. MAT-10."
+          },
+          "assignment_id": {
+            "type": "string",
+            "description": "Assignment identifier."
+          },
+          "file_path": {
+            "type": "string",
+            "description": "Relative path of the submitted file."
+          },
+          "comment": {
+            "type": "string",
+            "description": "Optional note to the teacher."
+          }
+        },
+        "required": [
+          "course_code",
+          "assignment_id",
+          "file_path"
+        ]
+      }
+    },
+    {
+      "name": "query_exam_schedule",
+      "description_en": "Queries the exam schedule for a term and subject.",
+      "description_zh": "查询某学期某科目的考试安排。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "term": {
+            "type": "string",
+            "description": "Term label, e.g. 2026-H2."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject name."
+          },
+          "grade_level": {
+            "type": "integer",
+            "description": "Grade level filter, e.g. 10."
+          }
+        },
+        "required": [
+          "term"
+        ]
+      }
+    },
+    {
+      "name": "register_club_member",
+      "description_en": "Registers a student as a member of a school club with a role.",
+      "description_zh": "将一名学生注册为学校社团成员并赋予角色。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "club_name": {
+            "type": "string",
+            "description": "Club name, e.g. robotics-ag."
+          },
+          "student_id": {
+            "type": "string",
+            "description": "Student identifier."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "member",
+              "treasurer",
+              "chair"
+            ],
+            "description": "Club role."
+          }
+        },
+        "required": [
+          "club_name",
+          "student_id"
+        ]
+      }
+    },
+    {
+      "name": "log_club_attendance",
+      "description_en": "Logs attendance of a club meeting by listing present student IDs.",
+      "description_zh": "通过列出到场学生 ID 记录一次社团活动的考勤。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "club_name": {
+            "type": "string",
+            "description": "Club name."
+          },
+          "date": {
+            "type": "string",
+            "description": "Meeting date in YYYY-MM-DD format."
+          },
+          "present_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Present student identifiers."
+          }
+        },
+        "required": [
+          "club_name",
+          "date",
+          "present_ids"
+        ]
+      }
+    },
+    {
+      "name": "archive_lab_report",
+      "description_en": "Archives a finished lab report PDF into the term archive.",
+      "description_zh": "将一份完成的实验报告 PDF 归档到学期档案库。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "report_id": {
+            "type": "string",
+            "description": "Report identifier."
+          },
+          "term": {
+            "type": "string",
+            "description": "Term label, e.g. 2026-H2."
+          },
+          "pdf_path": {
+            "type": "string",
+            "description": "Relative path of the report PDF."
+          },
+          "grade": {
+            "type": "number",
+            "description": "Optional grade 1.0-6.0 (German scale)."
+          }
+        },
+        "required": [
+          "report_id",
+          "term",
+          "pdf_path"
+        ]
+      }
+    },
+    {
+      "name": "compute_solution_molarity",
+      "description_en": "Computes the molarity of a solution from solute amount and volume.",
+      "description_zh": "根据溶质量和溶液体积计算溶液的摩尔浓度。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "solute_mol": {
+            "type": "number",
+            "description": "Solute amount in moles."
+          },
+          "volume_l": {
+            "type": "number",
+            "description": "Solution volume in liters."
+          },
+          "unit_out": {
+            "type": "string",
+            "enum": [
+              "mol_l",
+              "mmol_l"
+            ],
+            "description": "Output concentration unit."
+          }
+        },
+        "required": [
+          "solute_mol",
+          "volume_l"
+        ]
+      }
+    },
+    {
+      "name": "translate_lab_label",
+      "description_en": "Translates a short lab safety label between German, English and Chinese.",
+      "description_zh": "在德语、英语和中文之间翻译一条简短的实验室安全标签。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Source label text, max 200 chars."
+          },
+          "source_lang": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "zh"
+            ],
+            "description": "Source language."
+          },
+          "target_lang": {
+            "type": "string",
+            "enum": [
+              "de",
+              "en",
+              "zh"
+            ],
+            "description": "Target language."
+          }
+        },
+        "required": [
+          "text",
+          "source_lang",
+          "target_lang"
+        ]
+      }
+    },
+    {
+      "name": "plan_field_trip",
+      "description_en": "Plans a class field trip with destination, group size and a contact object.",
+      "description_zh": "规划一次班级实地考察，包括目的地、人数和联系人信息。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "destination": {
+            "type": "string",
+            "description": "Trip destination."
+          },
+          "date": {
+            "type": "string",
+            "description": "Trip date in YYYY-MM-DD format."
+          },
+          "group_size": {
+            "type": "integer",
+            "description": "Number of participants."
+          },
+          "transport": {
+            "type": "string",
+            "enum": [
+              "bus",
+              "train",
+              "bike"
+            ],
+            "description": "Transport mode."
+          },
+          "budget_eur": {
+            "type": "number",
+            "description": "Budget limit in EUR."
+          },
+          "contact": {
+            "type": "object",
+            "description": "Emergency contact for the trip.",
+            "properties": {
+              "name": {
+                "type": "string",
+                "description": "Contact full name."
+              },
+              "phone": {
+                "type": "string",
+                "description": "Contact phone number."
+              }
+            }
+          }
+        },
+        "required": [
+          "destination",
+          "date",
+          "group_size"
+        ]
+      }
+    },
+    {
+      "name": "read_lab_hygrometer",
+      "description_en": "Reads the current relative humidity from a school-lab hygrometer sensor.",
+      "description_zh": "从学校实验室湿度计传感器读取当前相对湿度。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sensor_id": {
+            "type": "string",
+            "description": "Hygrometer sensor identifier, e.g. PHY-102-B."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "percent",
+              "fraction"
+            ],
+            "description": "Output humidity unit."
+          },
+          "sampling_s": {
+            "type": "integer",
+            "description": "Averaging window in seconds."
+          }
+        },
+        "required": [
+          "sensor_id"
+        ]
+      }
+    },
+    {
+      "name": "read_lab_barometer",
+      "description_en": "Reads the current air pressure from a school-lab barometer sensor.",
+      "description_zh": "从学校实验室气压计传感器读取当前气压。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "sensor_id": {
+            "type": "string",
+            "description": "Barometer sensor identifier, e.g. PHY-103-C."
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "hpa",
+              "pascal"
+            ],
+            "description": "Output pressure unit."
+          },
+          "altitude_m": {
+            "type": "number",
+            "description": "Sensor altitude above sea level in metres (for correction)."
+          }
+        },
+        "required": [
+          "sensor_id"
+        ]
+      }
+    },
+    {
+      "name": "calibrate_ph_meter",
+      "description_en": "Calibrates a pH meter against a reference buffer solution.",
+      "description_zh": "用参考缓冲液校准一台 pH 计。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "meter_id": {
+            "type": "string",
+            "description": "pH meter identifier, e.g. PH-METER-3."
+          },
+          "reference_ph": {
+            "type": "number",
+            "description": "Reference pH value of the buffer solution, 0-14."
+          },
+          "operator": {
+            "type": "string",
+            "description": "Name or ID of the person performing the calibration."
+          }
+        },
+        "required": [
+          "meter_id",
+          "reference_ph"
+        ]
+      }
+    },
+    {
+      "name": "borrow_lab_equipment",
+      "description_en": "Borrows a piece of lab equipment onto a student equipment card.",
+      "description_zh": "用学生设备卡借出一件实验器材。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "equipment_id": {
+            "type": "string",
+            "description": "Lab equipment identifier, e.g. OSC-2201."
+          },
+          "user_card": {
+            "type": "string",
+            "description": "Student equipment card number."
+          },
+          "loan_days": {
+            "type": "integer",
+            "description": "Requested loan duration in days."
+          }
+        },
+        "required": [
+          "equipment_id",
+          "user_card"
+        ]
+      }
+    },
+    {
+      "name": "return_lab_equipment",
+      "description_en": "Returns a borrowed piece of lab equipment and closes the loan.",
+      "description_zh": "归还借出的实验器材并结束该借用记录。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Equipment loan identifier."
+          },
+          "condition": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "damaged",
+              "incomplete"
+            ],
+            "description": "Reported condition on return."
+          },
+          "received_by": {
+            "type": "string",
+            "description": "Staff member who received the equipment back."
+          }
+        },
+        "required": [
+          "loan_id"
+        ]
+      }
+    },
+    {
+      "name": "cancel_physics_lab_reservation",
+      "description_en": "Cancels an existing physics lab room reservation.",
+      "description_zh": "取消一条已存在的物理实验室预订。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "reservation_id": {
+            "type": "string",
+            "description": "Reservation identifier returned at booking time."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Short reason for the cancellation."
+          }
+        },
+        "required": [
+          "reservation_id"
+        ]
+      }
+    },
+    {
+      "name": "query_library_fines",
+      "description_en": "Queries outstanding library fines for a student library card.",
+      "description_zh": "查询某张学生借书卡尚未结清的罚款。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "user_card": {
+            "type": "string",
+            "description": "Student library card number."
+          },
+          "include_paid": {
+            "type": "boolean",
+            "description": "Also list fines that were already paid."
+          }
+        },
+        "required": [
+          "user_card"
+        ]
+      }
+    },
+    {
+      "name": "renew_library_loan",
+      "description_en": "Renews an active library loan by a number of days.",
+      "description_zh": "将一条在借的图书记录续借若干天。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "loan_id": {
+            "type": "string",
+            "description": "Library loan identifier."
+          },
+          "extra_days": {
+            "type": "integer",
+            "description": "Number of days to extend the loan."
+          }
+        },
+        "required": [
+          "loan_id",
+          "extra_days"
+        ]
+      }
+    },
+    {
+      "name": "update_canteen_menu",
+      "description_en": "Updates the published canteen menu for a given date.",
+      "description_zh": "更新指定日期已发布的食堂菜单。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "description": "Menu date in YYYY-MM-DD format."
+          },
+          "meal_id": {
+            "type": "string",
+            "description": "Meal slot identifier, e.g. LUNCH-A."
+          },
+          "vegetarian": {
+            "type": "boolean",
+            "description": "Whether the updated dish is vegetarian."
+          }
+        },
+        "required": [
+          "date",
+          "meal_id"
+        ]
+      }
+    },
+    {
+      "name": "cancel_canteen_order",
+      "description_en": "Cancels a placed canteen meal order.",
+      "description_zh": "取消一条已下的食堂订餐。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Canteen order identifier."
+          },
+          "reason": {
+            "type": "string",
+            "description": "Short reason for the cancellation."
+          }
+        },
+        "required": [
+          "order_id"
+        ]
+      }
+    },
+    {
+      "name": "schedule_centrifuge_session",
+      "description_en": "Schedules a centrifuge session in the school lab.",
+      "description_zh": "预约一次实验室离心机使用时段。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "centrifuge_id": {
+            "type": "string",
+            "description": "Centrifuge identifier, e.g. CF-2."
+          },
+          "date": {
+            "type": "string",
+            "description": "Session date in YYYY-MM-DD format."
+          },
+          "duration_min": {
+            "type": "integer",
+            "description": "Session duration in minutes."
+          },
+          "speed_rpm": {
+            "type": "integer",
+            "description": "Requested rotor speed in revolutions per minute."
+          }
+        },
+        "required": [
+          "centrifuge_id",
+          "date",
+          "duration_min"
+        ]
+      }
+    },
+    {
+      "name": "record_gas_cylinder_level",
+      "description_en": "Records the remaining level of a lab gas cylinder.",
+      "description_zh": "登记实验室气瓶的剩余量。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "gas_id": {
+            "type": "string",
+            "description": "Gas cylinder identifier, e.g. N2-04."
+          },
+          "level_pct": {
+            "type": "number",
+            "description": "Remaining fill level in percent."
+          },
+          "cabinet": {
+            "type": "string",
+            "description": "Storage cabinet code."
+          }
+        },
+        "required": [
+          "gas_id",
+          "level_pct"
+        ]
+      }
+    },
+    {
+      "name": "book_laser_cutter",
+      "description_en": "Books the lab laser cutter for a time slot.",
+      "description_zh": "预约实验室激光切割机的使用时段。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "cutter_id": {
+            "type": "string",
+            "description": "Laser cutter identifier, e.g. LC-1."
+          },
+          "date": {
+            "type": "string",
+            "description": "Booking date in YYYY-MM-DD format."
+          },
+          "duration_min": {
+            "type": "integer",
+            "description": "Booking duration in minutes."
+          },
+          "material": {
+            "type": "string",
+            "description": "Workpiece material, e.g. plywood."
+          }
+        },
+        "required": [
+          "cutter_id",
+          "date",
+          "duration_min"
+        ]
+      }
+    },
+    {
+      "name": "upload_experiment_video",
+      "description_en": "Uploads a recorded experiment video to a lab session record.",
+      "description_zh": "把录制的实验视频上传到某次实验记录。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Lab session identifier."
+          },
+          "video_path": {
+            "type": "string",
+            "description": "Local path of the video file."
+          },
+          "duration_s": {
+            "type": "integer",
+            "description": "Video duration in seconds."
+          }
+        },
+        "required": [
+          "session_id",
+          "video_path"
+        ]
+      }
+    },
+    {
+      "name": "log_equipment_fault",
+      "description_en": "Logs a fault report for a lab device.",
+      "description_zh": "为实验设备登记一条故障报告。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string",
+            "description": "Device identifier, e.g. PH-METER-3."
+          },
+          "fault_code": {
+            "type": "string",
+            "description": "Short fault code from the device manual."
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "Reported fault severity."
+          }
+        },
+        "required": [
+          "device_id",
+          "fault_code"
+        ]
+      }
+    },
+    {
+      "name": "request_lab_safety_training",
+      "description_en": "Requests a lab safety training slot for a student.",
+      "description_zh": "为学生申请一个实验室安全培训名额。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "training_id": {
+            "type": "string",
+            "description": "Training course identifier, e.g. SAFE-BASIC."
+          },
+          "student_id": {
+            "type": "string",
+            "description": "Student identifier."
+          },
+          "date": {
+            "type": "string",
+            "description": "Preferred training date in YYYY-MM-DD format."
+          }
+        },
+        "required": [
+          "training_id",
+          "student_id"
+        ]
+      }
+    }
+  ]
+}

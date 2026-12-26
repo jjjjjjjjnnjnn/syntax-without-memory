@@ -1,0 +1,747 @@
+{
+  "schema": "jufo.v6.cpu_baselines.sl2_vs_hash_chain/2",
+  "hardware_note": "CPU-only pure Python stdlib",
+  "python_version": "3.12.8",
+  "platform": "Windows",
+  "machine": "AMD64",
+  "modulus_p": "2305843009213693951",
+  "n_pages": 4096,
+  "page_seed_bytes": 32,
+  "rollback_depths": [
+    8,
+    64,
+    512,
+    4096
+  ],
+  "fifo_evict_counts": [
+    1,
+    8,
+    64
+  ],
+  "warmup": 5,
+  "repeats": 25,
+  "single_op_batch_for_timer_resolution": 5000,
+  "seed": 20261220,
+  "security_margin": {
+    "sl2_field": "F_{2^61-1}",
+    "sl2_group_order_exact": "12259964326927110850916040267783482998715914272532070400",
+    "sl2_group_order_log2": 183.0,
+    "sl2_group_order_approx_log2": 183,
+    "sl2_generic_birthday_bound_bits": 91.5,
+    "hmac_sha256_digest_bits": 256,
+    "hmac_sha256_generic_collision_bound_bits": 128,
+    "blake2b_256_keyed_digest_bits": 256,
+    "blake2b_256_keyed_generic_collision_bound_bits": 128,
+    "session_key_bytes": 41,
+    "sl2_generator_derivation": "HMAC-SHA256(key=session_key, msg=domain_sep || page_seed) -> unipotent pair (u, v) in SL_2(F_{2^61-1})",
+    "hash_chain_keying": "All hash-chain baselines are keyed with the same session_key (HMAC-SHA256 and BLAKE2b-256 keyed MAC mode, 32 B digest)",
+    "note": "p(p^2 - 1) ~= 2^183 gives SL_2(F_{2^61-1}) a ~91.5-bit generic birthday bound, compared to 256-bit digest / 128-bit generic collision bound for keyed HMAC-SHA256 and keyed BLAKE2b-256."
+  },
+  "state_memory_bytes": {
+    "sl2_running_state_bytes": 32,
+    "sl2_prefix_checkpoint_stack_bytes": 0,
+    "sl2_optional_per_page_gen_headers_bytes": 131072,
+    "hmac_sha256_running_state_bytes": 32,
+    "hmac_sha256_checkpoint_stack_bytes": 131104,
+    "blake2b_256_keyed_running_state_bytes": 32,
+    "blake2b_256_keyed_checkpoint_stack_bytes": 131104,
+    "blake2b_256_keyed_cumulative_running_state_bytes": 32,
+    "blake2b_256_keyed_cumulative_per_page_sidecar_bytes": 131072,
+    "blake2b_256_keyed_cumulative_extra_stack_bytes": 0,
+    "xor_64_running_state_bytes": 8,
+    "xor_256_running_state_bytes": 32,
+    "per_page_seed_bytes": 32
+  },
+  "append_update_full_n": {
+    "sl2_hmac_plus_mul": {
+      "median_us": 23322.6,
+      "p25_us": 16566.2,
+      "p75_us": 27658.6,
+      "iqr_us": 11092.4,
+      "min_us": 15161.5,
+      "max_us": 33002.8,
+      "median_ns": 23322600.0,
+      "batch_size": 1,
+      "median_per_page_us": 5.69399
+    },
+    "hmac_sha256_chain_append": {
+      "median_us": 11630.0,
+      "p25_us": 8564.2,
+      "p75_us": 16500.0,
+      "iqr_us": 7935.8,
+      "min_us": 7684.5,
+      "max_us": 19186.2,
+      "median_ns": 11630000.0,
+      "batch_size": 1,
+      "median_per_page_us": 2.83936
+    },
+    "blake2b_256_keyed_chain_append": {
+      "median_us": 3758.2,
+      "p25_us": 3156.3,
+      "p75_us": 4844.2,
+      "iqr_us": 1687.9,
+      "min_us": 2549.0,
+      "max_us": 6143.3,
+      "median_ns": 3758200.0,
+      "batch_size": 1,
+      "median_per_page_us": 0.91753
+    },
+    "blake2b_256_keyed_cumulative_sidecar_append": {
+      "median_us": 4349.6,
+      "p25_us": 3051.4,
+      "p75_us": 4620.8,
+      "iqr_us": 1569.4,
+      "min_us": 2584.7,
+      "max_us": 5716.9,
+      "median_ns": 4349600.0,
+      "batch_size": 1,
+      "median_per_page_us": 1.06191
+    }
+  },
+  "sl2_microbenchmark_omits_hmac": {
+    "note": "ISOLATED MICROBENCHMARK ONLY: omits per-page HMAC-SHA256 generator derivation. Do NOT compare directly against full keyed hash-chain append timings in append_update_full_n.",
+    "sl2_mul_only_precomputed_gen": {
+      "median_us": 4301.1,
+      "p25_us": 3527.1,
+      "p75_us": 5934.1,
+      "iqr_us": 2407.0,
+      "min_us": 3072.3,
+      "max_us": 7931.0,
+      "median_ns": 4301100.0,
+      "batch_size": 1,
+      "median_per_page_us": 1.05007
+    }
+  },
+  "single_page_rollback": {
+    "rollback_depth_k": 1,
+    "remaining_prefix_len_N_minus_k": 4095,
+    "timings": {
+      "sl2_single_page_inv_stored_gen_header_O1": {
+        "median_us": 0.9002,
+        "p25_us": 0.8091,
+        "p75_us": 1.5368,
+        "iqr_us": 0.7277,
+        "min_us": 0.6749,
+        "max_us": 2.1229,
+        "median_ns": 900.2,
+        "batch_size": 2000
+      },
+      "sl2_single_page_inv_recompute_hmac_O1": {
+        "median_us": 4.1338,
+        "p25_us": 3.8434,
+        "p75_us": 8.26,
+        "iqr_us": 4.4166,
+        "min_us": 3.068,
+        "max_us": 10.6748,
+        "median_ns": 4133.8,
+        "batch_size": 500
+      },
+      "hmac_sha256_single_page_checkpoint_O1": {
+        "median_us": 0.0372,
+        "p25_us": 0.0271,
+        "p75_us": 0.0569,
+        "iqr_us": 0.0298,
+        "min_us": 0.0209,
+        "max_us": 0.0727,
+        "median_ns": 37.18,
+        "batch_size": 5000
+      },
+      "blake2b_keyed_single_page_checkpoint_O1": {
+        "median_us": 0.0358,
+        "p25_us": 0.0264,
+        "p75_us": 0.053,
+        "iqr_us": 0.0266,
+        "min_us": 0.0201,
+        "max_us": 0.07,
+        "median_ns": 35.82,
+        "batch_size": 5000
+      },
+      "blake2b_keyed_cumulative_sidecar_O1": {
+        "median_us": 0.0778,
+        "p25_us": 0.0674,
+        "p75_us": 0.1299,
+        "iqr_us": 0.0625,
+        "min_us": 0.0501,
+        "max_us": 0.1693,
+        "median_ns": 77.8,
+        "batch_size": 5000
+      },
+      "hmac_sha256_single_page_stackfree_rescan_O_N": {
+        "median_us": 11407.3,
+        "p25_us": 8641.1,
+        "p75_us": 18820.5,
+        "iqr_us": 10179.4,
+        "min_us": 8156.5,
+        "max_us": 24979.7,
+        "median_ns": 11407300.0,
+        "batch_size": 1
+      },
+      "blake2b_keyed_single_page_stackfree_rescan_O_N": {
+        "median_us": 3771.3,
+        "p25_us": 2997.1,
+        "p75_us": 4896.4,
+        "iqr_us": 1899.3,
+        "min_us": 2721.0,
+        "max_us": 6900.2,
+        "median_ns": 3771300.0,
+        "batch_size": 1
+      }
+    }
+  },
+  "tail_k_rollback": {
+    "8": {
+      "rollback_depth_k": 8,
+      "remaining_prefix_len_N_minus_k": 4088,
+      "timings": {
+        "sl2_tail_inv_stored_gen_headers_Ok": {
+          "median_us": 8.88,
+          "p25_us": 7.444,
+          "p75_us": 13.2,
+          "iqr_us": 5.756,
+          "min_us": 7.084,
+          "max_us": 17.542,
+          "median_ns": 8880.0,
+          "batch_size": 50
+        },
+        "sl2_tail_inv_recompute_hmac_Ok": {
+          "median_us": 42.83,
+          "p25_us": 35.96,
+          "p75_us": 76.02,
+          "iqr_us": 40.06,
+          "min_us": 29.22,
+          "max_us": 108.82,
+          "median_ns": 42830.0,
+          "batch_size": 10
+        },
+        "hmac_sha256_checkpoint_stack_O1": {
+          "median_us": 0.0235,
+          "p25_us": 0.0203,
+          "p75_us": 0.0378,
+          "iqr_us": 0.0175,
+          "min_us": 0.0151,
+          "max_us": 0.0725,
+          "median_ns": 23.52,
+          "batch_size": 5000
+        },
+        "hmac_sha256_stackfree_rescan_O_N_minus_k": {
+          "median_us": 12458.5,
+          "p25_us": 9359.7,
+          "p75_us": 15202.2,
+          "iqr_us": 5842.5,
+          "min_us": 8182.0,
+          "max_us": 18337.8,
+          "median_ns": 12458500.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_checkpoint_stack_O1": {
+          "median_us": 0.0237,
+          "p25_us": 0.0193,
+          "p75_us": 0.034,
+          "iqr_us": 0.0147,
+          "min_us": 0.0155,
+          "max_us": 0.0465,
+          "median_ns": 23.72,
+          "batch_size": 5000
+        },
+        "blake2b_keyed_stackfree_rescan_O_N_minus_k": {
+          "median_us": 4285.2,
+          "p25_us": 3516.3,
+          "p75_us": 4541.9,
+          "iqr_us": 1025.6,
+          "min_us": 3040.4,
+          "max_us": 5556.4,
+          "median_ns": 4285200.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_cumulative_sidecar_O1": {
+          "median_us": 0.1068,
+          "p25_us": 0.0643,
+          "p75_us": 0.1141,
+          "iqr_us": 0.0498,
+          "min_us": 0.055,
+          "max_us": 0.1438,
+          "median_ns": 106.84,
+          "batch_size": 5000
+        }
+      }
+    },
+    "64": {
+      "rollback_depth_k": 64,
+      "remaining_prefix_len_N_minus_k": 4032,
+      "timings": {
+        "sl2_tail_inv_stored_gen_headers_Ok": {
+          "median_us": 107.01,
+          "p25_us": 76.57,
+          "p75_us": 125.11,
+          "iqr_us": 48.54,
+          "min_us": 48.87,
+          "max_us": 157.0,
+          "median_ns": 107010.0,
+          "batch_size": 10
+        },
+        "sl2_tail_inv_recompute_hmac_Ok": {
+          "median_us": 523.0,
+          "p25_us": 369.7,
+          "p75_us": 632.2,
+          "iqr_us": 262.5,
+          "min_us": 247.6,
+          "max_us": 800.6,
+          "median_ns": 523000.0,
+          "batch_size": 1
+        },
+        "hmac_sha256_checkpoint_stack_O1": {
+          "median_us": 0.0278,
+          "p25_us": 0.0201,
+          "p75_us": 0.0338,
+          "iqr_us": 0.0137,
+          "min_us": 0.0169,
+          "max_us": 0.0443,
+          "median_ns": 27.78,
+          "batch_size": 5000
+        },
+        "hmac_sha256_stackfree_rescan_O_N_minus_k": {
+          "median_us": 15133.5,
+          "p25_us": 12024.0,
+          "p75_us": 18493.0,
+          "iqr_us": 6469.0,
+          "min_us": 8340.0,
+          "max_us": 23819.8,
+          "median_ns": 15133500.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_checkpoint_stack_O1": {
+          "median_us": 0.0354,
+          "p25_us": 0.0189,
+          "p75_us": 0.0413,
+          "iqr_us": 0.0224,
+          "min_us": 0.0159,
+          "max_us": 0.0638,
+          "median_ns": 35.36,
+          "batch_size": 5000
+        },
+        "blake2b_keyed_stackfree_rescan_O_N_minus_k": {
+          "median_us": 4897.5,
+          "p25_us": 3734.3,
+          "p75_us": 5377.7,
+          "iqr_us": 1643.4,
+          "min_us": 2791.7,
+          "max_us": 7141.8,
+          "median_ns": 4897500.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_cumulative_sidecar_O1": {
+          "median_us": 0.1021,
+          "p25_us": 0.0722,
+          "p75_us": 0.1315,
+          "iqr_us": 0.0593,
+          "min_us": 0.0546,
+          "max_us": 0.197,
+          "median_ns": 102.1,
+          "batch_size": 5000
+        }
+      }
+    },
+    "512": {
+      "rollback_depth_k": 512,
+      "remaining_prefix_len_N_minus_k": 3584,
+      "timings": {
+        "sl2_tail_inv_stored_gen_headers_Ok": {
+          "median_us": 649.8,
+          "p25_us": 531.3,
+          "p75_us": 884.4,
+          "iqr_us": 353.1,
+          "min_us": 454.1,
+          "max_us": 1105.3,
+          "median_ns": 649800.0,
+          "batch_size": 1
+        },
+        "sl2_tail_inv_recompute_hmac_Ok": {
+          "median_us": 2543.3,
+          "p25_us": 2184.2,
+          "p75_us": 3702.8,
+          "iqr_us": 1518.6,
+          "min_us": 1953.7,
+          "max_us": 4921.7,
+          "median_ns": 2543300.0,
+          "batch_size": 1
+        },
+        "hmac_sha256_checkpoint_stack_O1": {
+          "median_us": 0.0211,
+          "p25_us": 0.0187,
+          "p75_us": 0.0348,
+          "iqr_us": 0.0162,
+          "min_us": 0.0148,
+          "max_us": 0.0596,
+          "median_ns": 21.1,
+          "batch_size": 5000
+        },
+        "hmac_sha256_stackfree_rescan_O_N_minus_k": {
+          "median_us": 9239.8,
+          "p25_us": 7987.1,
+          "p75_us": 11853.2,
+          "iqr_us": 3866.1,
+          "min_us": 7511.2,
+          "max_us": 21678.2,
+          "median_ns": 9239800.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_checkpoint_stack_O1": {
+          "median_us": 0.02,
+          "p25_us": 0.0188,
+          "p75_us": 0.0294,
+          "iqr_us": 0.0106,
+          "min_us": 0.017,
+          "max_us": 0.0667,
+          "median_ns": 20.02,
+          "batch_size": 5000
+        },
+        "blake2b_keyed_stackfree_rescan_O_N_minus_k": {
+          "median_us": 3001.6,
+          "p25_us": 2793.5,
+          "p75_us": 3823.4,
+          "iqr_us": 1029.9,
+          "min_us": 2502.8,
+          "max_us": 4566.7,
+          "median_ns": 3001600.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_cumulative_sidecar_O1": {
+          "median_us": 0.0635,
+          "p25_us": 0.058,
+          "p75_us": 0.0693,
+          "iqr_us": 0.0113,
+          "min_us": 0.0421,
+          "max_us": 0.1652,
+          "median_ns": 63.5,
+          "batch_size": 5000
+        }
+      }
+    },
+    "4096": {
+      "rollback_depth_k": 4096,
+      "remaining_prefix_len_N_minus_k": 0,
+      "timings": {
+        "sl2_tail_inv_stored_gen_headers_Ok": {
+          "median_us": 4556.7,
+          "p25_us": 4113.3,
+          "p75_us": 6800.1,
+          "iqr_us": 2686.8,
+          "min_us": 3866.5,
+          "max_us": 9752.5,
+          "median_ns": 4556700.0,
+          "batch_size": 1
+        },
+        "sl2_tail_inv_recompute_hmac_Ok": {
+          "median_us": 20557.6,
+          "p25_us": 17407.2,
+          "p75_us": 25786.9,
+          "iqr_us": 8379.7,
+          "min_us": 16646.1,
+          "max_us": 48671.5,
+          "median_ns": 20557600.0,
+          "batch_size": 1
+        },
+        "hmac_sha256_checkpoint_stack_O1": {
+          "median_us": 0.0235,
+          "p25_us": 0.0179,
+          "p75_us": 0.0336,
+          "iqr_us": 0.0156,
+          "min_us": 0.0147,
+          "max_us": 0.0462,
+          "median_ns": 23.52,
+          "batch_size": 5000
+        },
+        "hmac_sha256_stackfree_rescan_O_N_minus_k": {
+          "median_us": 2.3498,
+          "p25_us": 2.1452,
+          "p75_us": 4.3186,
+          "iqr_us": 2.1734,
+          "min_us": 1.8254,
+          "max_us": 5.8774,
+          "median_ns": 2349.8,
+          "batch_size": 500
+        },
+        "blake2b_keyed_checkpoint_stack_O1": {
+          "median_us": 0.0197,
+          "p25_us": 0.0181,
+          "p75_us": 0.0334,
+          "iqr_us": 0.0153,
+          "min_us": 0.0136,
+          "max_us": 0.0453,
+          "median_ns": 19.66,
+          "batch_size": 5000
+        },
+        "blake2b_keyed_stackfree_rescan_O_N_minus_k": {
+          "median_us": 0.9744,
+          "p25_us": 0.8682,
+          "p75_us": 1.2956,
+          "iqr_us": 0.4274,
+          "min_us": 0.664,
+          "max_us": 2.0072,
+          "median_ns": 974.4,
+          "batch_size": 500
+        },
+        "blake2b_keyed_cumulative_sidecar_O1": {
+          "median_us": 0.0446,
+          "p25_us": 0.0419,
+          "p75_us": 0.0766,
+          "iqr_us": 0.0347,
+          "min_us": 0.0322,
+          "max_us": 0.1105,
+          "median_ns": 44.64,
+          "batch_size": 5000
+        }
+      }
+    }
+  },
+  "fifo_front_pop": {
+    "1": {
+      "evict_count_m": 1,
+      "remaining_window_len_N_minus_m": 4095,
+      "timings": {
+        "sl2_fifo_pop_left_inv_stored_gen_Om": {
+          "median_us": 0.9171,
+          "p25_us": 0.8691,
+          "p75_us": 1.2325,
+          "iqr_us": 0.3633,
+          "min_us": 0.8208,
+          "max_us": 1.7488,
+          "median_ns": 917.1,
+          "batch_size": 2000
+        },
+        "sl2_fifo_pop_left_inv_recompute_hmac_Om": {
+          "median_us": 4.2254,
+          "p25_us": 4.0634,
+          "p75_us": 5.1788,
+          "iqr_us": 1.1154,
+          "min_us": 3.676,
+          "max_us": 9.7424,
+          "median_ns": 4225.4,
+          "batch_size": 500
+        },
+        "hmac_sha256_recompute_remaining_O_N_minus_m": {
+          "median_us": 9426.4,
+          "p25_us": 8761.8,
+          "p75_us": 12426.6,
+          "iqr_us": 3664.8,
+          "min_us": 8119.6,
+          "max_us": 16785.7,
+          "median_ns": 9426400.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_recompute_remaining_O_N_minus_m": {
+          "median_us": 3349.4,
+          "p25_us": 3172.8,
+          "p75_us": 3807.7,
+          "iqr_us": 634.9,
+          "min_us": 2668.3,
+          "max_us": 6037.5,
+          "median_ns": 3349400.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_cumulative_sidecar_recompute_O_N_minus_m": {
+          "median_us": 3324.5,
+          "p25_us": 3155.2,
+          "p75_us": 4192.8,
+          "iqr_us": 1037.6,
+          "min_us": 2908.4,
+          "max_us": 6002.9,
+          "median_ns": 3324500.0,
+          "batch_size": 1
+        }
+      }
+    },
+    "8": {
+      "evict_count_m": 8,
+      "remaining_window_len_N_minus_m": 4088,
+      "timings": {
+        "sl2_fifo_pop_left_inv_stored_gen_Om": {
+          "median_us": 10.033,
+          "p25_us": 6.99,
+          "p75_us": 13.35,
+          "iqr_us": 6.36,
+          "min_us": 6.4175,
+          "max_us": 15.27,
+          "median_ns": 10033.0,
+          "batch_size": 200
+        },
+        "sl2_fifo_pop_left_inv_recompute_hmac_Om": {
+          "median_us": 48.52,
+          "p25_us": 35.694,
+          "p75_us": 65.91,
+          "iqr_us": 30.216,
+          "min_us": 29.844,
+          "max_us": 76.174,
+          "median_ns": 48520.0,
+          "batch_size": 50
+        },
+        "hmac_sha256_recompute_remaining_O_N_minus_m": {
+          "median_us": 13697.2,
+          "p25_us": 11056.6,
+          "p75_us": 16731.2,
+          "iqr_us": 5674.6,
+          "min_us": 8950.6,
+          "max_us": 19034.8,
+          "median_ns": 13697200.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_recompute_remaining_O_N_minus_m": {
+          "median_us": 4350.9,
+          "p25_us": 3752.6,
+          "p75_us": 4720.9,
+          "iqr_us": 968.3,
+          "min_us": 2955.3,
+          "max_us": 5445.5,
+          "median_ns": 4350900.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_cumulative_sidecar_recompute_O_N_minus_m": {
+          "median_us": 4030.0,
+          "p25_us": 3541.2,
+          "p75_us": 4892.9,
+          "iqr_us": 1351.7,
+          "min_us": 3182.1,
+          "max_us": 7028.6,
+          "median_ns": 4030000.0,
+          "batch_size": 1
+        }
+      }
+    },
+    "64": {
+      "evict_count_m": 64,
+      "remaining_window_len_N_minus_m": 4032,
+      "timings": {
+        "sl2_fifo_pop_left_inv_stored_gen_Om": {
+          "median_us": 61.084,
+          "p25_us": 59.608,
+          "p75_us": 110.056,
+          "iqr_us": 50.448,
+          "min_us": 45.472,
+          "max_us": 168.884,
+          "median_ns": 61084.0,
+          "batch_size": 25
+        },
+        "sl2_fifo_pop_left_inv_recompute_hmac_Om": {
+          "median_us": 357.96,
+          "p25_us": 301.72,
+          "p75_us": 515.28,
+          "iqr_us": 213.56,
+          "min_us": 210.18,
+          "max_us": 612.56,
+          "median_ns": 357960.0,
+          "batch_size": 5
+        },
+        "hmac_sha256_recompute_remaining_O_N_minus_m": {
+          "median_us": 9701.7,
+          "p25_us": 9081.1,
+          "p75_us": 11838.3,
+          "iqr_us": 2757.2,
+          "min_us": 8262.2,
+          "max_us": 16861.2,
+          "median_ns": 9701700.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_recompute_remaining_O_N_minus_m": {
+          "median_us": 3852.9,
+          "p25_us": 3088.6,
+          "p75_us": 4843.6,
+          "iqr_us": 1755.0,
+          "min_us": 2611.1,
+          "max_us": 5869.9,
+          "median_ns": 3852900.0,
+          "batch_size": 1
+        },
+        "blake2b_keyed_cumulative_sidecar_recompute_O_N_minus_m": {
+          "median_us": 3795.3,
+          "p25_us": 3366.8,
+          "p75_us": 4522.5,
+          "iqr_us": 1155.7,
+          "min_us": 2707.4,
+          "max_us": 6257.2,
+          "median_ns": 3795300.0,
+          "batch_size": 1
+        }
+      }
+    }
+  },
+  "order_swap_detection": {
+    "total_trials": 1000,
+    "adjacent_trials": 500,
+    "random_non_equal_trials": 500,
+    "sequence_len_pages": 64,
+    "seed": 20261220,
+    "schemes": {
+      "sl2": {
+        "detected_adjacent": 500,
+        "detected_random": 500,
+        "detected_total": 1000,
+        "detection_rate": 1.0
+      },
+      "hmac_sha256": {
+        "detected_adjacent": 500,
+        "detected_random": 500,
+        "detected_total": 1000,
+        "detection_rate": 1.0
+      },
+      "blake2b_256_keyed": {
+        "detected_adjacent": 500,
+        "detected_random": 500,
+        "detected_total": 1000,
+        "detection_rate": 1.0
+      },
+      "blake2b_256_keyed_cumulative": {
+        "detected_adjacent": 500,
+        "detected_random": 500,
+        "detected_total": 1000,
+        "detection_rate": 1.0
+      },
+      "xor_64": {
+        "detected_adjacent": 0,
+        "detected_random": 0,
+        "detected_total": 0,
+        "detection_rate": 0.0
+      },
+      "xor_256": {
+        "detected_adjacent": 0,
+        "detected_random": 0,
+        "detected_total": 0,
+        "detection_rate": 0.0
+      }
+    }
+  },
+  "complexity_notes": {
+    "sl2_single_page_suffix_inv": "O(1) stack-free via exact right-inverse S * G_{N-1}^{-1} mod (2^61-1)",
+    "sl2_tail_k_suffix_inv": "O(k) sequential right-inverse without prefix checkpoint stack (optional 32 B/page generator header avoids HMAC recomputation)",
+    "blake2b_keyed_cumulative_sidecar": "Same 32 B/page sidecar memory (131,072 B for N=4096), 0 B extra stack, O(1) suffix rollback for ALL k (returns fixed genesis constant at k=N); still requires O(N - m) full recomputation under FIFO front-popping",
+    "hash_checkpoint_stack": "O(1) suffix rollback requiring (N+1)*32 = 131,104 B checkpoint stack for N=4096; cannot accelerate FIFO front-popping (O(N - m) recomputation)",
+    "hash_stackfree_rescan": "O(N - k) suffix rescan from genesis requiring only 32 B state; reaches 0 hash ops at k=N",
+    "sl2_fifo_front_pop": "O(m) algebraic left-inverse G_{m-1}^{-1} ... G_0^{-1} * S independent of window size N (O(1) stack-free for single oldest-page eviction m=1)",
+    "hash_chain_fifo_front_pop": "O(N - m) full recomputation from fresh genesis for any flat linear hash chain (a balanced Merkle/segment tree would instead achieve O(log N) updates with ~2N nodes)"
+  },
+  "selftest": {
+    "passed": true,
+    "key_length_valid_for_blake2b": true,
+    "modulus_p_verified": true,
+    "sl2_group_order_approx_log2_183": true,
+    "lean_noncomm_witness_match": true,
+    "all_page_dets_one": true,
+    "sl2_pack_unpack_roundtrip": true,
+    "all_schemes_key_sensitive": true,
+    "single_page_rollback_exact_all_n": true,
+    "tail_rollback_depths_exact": [
+      1,
+      8,
+      64,
+      512,
+      4096
+    ],
+    "cumulative_blake2b_rollback_exact_all_k": true,
+    "fifo_front_pop_exact_counts": [
+      1,
+      8,
+      64
+    ],
+    "fifo_left_vs_right_noncomm_verified": true,
+    "order_swap_rates_verified": true
+  }
+}

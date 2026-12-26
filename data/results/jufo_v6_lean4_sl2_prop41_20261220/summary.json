@@ -1,0 +1,102 @@
+{
+  "schema": "jufo.v6.lean4.sl2_prop41/1",
+  "lean_version": "4.36.0",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "package_dir": "formal/jufo_v6_sl2_prop41",
+  "namespace": "JufoV6.SL2Prop41",
+  "modulus_p": "2305843009213693951",
+  "theorem_count": 12,
+  "theorems": [
+    "evaluate_call_exhaustive_disjoint",
+    "three_way_batch_conservation",
+    "l3_exec_le_y_struct_exec_batch",
+    "zero_false_abstain_preserves_all_gold",
+    "sl2_mul_det_one",
+    "sl2_adj_det_one",
+    "sl2_mul_adj_right",
+    "sl2_adj_mul_left",
+    "sl2_rollback_exact_zero_drift",
+    "sl2_mul_assoc",
+    "sl2_noncommutative_witness",
+    "xor_commutative_blind_to_swap"
+  ],
+  "exported_theorems": [
+    "JufoV6.SL2Prop41.evaluate_call_exhaustive_disjoint",
+    "JufoV6.SL2Prop41.three_way_batch_conservation",
+    "JufoV6.SL2Prop41.l3_exec_le_y_struct_exec_batch",
+    "JufoV6.SL2Prop41.zero_false_abstain_preserves_all_gold",
+    "JufoV6.SL2Prop41.sl2_mul_det_one",
+    "JufoV6.SL2Prop41.sl2_adj_det_one",
+    "JufoV6.SL2Prop41.sl2_mul_adj_right",
+    "JufoV6.SL2Prop41.sl2_adj_mul_left",
+    "JufoV6.SL2Prop41.sl2_rollback_exact_zero_drift",
+    "JufoV6.SL2Prop41.sl2_mul_assoc",
+    "JufoV6.SL2Prop41.sl2_noncommutative_witness",
+    "JufoV6.SL2Prop41.xor_commutative_blind_to_swap"
+  ],
+  "sorry_count": 0,
+  "axioms_ok": true,
+  "axioms_used": {
+    "evaluate_call_exhaustive_disjoint": [],
+    "three_way_batch_conservation": [
+      "propext",
+      "Quot.sound"
+    ],
+    "l3_exec_le_y_struct_exec_batch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "zero_false_abstain_preserves_all_gold": [
+      "propext"
+    ],
+    "sl2_mul_det_one": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_adj_det_one": [
+      "propext"
+    ],
+    "sl2_mul_adj_right": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_adj_mul_left": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_rollback_exact_zero_drift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_mul_assoc": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sl2_noncommutative_witness": [
+      "propext",
+      "Quot.sound"
+    ],
+    "xor_commutative_blind_to_swap": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "axioms_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "zero_external_mathlib_imports": true,
+  "pure_init_only": true,
+  "warning_count": 0,
+  "build_exit_code": 0,
+  "verify_exit_code": 0,
+  "files_sha256": {
+    "formal/jufo_v6_sl2_prop41/JufoV6SL2Prop41.lean": "760c3ccd4bdb22ada4a857219808e810f5d7e4db2dee2e2086ce94a088d03523",
+    "formal/jufo_v6_sl2_prop41/VerifyAxioms.lean": "9eabb2b5b87165eca44729ea7e9afd4ee1bed7c785c14bf3540680dc247e303e",
+    "formal/jufo_v6_sl2_prop41/manifest.json": "348ab57661d1d422d54fab8c5d6a63bd4ccd8c20a2d4a5f84bb31da236c221c5"
+  },
+  "verify_stdout_sha256": "6af8471efc4d2c5fcd772caa66ed492005150cc7ca6db242732f38beac284c38",
+  "scope_note": "Algebraic identities over Z/PZ hold for P = 2^61 - 1 without requiring primality in the kernel proof; Proposition 4.1 models the deterministic verdict logic of Algorithm 1 / ProvenanceGuardV8.evaluate_call."
+}

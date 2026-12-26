@@ -1,0 +1,79 @@
+{
+  "schema": "jufo.v88.kv_vopr_100k_dst/1",
+  "status": "pass_zero_faults",
+  "hardware": "CPU_ONLY",
+  "offline_cpu_only": true,
+  "strict_rfc8259_json": true,
+  "allow_nan": false,
+  "zero_local_paths_verified": true,
+  "dry_run": false,
+  "base_seed": 20261215,
+  "seeds_requested": 100000,
+  "seeds_executed": 100000,
+  "steps_per_seed": 8,
+  "block_size": 100,
+  "workers_used": 4,
+  "reused_modules": [
+    "src.kv.holonomy_custody_v87_sl2_spin4.KeyedSL2CustodyV87",
+    "src.kv.holonomy_custody_v87_sl2_spin4.Spin4HolonomyCustodyV87",
+    "src.kv.replay_ssm_v84.ReplaySSMBranchPool",
+    "src.kv.provenance_guard_v8.LinearGF2Syndrome"
+  ],
+  "sl2_modulus_p": "2305843009213693951",
+  "sl2_bytes_per_page": 32,
+  "spin4_bytes_per_page": 32,
+  "safety_faults": 0,
+  "safety_faults_ratio": "0/100000",
+  "fault_samples": [],
+  "sl2_det_violations": 0,
+  "max_sl2_int_residual": 0,
+  "max_spin4_rollback_err": 5.931357932335e-08,
+  "max_spin4_packed_rollback_err": 5.931357932335e-08,
+  "max_spin4_norm_err": 3.330669073875e-16,
+  "max_ssm_rollback_err": 0.0,
+  "benign_checks": 500000,
+  "benign_false_rejects": 0,
+  "benign_frr": 0.0,
+  "adversarial_checks": 300000,
+  "adversarial_caught": 300000,
+  "adversarial_catch_rate": 1.0,
+  "adversarial_breakdown": {
+    "order_swap": {
+      "checks": 100000,
+      "caught_sl2": 100000,
+      "caught_spin4": 100000,
+      "caught_abelian_gf2": 0,
+      "catch_rate_v87": 1.0,
+      "catch_rate_abelian_gf2": 0.0
+    },
+    "intra_page_tamper": {
+      "checks": 100000,
+      "caught_event_sl2": 100000,
+      "caught_event_spin4": 100000,
+      "caught_32b_sl2_hdr_bitflip": 100000,
+      "caught_replay_ssm_crc32_bitflip": 100000
+    },
+    "wrong_session_key": {
+      "checks": 100000,
+      "caught_sl2": 100000,
+      "caught_spin4": 100000
+    }
+  },
+  "operations_executed": {
+    "push_commit": 950192,
+    "fork": 100000,
+    "split": 100000,
+    "evict_source": 100000,
+    "speculative_rollback": 100000,
+    "order_swap": 100000,
+    "intra_page_tamper": 100000,
+    "wrong_session_key": 100000
+  },
+  "total_operations_executed": 1650192,
+  "all_gates_passed": true,
+  "ledger_path": "data/results/apex_omega_20261215_v88_cpu/kv_vopr_100k_dst/ledger.jsonl",
+  "ledger_rows": 1000,
+  "ledger_sha256": "A43227E84918A573FDF522144FB549C59E20DADA9ACAEFBF9C1384DE3A484E9D",
+  "wall_s_total": 128.9731,
+  "seeds_per_sec": 775.36
+}

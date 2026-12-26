@@ -1,0 +1,22 @@
+Syntax Without Memory — Jugend forscht 2026/2027 (ID 126724)
+Copyright 2026 Jiajun Rong
+
+This repository is distributed under the Apache License, Version 2.0 (see
+LICENSE) for all source code, scripts, tests, Rust sources, and Lean 4 formal
+proofs (`src/`, `scripts/`, `tests/`, `formal/`).
+
+Scholarly output under `paper/` (including the V6.5 PDF, LaTeX sources,
+figures, and German portal summary) is licensed under Creative Commons
+Attribution 4.0 International (CC BY 4.0); see LICENSE-CC-BY-4.0.txt.
+
+Compact measurement summary JSONs under `data/results/` are aggregate numeric
+ledgers produced from controlled evaluations (zero personal data, zero raw
+third-party model weights, zero proprietary corpora).
+
+Evaluated reference models (referenced only by name/metrics, not redistributed
+here): Qwen3.5-4B, Qwen3-4B (Alibaba Cloud, Apache-2.0), Hermes-3-Llama-3.2-3B
+(Nous Research / Meta Llama 3.2 Community License).
+
+Machine-checked formal proofs under `formal/jufo_v6_sl2_prop41/` use only pure
+Lean 4 `Init` (leanprover/lean4:v4.36.0, Apache-2.0); selected archival modules
+under `formal/lean4/` reference Mathlib (Apache-2.0).

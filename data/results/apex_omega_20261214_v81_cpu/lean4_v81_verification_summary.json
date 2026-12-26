@@ -1,0 +1,323 @@
+{
+  "schema": "jufo.lean4_apex_omega_v81_verification/1",
+  "status": "measured",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "lake_package": "jufo_formal",
+  "library": "ApexOmega.V81",
+  "theorem_count": 21,
+  "module_theorem_counts": {
+    "ApexOmega.V81.DecoupledContractionAndCayley": 10,
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR": 11
+  },
+  "allowed_foundational_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "modules": [
+    {
+      "path": "formal/lean4/ApexOmega/V81/DecoupledContractionAndCayley.lean",
+      "lean_rel_path": "ApexOmega/V81/DecoupledContractionAndCayley.lean",
+      "sha256": "b68bf987d2ff2dcf744bc64795db8ea396b0b3feb37bb0bdac82e8d8b6c88171",
+      "line_count": 604,
+      "theorems": [
+        "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_contraction",
+        "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_nine_tenths",
+        "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_depth_contraction",
+        "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_persistent_memory_separation_invariant",
+        "ApexOmega.V81.DecoupledContractionAndCayley.state_dependent_gate_contraction_counterexample",
+        "ApexOmega.V81.DecoupledContractionAndCayley.cayley_one_add_injective",
+        "ApexOmega.V81.DecoupledContractionAndCayley.cayley_minus_one_obstruction_inner",
+        "ApexOmega.V81.DecoupledContractionAndCayley.cayley_matrix_minus_one_obstruction",
+        "ApexOmega.V81.DecoupledContractionAndCayley.householder_reflection_properties",
+        "ApexOmega.V81.DecoupledContractionAndCayley.householder_matrix_reflection_properties"
+      ]
+    },
+    {
+      "path": "formal/lean4/ApexOmega/V81/FailLoudBudgetAndSmallCoreQR.lean",
+      "lean_rel_path": "ApexOmega/V81/FailLoudBudgetAndSmallCoreQR.lean",
+      "sha256": "060eaf296e92ecab1ea63e5f6fd0664b200aee6d207e94b21c84c06880888f8e",
+      "line_count": 494,
+      "theorems": [
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_int",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_capacity_eviction_int",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_real",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_nat",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_shortfall_nat",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.budget_exhaustion_threshold_iff",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.fail_loud_certified_pager_zero_silent_omissions",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_frob_norm_sq_invariant",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_core_svd_exact_parity",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_subspace_svd_optimality_parity",
+        "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.hybrid_drift_monitor_fp32_bypass_zero_drift"
+      ]
+    },
+    {
+      "path": "formal/lean4/ApexOmega/V81/VerifyV81Axioms.lean",
+      "lean_rel_path": "ApexOmega/V81/VerifyV81Axioms.lean",
+      "sha256": "05743580e4ad45b3fbee9b55ecfdd3c730798c8ad41e2b2b736a514793ccf14f",
+      "line_count": 42,
+      "theorems": []
+    }
+  ],
+  "exported_theorems": [
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_contraction",
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_nine_tenths",
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_depth_contraction",
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_persistent_memory_separation_invariant",
+    "ApexOmega.V81.DecoupledContractionAndCayley.state_dependent_gate_contraction_counterexample",
+    "ApexOmega.V81.DecoupledContractionAndCayley.cayley_one_add_injective",
+    "ApexOmega.V81.DecoupledContractionAndCayley.cayley_minus_one_obstruction_inner",
+    "ApexOmega.V81.DecoupledContractionAndCayley.cayley_matrix_minus_one_obstruction",
+    "ApexOmega.V81.DecoupledContractionAndCayley.householder_reflection_properties",
+    "ApexOmega.V81.DecoupledContractionAndCayley.householder_matrix_reflection_properties",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_int",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_capacity_eviction_int",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_real",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_nat",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_shortfall_nat",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.budget_exhaustion_threshold_iff",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.fail_loud_certified_pager_zero_silent_omissions",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_frob_norm_sq_invariant",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_core_svd_exact_parity",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_subspace_svd_optimality_parity",
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.hybrid_drift_monitor_fp32_bypass_zero_drift"
+  ],
+  "axioms_by_theorem": {
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_nine_tenths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_depth_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_persistent_memory_separation_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.state_dependent_gate_contraction_counterexample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.cayley_one_add_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.cayley_minus_one_obstruction_inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.cayley_matrix_minus_one_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.householder_reflection_properties": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.householder_matrix_reflection_properties": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_int": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_capacity_eviction_int": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_nat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_shortfall_nat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.budget_exhaustion_threshold_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.fail_loud_certified_pager_zero_silent_omissions": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_frob_norm_sq_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_core_svd_exact_parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_subspace_svd_optimality_parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.hybrid_drift_monitor_fp32_bypass_zero_drift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "axioms_verified": {
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_step_nine_tenths": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_refinement_depth_contraction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.decoupled_persistent_memory_separation_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.state_dependent_gate_contraction_counterexample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.cayley_one_add_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.cayley_minus_one_obstruction_inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.cayley_matrix_minus_one_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.householder_reflection_properties": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.DecoupledContractionAndCayley.householder_matrix_reflection_properties": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_int": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_capacity_eviction_int": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_eviction_lower_bound_nat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.nonrefusing_selector_shortfall_nat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.budget_exhaustion_threshold_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.fail_loud_certified_pager_zero_silent_omissions": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_frob_norm_sq_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_core_svd_exact_parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.two_thin_qr_subspace_svd_optimality_parity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ApexOmega.V81.FailLoudBudgetAndSmallCoreQR.hybrid_drift_monitor_fp32_bypass_zero_drift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "anticheat_scan": {
+    "ok": true,
+    "zero_sorry": true,
+    "zero_custom_axioms": true,
+    "zero_megatheorem": true,
+    "zero_deprecated_tropical": true,
+    "checked_tokens": [
+      "sorry",
+      "admit",
+      "axiom",
+      "opaque",
+      "unsafe",
+      "implemented_by",
+      "extern",
+      "native_decide",
+      "megatheorem",
+      "deprecated_Tropical"
+    ],
+    "files_scanned": [
+      "formal/lean4/ApexOmega/V81/DecoupledContractionAndCayley.lean",
+      "formal/lean4/ApexOmega/V81/FailLoudBudgetAndSmallCoreQR.lean",
+      "formal/lean4/ApexOmega/V81/VerifyV81Axioms.lean"
+    ]
+  },
+  "build_verification": {
+    "lake_build_ok": true,
+    "verify_axioms_ok": true,
+    "zero_sorry_warnings": true
+  }
+}

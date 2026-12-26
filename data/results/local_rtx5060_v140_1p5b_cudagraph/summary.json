@@ -1,0 +1,144 @@
+{
+  "schema": "jufo.v140.rtx5060_1p5b_w4a16_cudagraph_and_dynk/1",
+  "evidence_tier": "L-A_live_local_rtx5060",
+  "dry_run_cpu": false,
+  "base_checkpoint_sha256_pre": "FC2A7529938E6EC97950BBC9089BDAA21079BB6B0898C153982E75F0CD70881E",
+  "base_checkpoint_sha256_post": "FC2A7529938E6EC97950BBC9089BDAA21079BB6B0898C153982E75F0CD70881E",
+  "quant_compression_ratio": 3.5555,
+  "gen_tokens": 128,
+  "k_loops": 3,
+  "decode_benchmarks": {
+    "v138_static_kv_w4a16v2": {
+      "elapsed_s": 20.0819,
+      "tok_per_s": 6.37
+    },
+    "v140_indexed_w4a16v2_eager": {
+      "elapsed_s": 18.704,
+      "tok_per_s": 6.84,
+      "speedup_vs_v138_kv_x": 1.074
+    },
+    "v140_indexed_w4a16v2_cudagraph": {
+      "elapsed_s": 5.9228,
+      "tok_per_s": 21.61,
+      "speedup_vs_v138_kv_x": 3.391,
+      "speedup_vs_v139_g3_5p89_x": 3.669,
+      "greedy_match_vs_eager": true,
+      "graph_captured": true,
+      "capture_fallback_reason": null
+    }
+  },
+  "sl2_sidecar_tax": {
+    "status": "cuda_fused",
+    "bytes_per_page": 32,
+    "base_tpot_ms": 46.272,
+    "coupled_sl2_tpot_ms": 45.098,
+    "sl2_tpot_tax_ms": -1.174,
+    "sl2_tpot_tax_pct": -2.54,
+    "invariants_ok": true
+  },
+  "halting_pareto": [
+    {
+      "policy": "fixed_k1",
+      "kind": "fixed",
+      "threshold": 1,
+      "effective_mean_k": 1.0,
+      "enwik8_val_bpb": 1.773254,
+      "sciunit_answer_nll": 7.719502
+    },
+    {
+      "policy": "fixed_k2",
+      "kind": "fixed",
+      "threshold": 2,
+      "effective_mean_k": 2.0,
+      "enwik8_val_bpb": 1.476785,
+      "sciunit_answer_nll": 7.433714
+    },
+    {
+      "policy": "fixed_k3",
+      "kind": "fixed",
+      "threshold": 3,
+      "effective_mean_k": 3.0,
+      "enwik8_val_bpb": 1.464459,
+      "sciunit_answer_nll": 7.406684
+    },
+    {
+      "policy": "entropy_0.30",
+      "kind": "entropy",
+      "threshold": 0.3,
+      "effective_mean_k": 2.4375,
+      "enwik8_val_bpb": 1.482763,
+      "sciunit_answer_nll": 7.720356
+    },
+    {
+      "policy": "entropy_0.20",
+      "kind": "entropy",
+      "threshold": 0.2,
+      "effective_mean_k": 2.6094,
+      "enwik8_val_bpb": 1.486155,
+      "sciunit_answer_nll": 7.593453
+    },
+    {
+      "policy": "margin_0.45",
+      "kind": "margin",
+      "threshold": 0.45,
+      "effective_mean_k": 2.5781,
+      "enwik8_val_bpb": 1.48378,
+      "sciunit_answer_nll": 7.810868
+    },
+    {
+      "policy": "kl_stab_0.05",
+      "kind": "kl",
+      "threshold": 0.05,
+      "effective_mean_k": 2.9375,
+      "enwik8_val_bpb": 1.463519,
+      "sciunit_answer_nll": 7.406684
+    },
+    {
+      "policy": "kl_stab_0.02",
+      "kind": "kl",
+      "threshold": 0.02,
+      "effective_mean_k": 2.9688,
+      "enwik8_val_bpb": 1.464468,
+      "sciunit_answer_nll": 7.406684
+    }
+  ],
+  "vram_cap_mib": 6500.0,
+  "peak_alloc_mib": 2875.77,
+  "peak_resv_mib": 4112.0,
+  "within_vram_cap": true,
+  "nvidia_smi_pre": {
+    "available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "memory_used_mib": 409.0,
+    "memory_total_mib": 8151.0,
+    "utilization_gpu_pct": 0.0,
+    "compute_apps": [
+      {
+        "pid": 6228,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      }
+    ]
+  },
+  "nvidia_smi_post": {
+    "available": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "memory_used_mib": 1956.0,
+    "memory_total_mib": 8151.0,
+    "utilization_gpu_pct": 0.0,
+    "compute_apps": [
+      {
+        "pid": 6228,
+        "process_name": "[Insufficient Permissions]",
+        "used_memory_mib": 0.0
+      },
+      {
+        "pid": 2540,
+        "process_name": "<USER_HOME>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "used_memory_mib": 0.0
+      }
+    ]
+  },
+  "total_wall_s": 93.082,
+  "passed": true
+}
