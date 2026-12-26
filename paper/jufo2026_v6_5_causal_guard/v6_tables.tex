@@ -128,8 +128,8 @@ Permutationshärtung & \texttt{RTX~5060} & \vSixVEightSevenSEightTotalRows{} Z.\
 Replikation (selbe Z.) & \texttt{NVIDIA L4} & \vSixVEightSevenSEightTotalRows{} Z.\ (\vSixVEightSevenSEightCombinedK{} komb.) & \vSixVEightSevenStressSteps{} Schr.\ ($\det{=}1$) & \vSixVEightSevenSEightGfTwoPermK{} vs.\ \textbf{\vSixVEightSevenSEightSLTwoPermK{}}\newline(+\vSixVEightSevenSEightEvictSilentK{} Ev.) & \vSixVEightSevenSEightBenignFRRK{}\newline(\vSixVEightSevenSEightFRR{})\textsuperscript{d} & Res.\,\vSixVEightSevenRollbackRes{},\newline3-Wege OK \\
 \midrule
 \multicolumn{7}{@{}l@{}}{\textbf{(ii) Isolierte GPU-Kern-Mikrobenchmarks (\texttt{CUDAGraph}, keine End-to-End-LLM-TPOT-Messung):}} \\
-Opt.\ $\mathrm{Spin}(4)$ ($B_{\mathrm{batch}}{=}32$) & \texttt{RTX~5060} & \texttt{FP32} (\vSixSpinFourBytes\,B/S.), \vSixVEightSevenPeakVramMiB\,MiB\textsuperscript{a} & \vSixVEightSevenBThirtyTwoSeqUs\,$\mu$s/Seq.\newline(S.-16-Ø: \vSixVEightSevenBThirtyTwoPageSixteenUs) & \vSixVEightSevenSpeedupEagerCuda$\times$ vs.\ eig.\ Eager (\vSixVEightSevenEagerCudaRefUs\,$\mu$s)\textsuperscript{b} & --- & Hom.-Err.\newline$\vSixVEightSevenHomErrFpThreeTwo{}$ \\
-Opt.\ $\mathrm{Spin}(4)$ ($B_{\mathrm{batch}}{=}32$) & \texttt{NVIDIA L4} & \texttt{FP32} (\vSixSpinFourBytes\,B/S.), \vSixVEightEightLFourPeakVramMiB\,MiB & \vSixVEightEightLFourBThirtyTwoSeqUs\,$\mu$s/Seq.\newline(S.-16-Ø: \vSixVEightEightLFourBThirtyTwoPageSixteenUs) & \vSixVEightEightLFourSpeedupEagerCuda$\times$ vs.\ eig.\ Eager (\vSixVEightEightLFourEagerCudaRefUs\,$\mu$s)\textsuperscript{b} & --- & Cross-GPU\newline Repl.\ OK \\
+Arch.\ $\mathrm{Spin}(4)$ ($B_{\mathrm{batch}}{=}32$) & \texttt{RTX~5060} & \texttt{FP32} (\vSixSpinFourBytes\,B/S.), \vSixVEightSevenPeakVramMiB\,MiB\textsuperscript{a} & \vSixVEightSevenBThirtyTwoSeqUs\,$\mu$s/Seq.\newline(S.-16-Ø: \vSixVEightSevenBThirtyTwoPageSixteenUs) & \vSixVEightSevenSpeedupEagerCuda$\times$ vs.\ eig.\ Eager (\vSixVEightSevenEagerCudaRefUs\,$\mu$s)\textsuperscript{b} & --- & Hom.-Err.\newline$\vSixVEightSevenHomErrFpThreeTwo{}$ \\
+Arch.\ $\mathrm{Spin}(4)$ ($B_{\mathrm{batch}}{=}32$) & \texttt{NVIDIA L4} & \texttt{FP32} (\vSixSpinFourBytes\,B/S.), \vSixVEightEightLFourPeakVramMiB\,MiB & \vSixVEightEightLFourBThirtyTwoSeqUs\,$\mu$s/Seq.\newline(S.-16-Ø: \vSixVEightEightLFourBThirtyTwoPageSixteenUs) & \vSixVEightEightLFourSpeedupEagerCuda$\times$ vs.\ eig.\ Eager (\vSixVEightEightLFourEagerCudaRefUs\,$\mu$s)\textsuperscript{b} & --- & Cross-GPU\newline Repl.\ OK \\
 Fusion.\ Seitenpuffer & \texttt{RTX~5060}\textsuperscript{c} & \vSixVNinetySidecarBytes\,B/S., \vSixVNinetyPeakVramMiB\,MiB, \vSixVNinetyOddVectors{} unger.\ Form. & \vSixVNinetyBThirtyTwoSeqUs\,$\mu$s/Seq.\newline(\vSixVNinetyBThirtyTwoBatchUs\,$\mu$s/Batch) & Proj.\ \vSixVNinetyTpotTaxRange{} TPOT\textsuperscript{e}\newline(\vSixVNinetyRadixCopies{} Fork-Kopien) & --- & Dauerlauf \vSixVNinetySoakFaultsK{},\newline Res.\,\vSixVEightSevenRollbackRes{} \\
 \midrule
 \multicolumn{7}{@{}l@{}}{\textbf{(iii) Deterministische CPU-Fehlerinjektions-Simulatoren (kein reales SSD-Netzteil-/Live-\textsc{llguidance}-System):}} \\
@@ -204,7 +204,7 @@ Studie~3c: Reale Logits & \texttt{V92} & \texttt{A100} & \vSixFiveVNineTwoTotal{
 Studie~4b: \texttt{think\_off} & \texttt{w2} & \texttt{A100} & \vSixFiveThinkOffTotal{} Z. & \texttt{F34BE183EF6C} (\texttt{summary.json}) & \vSixFiveThinkOffFP{} FP, \vSixFiveThinkOffCaughtPct{} Rec. \\
 Studie~5b: $\mathrm{SL}_2$ vs.\ B3 & \texttt{V91} & \texttt{A100} & \vSixFiveVNineOneSoakSteps{} Schr. & \texttt{6677066EB5BE} (\texttt{summary.json}) & FIFO \vSixFiveVNineOneFifoSpeedup$\times$, 0 Fehler \\
 Studie~5c: E2E TPOT & \texttt{V134/V140} & \texttt{RTX~5060} & \vSixFiveCgCaptured{} + 1,5B & \texttt{58D10DC9} / \texttt{2BEE8AAE} (\texttt{summary}) & \vSixFiveCgSLTwoMinPct{}..\vSixFiveCgSLTwoMaxPct{}, \vSixFiveMTwoATaxPct{} \\
-Exact-Set \& Merkle & Neu (Baselines) & \texttt{CPU} Py. & $N{=}4\,096$ & \vSixFiveVSixSixSha{} (\texttt{summary.json}) & \vSixFiveExactMemRatio$\times$ Heap, Merkle \vSixFiveMerkleVsSlTwoStMOne$\times$ \\
+Einheitl.\ CPU-Baselines & Schema \texttt{/2} & \texttt{CPU} Py. & $N{=}4\,096$ & \vSixFiveVSixSixSha{} (\texttt{summary.json}) & 40\,B C/Rust vs.\ 16\,B; Merkle \vSixFiveMerkleVsSlTwoStMOne$\times$ \\
 Gegenreg.\ \& Quarant. & Audit & Repo-Audit & \vSixFregBlocks{} Bl.\ (\vSixFregFallen{} gef.) & \vSixQuarantineSha{} (\texttt{quarantine.json})\newline\vSixFregSha{} (\texttt{.md})\newline\vSixSubmissionPdfSha{} (\texttt{schriftl.\,.pdf}) & Wrapper bereinigt (\vSixQuarantineResolvedDate{});\newline\vSixFregHeld{} geh., \vSixFregDescriptive{} deskr. \\
 \bottomrule
 \end{tabular}
@@ -238,26 +238,29 @@ St.\,4b: \texttt{Qwen3.5} (\texttt{think\_off}) & \vSixFiveThinkOffTotal{} & ReA
 \end{tabular}
 \end{table}}
 
-\newcommand{\vSixFiveTableExactAndMerkle}{%
+\newcommand{\vSixFiveTableUnifiedCpuBaselines}{%
 \begin{table}[htbp]
 \centering
-\caption[Exakte CPU-Symboltabelle und balancierter Merkle-Baum vs. SL\_2]{Nachgereichte faire CPU-Gegenbaselines ($N=4\,096$ Seiten, 25 Wiederh., Median, Schema \texttt{/1}): (a)~Exakte Python-Symboltabelle vs.\ festes \texttt{PS-Code-v2}-Header-Layout; (b)~balancierter \textsc{BLAKE2b}-Merkle-Baum ($O(\log N)$) vs.\ $\mathrm{SL}_2$ ($O(m)$) und lineare Kette ($O(N{-}m)$).}
-\label{tab:v65-exact-merkle}
+\caption[Einheitliche CPU-Baselines (N=4 096): Symboltabelle, Hash-Ketten, Merkle und SL\_2]{Einheitlicher Einzelprozess-CPU-Benchmark (Python~3.12.8, Schema \texttt{/2}, $N=4\,096$ Seiten, 5~Warmup, 25~Wiederh., Median in $\mu$s; SHA~\vSixFiveVSixSixSha{}). (a)~Exakte Symboltabelle (CPython-Heap vs.\ C/Rust-Untergrenze 40\,B/S.) vs.\ \texttt{PS-Code~v2}. (b)~Identischer Lauf für $\mathrm{SL}_2$ (kein Reduktionsbeweis wegen $P{+}1{=}2^{61}$), \textsc{HMAC-SHA256}, kum.\ \textsc{BLAKE2b} und Merkle-Baum (128-Bit-Kollision; \textsc{XOR-64/256}: \vSixFiveXorSwapK{} Swaps).}
+\label{tab:v6-cpu-baselines}
 \scriptsize\linespread{0.94}\selectfont
-\renewcommand{\arraystretch}{0.75}
-\setlength{\tabcolsep}{1.8pt}
-\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.35cm} >{\centering\arraybackslash}p{2.60cm} >{\centering\arraybackslash}p{2.35cm} >{\centering\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}p{4.25cm} @{}}
+\renewcommand{\arraystretch}{0.76}
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.35cm} >{\centering\arraybackslash}p{2.45cm} >{\centering\arraybackslash}p{2.20cm} >{\centering\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{4.55cm} @{}}
 \toprule
-(a) Evidenzstruktur ($N=4\,096$) & Speicher / Seite & Lookup (eviz.) & FP (Enum $N=20$) & Einsatz-Trade-off \\
+(a) Evidenzstruktur ($N=4\,096$) & Speicher (B/Seite) & Lookup (eviz.) & FP (Enum $N=20$) & Einordnung \\
 \midrule
-Exakte Symboltabelle (\texttt{dict+set}) & \vSixFiveExactHeapBytes{}\,B (\vSixFiveExactHeapBpp{}\,B/S.) & \textbf{\vSixFiveExactLookupUs{}\,\ensuremath{\mu}s} & \textbf{\vSixFiveExactFpETwenty{}} & Optimal im reinen CPU-Orchestrierer \\
-\texttt{PS-Code~v2} (fest 16\,B/S.) & \textbf{\vSixFiveExactPsBytes{}\,B} (\vSixFiveExactMemRatio{}$\times$ kl.) & \vSixFivePsEvLookupUs{}\,\ensuremath{\mu}s (res.: \vSixFivePsResSkipUs{}) & \vSixFiveBloomFpETwenty{} (N=5: \vSixFiveBloomFpEFive{}) & Fester Stride, GPU-/\texttt{CUDAGraph}-tauglich \\
+Exakt: \texttt{dict+set} (CPython) & \vSixFiveExactHeapBytes{}\,B (\vSixFiveExactHeapBpp{}) & \vSixFiveExactLookupUs{}\,\ensuremath{\mu}s & \textbf{\vSixFiveExactFpETwenty{}} & Enthält Python-Objektheader (\vSixFiveExactMemRatio{}$\times$) \\
+Flaches 64-Bit-Array (C/Rust) & \vSixFivePackedBytes{}\,B (\vSixFivePackedBpp{}) & \textbf{\vSixFivePackedLookupUs{}\,\ensuremath{\mu}s} & \textbf{\vSixFiveExactFpETwenty{}} & Untergrenze (\vSixFivePackedRatio{}$\times$ ggü.\ 16\,B) \\
+\texttt{PS-Code~v2} (fest 16\,B/S.) & \textbf{\vSixFiveExactPsBytes{}\,B} (16) & \vSixFivePsEvLookupUs{}\,\ensuremath{\mu}s (res.: \vSixFivePsResSkipUs{}) & \vSixFiveBloomFpETwenty{} (N=5: \vSixFiveBloomFpEFive{}) & Fester Stride, GPU-/\texttt{CUDAGraph}-tauglich \\
 \midrule
-(b) FIFO-Struktur ($N=4\,096$) & Zusatzspeicher & $m=1$ (\ensuremath{\mu}s) & $m=8$ / $m=64$ (\ensuremath{\mu}s) & Swap-Test (\vSixFiveMerkleSwapK{}) / Sicherheit \\
+(b) Custody ($N=4\,096$, \vSixFiveMerkleSwapK{}) & Zusatzsp.\ / Append & Suffix $k=1$ / $64$ & FIFO $m=1$ / $8$ / $64$ & Bemerkung (gleicher Sitzungsschlüssel) \\
 \midrule
-$\mathrm{SL}_2$ (gesp.\ Gen.\ / HMAC-Rec.) & \vSixFiveSlTwoGenBytes{}\,B / \textbf{32\,B} & \textbf{\vSixFiveSlTwoStMOneUs{}} / \vSixFiveSlTwoHmMOneUs{} & \vSixFiveSlTwoStMEightUs{} / \vSixFiveSlTwoStMSixFourUs{} (HMAC: \vSixFiveSlTwoHmMEightUs{}/\vSixFiveSlTwoHmMSixFourUs{}) & Kein Reduktionsbeweis ($P{+}1{=}2^{61}$) \\
-Merkle-\textsc{BLAKE2b} ($O(\log N)$) & \vSixFiveMerkleNodesBytes{}\,B ($2N{\times}32$) & \vSixFiveMerkleMOneUs{} (\vSixFiveMerkleVsSlTwoStMOne{}$\times$ lang.) & \vSixFiveMerkleMEightUs{} / \vSixFiveMerkleMSixFourUs{} & \textbf{128-Bit}-Kollision, \vSixFiveLinVsMerkleMOne{}$\times$ ggü.\ lin. \\
-Lineare \textsc{BLAKE2b}-Kette & 32\,B & \vSixFiveLinMOneUs{} ($O(N{-}m)$) & --- (Rebuild je Pop) & \textbf{128-Bit}-Kollision, keine Baum-Metad. \\
+$\mathrm{SL}_2$ (gesp.\ Gen.) & \vSixFiveSlTwoGenBytes{}\,B / \vSixFiveAppSLTwoStUs{} & \vSixFiveSufKOneSLTwoSt{} / \vSixFiveSufKSixFourSLTwoSt{} & \textbf{\vSixFiveSlTwoStMOneUs{}} / \textbf{\vSixFiveSlTwoStMEightUs{}} / \textbf{\vSixFiveSlTwoStMSixFourUs{}} & \vSixFiveBlVsSlTwoStMOne{}$\times$ ggü.\ lin.\ B2b ($m=1$) \\
+$\mathrm{SL}_2$ (HMAC-Rec.) & \textbf{32\,B} / \vSixFiveAppSLTwoHmUs{} & \vSixFiveSufKOneSLTwoHm{} / \vSixFiveSufKSixFourSLTwoHm{} & \vSixFiveSlTwoHmMOneUs{} / \vSixFiveSlTwoHmMEightUs{} / \vSixFiveSlTwoHmMSixFourUs{} & Python-Bytecode vs.\ C-\texttt{hashlib} \\
+\textsc{HMAC-SHA256} (Stack) & \vSixFiveSlTwoGenBytes{}\,B / \vSixFiveAppHmacUs{} & \textbf{\vSixFiveSufKOneBlakeOOne{}} (Stack) & \vSixFiveHmacMOneUs{} ($O(N{-}m)$) & 128-Bit-Kollision; Rebuild bei FIFO \\
+\textsc{BLAKE2b} kum.\ Sidecar & \vSixFiveSlTwoGenBytes{}\,B / \vSixFiveAppBlakeUs{} & \textbf{\vSixFiveSufKOneBlakeOOne{}} / \textbf{\vSixFiveSufKSixFourBlakeOOne{}} & \vSixFiveLinMOneUs{} ($O(N{-}m)$) & Dominiert reines Suffix-Rollback ($O(1)$) \\
+Merkle-\textsc{BLAKE2b} ($O(\log N)$) & \vSixFiveMerkleNodesBytes{}\,B / \vSixFiveAppMerkleUs{} & \vSixFiveSufKOneMerkle{} / \vSixFiveSufKSixFourMerkle{} & \vSixFiveMerkleMOneUs{} / \vSixFiveMerkleMEightUs{} / \vSixFiveMerkleMSixFourUs{} & \vSixFiveLinVsMerkleMOne{}$\times$ ggü.\ lin.; \vSixFiveMerkleVsSlTwoStMOne{}$\times$ vs.\ $\mathrm{SL}_2$ \\
 \bottomrule
 \end{tabular}
 \end{table}}

@@ -1,5 +1,5 @@
 {
-  "schema": "jufo.v65.overlay_manifest/2",
+  "schema": "jufo.v65.overlay_manifest/3",
   "sources": {
     "data/results/colab_a100_harvest_20261222/raw/out_g4/stage1/v91_h100/summary.json": "6677066EB5BE",
     "data/results/colab_a100_harvest_20261222/raw/out_g4/stage2/worker2/v92_mdl_qwen35_4b_fixed/summary.json": "D751DA124C6C",
@@ -11,7 +11,7 @@
     "data/results/colab_a100_harvest_20261224_thinkoff_complete/w2_qwen35_4b_thinkoff/summary.json": "F34BE183EF6C",
     "data/results/local_rtx5060_v134_cudagraph_bmm_sl2_tpot_20261224/summary.json": "58D10DC920E6",
     "data/results/local_rtx5060_v140_1p5b_cudagraph/summary.json": "2BEE8AAE138D",
-    "data/results/jufo_v6_6_baselines_cpu_20261226/summary.json": "8B7276BAAE97"
+    "data/results/jufo_v6_6_baselines_cpu_20261226/summary.json": "E612270E2665"
   },
   "v91_fifo_speedup": 1044.631,
   "v92_total_rows": 1872,
@@ -20,5 +20,5 @@
   "cg_captured": "28/28",
   "m2a_tok_s": 21.61,
   "v66_exact_mem_ratio_4096": 82.94,
-  "v66_merkle_vs_sl2_stored_m1": 12.91
+  "v66_merkle_vs_sl2_stored_m1": 7.22
 }

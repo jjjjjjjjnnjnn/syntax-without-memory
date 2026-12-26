@@ -45,3 +45,18 @@
 ### Round 2 Fixes & Unanimous Sign-Off
 - Removed residual `opt. Spin(4)` phrasing in §5.4 item 1; moved `fig4` to `[t]`; adjusted `fig3(b)` label vertical offset (`+3.0`) and dark green contrast `#15803D`; widened `tab:v6-formal-artifacts` col 1 `2.75 → 2.86 cm` (`4.15 → 4.04 cm` last col).
 - Recompiled cleanly (`tectonic` exit 0, `0` Overfull `\hbox`), `check_jufo_v6_paper.py --strict` → **`PASS` (`errors=0, warnings=0, main_text_pages=15/15, fonts=39, unembedded=0`)**, visual inspection confirmed on pp. 1, 2, 4, 13, 14, 16, 17, 18.
+
+## 4. Round 3 Lock-In Polish (`V6.5 R3`, `2026-12-26`)
+
+> **Final Locked PDF:** `jufo2026_v6_5_causal_guard.pdf` (**`343 035 B`**, SHA-256 **`D7F00F5104064C8BA0401E2BC17090FFE52E5C2357E5F1CD2344B686D09BD4F3`**, `20` total / **`15/15`** main pages, `bib_page=19`, `39` embedded fonts / `0` unembedded, `errors=0, warnings=0, bib=37, macros=687`).
+
+| Round 3 Critique | Root Fix Applied (`V6.5 R3`) | Verified Result |
+| :--- | :--- | :--- |
+| `fig2(a)` `88%`/`87%` label collision in `evict` cluster | Diagonally staggered labels (`70%`, `88%`, `87%` with orange leader line at `y=112.5`, `100%`, `ylim(0, 128)`) in `make_jufo_v6_5_causal_guard.py` | Visually confirmed zero overlap on PDF p. 12 |
+| Cross-table drift between legacy Tab. 10 & Tab. 11(b) | Unified single-process benchmark `eval_v6_6_baselines_cpu.py` (`schema /2`, **`E612270E2665`**, `N=4 096`, `r=25`) merged into one Tab. 10 (`tab:v6-cpu-baselines`); filled stored `SL_2` append (`5 226,2 µs`) & HMAC `k=64` (`404,8 µs`) | `m=1` FIFO: `SL_2` stored `1,80 µs` vs. Merkle `13,00 µs` (`7,22×`) vs. linear `BLAKE2b` `4 985,8 µs` (`2 769,9×`); `SL_2` HMAC `12,20 µs` vs. Merkle (`1,07×`); swaps `1000/1000` vs. `0/1000` XOR |
+| CPython `82,94×` heap-overhead trap | Reported flat C/Rust 64-bit hash array lower bound (`5×8 = 40 B/S.`, `163 840 B`, **`2,50×`** vs. `16 B/S.`); updated §4.1, §5.4, Tab. 10(a), and `fig4` (`40 B C / 16 B`) | Fixed 16-B GPU stride / zero heap alloc / `CUDAGraph` / `0,080 µs` resident XOR skip anchored cleanly |
+| Orphan line `Sidecar (O(1), 0,078 µs).` under `fig4` | Eliminated naturally by merging legacy Tab. 10 + Tab. 11 into unified Tab. 10 | Visually confirmed clean flow on PDF pp. 15–16 |
+| Residual `opt. Spin(4)` & `Zwei-Teile-MDL` wording | Replaced `opt. Spin(4)` → `arch. Spin(4)` (Tab. 9 & Tab. 11; `0` hits across `*.tex`); unified F2, §2.1, §3 to `bedingte NLL-Schere (MDL-motiviert)`; fixed dangling `tab:v65-exact-merkle` in §4.3; tightened Tab. 13 label to `Schema /2` | `check_jufo_v6_paper.py --strict` **`0/0`** |
+| Extra arXiv author spot-check (`12/12` entries) | Live-verified authors on `2609.36322` (Zhu et al.), `2609.38981` (Qin, Du, Zhang, Lentz, Zhuo), `2606.25605` (Li, Zhang, Lv), `2607.18261` (Yin Li), `2608.13959` (Janghoon Lee); all `12/12` 2025/2026 IDs & titles verified real | `12/12` verified |
+
+**Visual QA Sign-Off (`V6.5 R3`):** PDF pp. 4 (`fig1` with `über`), 12 (`fig2` clean `70%/88%/87%/100%`), 14 (`fig3`), 15 (unified Tab. 10, `E612270E2665`), 16 (Tab. 11 + `fig4`, zero orphan line, `40 B C / 16 B`), 17 (Tab. 13, `Schema /2`), 18 (final main page 15/15).
